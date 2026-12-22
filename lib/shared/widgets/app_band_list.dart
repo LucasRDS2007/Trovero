@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:trovero/shared/models/photo.dart';
+import 'package:trovero/shared/widgets/app_band.dart';
+
+/// Conteúdo de uma faixa da [AppBandList].
+class AppBandData {
+  const AppBandData({
+    required this.color,
+    required this.facetColor,
+    required this.child,
+    this.photo,
+    this.height,
+    this.onTap,
+  });
+
+  final Color color;
+  final Color facetColor;
+  final Widget child;
+  final Photo? photo;
+
+  /// Só se for diferente da altura das outras.
+  final double? height;
+  final VoidCallback? onTap;
+}
+
+/// Faixas encaixadas umas nas outras, para qualquer quantidade.
+///
+/// A última sempre termina inclinada, com o fundo da tela aparecendo embaixo,
+/// para ficar claro que a lista acabou.
+///
+/// Não rola sozinha: coloque dentro de uma área rolável.
+class AppBandList extends StatelessWidget {
+  const AppBandList({
+    super.key,
+    required this.bands,
+    required this.bandHeight,
+    this.bottomInset = 0,
+    this.firstIndex = 0,
+  });
+
+  final List<AppBandData> bands;
+
+  /// Altura de cada faixa, contando o encaixe com a seguinte.
+  final double bandHeight;
+
+  /// Espaço livre depois da última faixa, para barra e botões não a cobrirem.
+  final double bottomInset;
+
+  /// Muda por qual inclinação a lista começa (ver `AppBand.index`).
+  final int firstIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    final tops = [0.0];
+    for (final band in bands) {
+      tops.add(tops.last + (band.height ?? bandHeight) - AppBand.slant);
+    }
+
+    return SizedBox(
+      height: tops.last + AppBand.slant + bottomInset,
+      child: Stack(
+        children: [
+          for (final (index, band) in bands.indexed)
+            Positioned(
+              top: tops[index],
+              left: 0,
+              right: 0,
+              height: band.height ?? bandHeight,
+              child: AppBand(
+                index: firstIndex + index,
+                color: band.color,
+                facetColor: band.facetColor,
+                photo: band.photo,
+                closed: index == bands.length - 1,
+                onTap: band.onTap,
+                child: band.child,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

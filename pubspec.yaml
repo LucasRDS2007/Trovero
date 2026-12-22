@@ -1,0 +1,43 @@
+name: trovero
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  dio: ^5.11.1
+  flutter:
+    sdk: flutter
+  hive_ce: ^2.26.2
+  hive_ce_flutter: ^2.3.4
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  lucide_icons_flutter: ^4.0.5
+  path_provider: ^2.1.6
+  provider: ^6.1.6
+  uuid: ^4.7.0
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: Red Hat Display
+      fonts:
+        - asset: assets/fonts/RedHatDisplay-ExtraBold.ttf
+          weight: 800
+    - family: Red Hat Text
+      fonts:
+        - asset: assets/fonts/RedHatText-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/RedHatText-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/RedHatText-SemiBold.ttf
+          weight: 600

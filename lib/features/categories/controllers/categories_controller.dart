@@ -1,0 +1,63 @@
+import 'package:flutter/foundation.dart' hide Category;
+import 'package:trovero/features/categories/models/category.dart';
+import 'package:trovero/features/categories/models/category_repository.dart';
+import 'package:trovero/features/categories/models/category_summary.dart';
+import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_repository.dart';
+
+/// Categorias do usuário, sempre em dia com o que está salvo.
+class CategoriesController extends ChangeNotifier {
+  CategoriesController(this._categories, this._items) {
+    _changes = Listenable.merge([_categories.changes, _items.changes])
+      ..addListener(_reload);
+    _load();
+  }
+
+  final CategoryRepository _categories;
+  final ItemRepository _items;
+  late final Listenable _changes;
+
+  /// Das mais recentes para as mais antigas.
+  List<CategorySummary> get summaries => _summaries;
+  List<CategorySummary> _summaries = const [];
+
+  CategorySummary? byId(String? id) {
+    for (final summary in _summaries) {
+      if (summary.category.id == id) return summary;
+    }
+    return null;
+  }
+
+  Future<void> save(Category category) => _categories.save(category);
+
+  /// Exclui a categoria e os itens dela.
+  Future<void> delete(CategorySummary summary) async {
+    await _items.deleteAll(summary.items);
+    await _categories.deleteAll([summary.category]);
+  }
+
+  void _reload() {
+    _load();
+    notifyListeners();
+  }
+
+  void _load() {
+    final itemsByCategory = <String?, List<Item>>{};
+    for (final item in _items.getAll()) {
+      itemsByCategory.putIfAbsent(item.categoryId, () => []).add(item);
+    }
+    _summaries = [
+      for (final category in _categories.getAll())
+        CategorySummary(
+          category: category,
+          items: itemsByCategory[category.id] ?? const [],
+        ),
+    ];
+  }
+
+  @override
+  void dispose() {
+    _changes.removeListener(_reload);
+    super.dispose();
+  }
+}

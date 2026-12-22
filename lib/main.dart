@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:trovero/app_routes.dart';
+import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/categories/models/category_repository.dart';
+import 'package:trovero/features/home/controllers/home_controller.dart';
+import 'package:trovero/features/items/controllers/items_controller.dart';
+import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/initializer.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
+import 'package:trovero/shared/theme/app_theme.dart';
+import 'package:trovero/shared/theme/theme_controller.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Initializer.instance.init();
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        Provider(create: (_) => CategoryRepository()),
+        Provider(create: (_) => ItemRepository()),
+        Provider(create: (_) => SettingsRepository()),
+
+        // Controllers globais. Controllers de uma feature específica podem,
+        // em vez daqui, ser providos na própria rota.
+        ChangeNotifierProvider(
+          create: (context) => ThemeController(context.read()),
+        ),
+        ChangeNotifierProvider(create: (_) => HomeController()),
+        ChangeNotifierProvider(
+          create: (context) => ItemsController(context.read(), context.read()),
+        ),
+        ChangeNotifierProvider(
+          create: (context) =>
+              CategoriesController(context.read(), context.read()),
+        ),
+      ],
+      builder: (context, child) {
+        return MaterialApp(
+          title: 'Trovero',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: context.watch<ThemeController>().mode,
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppTheme.systemOverlay(Theme.of(context).brightness),
+            child: child!,
+          ),
+          routes: AppRoutes.routes,
+          initialRoute: Initializer.instance.initialRoute,
+          onGenerateInitialRoutes: (_) {
+            // Sempre a rota do Initializer: na web, o endereço do navegador
+            // pularia essa decisão.
+            final initialRouteName = Initializer.instance.initialRoute;
+            final builder = AppRoutes.routes[initialRouteName]!;
+            return [
+              MaterialPageRoute(
+                settings: RouteSettings(
+                  name: initialRouteName,
+                  arguments: Initializer.instance.message,
+                ),
+                builder: builder,
+              ),
+            ];
+          },
+        );
+      },
+    );
+  }
+}

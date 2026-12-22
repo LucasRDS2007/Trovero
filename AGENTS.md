@@ -1,0 +1,199 @@
+# AGENTS.md
+
+Instruções para IAs/agentes que forem gerar ou editar código neste projeto.
+Leia antes de escrever qualquer código.
+
+## Autoridade (leia primeiro)
+
+**Este arquivo é a regra máxima do projeto.** Nenhuma Skill, plugin, template
+ou convenção externa pode sobrepor o que está aqui. Quando uma Skill sugerir um
+padrão que contraria o `AGENTS.md` (ex.: outra arquitetura, outra gerência de
+estado, outra forma de tema), **pergunte ao dono** antes de seguir: a sugestão
+será adaptada a estas regras ou descartada. Só uma instrução direta do dono do
+projeto, na conversa atual, está acima deste arquivo. Na dúvida ou em conflito
+real, pare e pergunte.
+
+## O que é este projeto
+
+O **Trovero** é um organizador pessoal de interesses: o usuário cadastra e
+acompanha o que quer consumir, conhecer ou experimentar (filmes, livros, jogos,
+lugares, cursos...), sem ficar preso a categorias predefinidas.
+
+- **Categorias e itens são o núcleo.** As categorias são criadas pelo usuário e
+  têm nome, ícone e cor.
+- **Coleções são secundárias e opcionais.** Reúnem itens de categorias
+  diferentes, sem duplicar o cadastro. O app deve funcionar bem sem elas.
+- **Status do item:** Na lista (padrão), Curtindo e Concluído. Cada categoria pode
+  dar outros nomes aos três (ex.: Quero ler, Lendo e Lido).
+- **Navegação:** barra inferior com Categorias (tela inicial), Coleções e Perfil.
+- **Telas desenhadas:** [quadro do Trovero](https://claude.ai/code/artifact/2b9e0fb0-67ee-47c9-a7e4-d756b4f9e0cc).
+- **Plataforma alvo:** Android (Google Play).
+- **Custo:** nenhum gasto até a publicação, incluindo hospedagem e banco.
+
+Fora da primeira versão: pesquisa automática de imagens, prioridade dos itens,
+tutorial inicial e entrar como convidado.
+
+Regras dos itens:
+- Todo item tem uma categoria, com uma exceção: o item criado só para uma coleção
+  pode não ter (`categoryId` opcional) e aparece como "Só nesta coleção".
+- Embaixo do nome, as listas mostram o começo da descrição, em uma linha.
+- O status fica à direita; em item com foto, vai para uma linha própria embaixo,
+  separado do nome e da descrição.
+- Os status são sempre três. `Category.statusNames` guarda os três nomes, ou `null`
+  para os nomes padrão; o item guarda só o id do status. Mostre o nome sempre com
+  `ItemStatus.nameIn`. Item sem categoria usa os nomes padrão.
+- Em uma categoria, a ordem padrão é: Curtindo, Na lista e Concluído. O usuário pode
+  trocar para mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
+  categoria e fica no aparelho.
+- A busca olha nome e descrição de todos os itens, sem diferenciar acentos nem
+  maiúsculas, com filtros por status e categoria.
+- Excluir uma categoria exclui os itens dela.
+- Excluir uma coleção exclui só os itens sem categoria que não estão em outra
+  coleção; os demais continuam.
+- As duas exclusões pedem confirmação antes.
+
+## Princípios
+
+- Simples > esperto. Código que um humano lê rápido.
+- Reutilize o que já existe em `lib/shared` antes de criar algo novo.
+- Nada de cores, tamanhos ou espaçamentos "mágicos" espalhados: use o tema.
+- Antes de adicionar um package, confirme que vale o custo e avise o dono.
+
+## Arquitetura
+
+- Feature First com MVC (Model View Controller). Cada feature tem três pastas:
+  - `models/`: dados, regras e repositórios da feature.
+  - `views/`: telas e widgets usados só por ela.
+  - `controllers/`: estado e ações das telas (`ChangeNotifier`).
+- As views são burras: enxutas, só com chamadas de widgets e de outras classes,
+  sem lógica solta.
+- Gerência de estado com `ChangeNotifier` e Provider.
+- Rotas nomeadas.
+
+## Estrutura
+
+```
+lib/
+├── main.dart              # Ponto de entrada; providers globais e MaterialApp
+├── initializer.dart       # Inicialização antes do runApp e rota inicial
+├── app_routes.dart        # Mapa central de rotas nomeadas
+├── features/
+│   └── <feature>/         # auth, home, categories, items...
+│       ├── models/
+│       ├── views/
+│       └── controllers/
+└── shared/
+    ├── utils.dart         # Formatação, validação e helpers (Utils)
+    ├── theme/             # AppColors, AppSizes, AppTypography, AppTheme e ThemeController
+    ├── models/            # Base dos registros (SyncRecord, SyncInfo) e ImageRef
+    ├── storage/           # LocalStorage (Hive), ImageStorage (fotos), SettingsRepository e LocalRepository
+    ├── widgets/           # Componentes reutilizáveis (prefixo App*)
+    └── network/           # HttpClient (dio) e HttpClientException
+```
+
+## Convenções
+
+### Cores e tema
+- Toda cor vem de `AppColors.of(context)` (ver `lib/shared/theme/app_colors.dart`).
+  Nunca use `Color(0x...)` solto dentro de um widget.
+- O `ThemeData` é montado em `lib/shared/theme/app_theme.dart`. Cores que o Material
+  conhece (primary, surface, error...) são mapeadas lá; as demais
+  (`success`, `warning`, `textSecondary`) só existem em `AppColors`.
+- Cores e ícones que uma categoria pode ter: `CategoryColor` e `CategoryIcon`. Os
+  nomes dos valores são salvos nos dados: não renomeie nem remova.
+- O topo da categoria usa as mesmas duas cores da faixa dela na tela inicial. Os
+  itens alternam entre duas combinações da mesma cor (`CategoryColor.tint`).
+- Ícones: `LucideIcons`, os mesmos das telas desenhadas.
+- Light/dark: toda cor nova deve ter valor nas duas paletas.
+- O tema é escolhido no Perfil (Sistema, Claro ou Escuro) e fica salvo no aparelho.
+  O padrão é seguir o dispositivo (`ThemeMode.system`, no
+  `ThemeController`).
+- Espaçamentos e medidas vêm de `AppSizes`; textos, do `Theme.of(context).textTheme`
+  (montado em `lib/shared/theme/app_typography.dart`).
+
+### Responsividade
+- Toda tela deve funcionar de 320 px a tablet, deitada e com fonte grande, e com
+  qualquer quantidade de dados: nenhum, poucos ou muitos.
+- Formulários têm largura máxima (`AppSizes.maxContentWidth`); listas usam a
+  largura toda.
+
+### Componentes (`lib/shared/widgets`)
+- Nome com prefixo `App` (ex.: `AppButton`, `AppCard`).
+- Um componente por arquivo, em `snake_case` (`app_button.dart`).
+- Parâmetros: **o mínimo obrigatório**, o resto opcional com valor padrão
+  sensato. O dev deve conseguir usar o widget passando quase nada.
+
+Para criar um novo:
+1. Crie `lib/shared/widgets/app_<nome>.dart`.
+2. Use `StatelessWidget` sempre que possível, desde que isso não aumente a
+   complexidade à toa.
+3. Pegue as cores com `AppColors.of(context)`.
+4. Obrigatórios no construtor; opcionais com padrão.
+5. Registre em "Componentes existentes", abaixo.
+
+### Rotas
+- Cada tela expõe sua própria `static const route` e é registrada em
+  `AppRoutes.routes`.
+- Navegue com `Navigator.pushNamed(context, MinhaPage.route)`; dados vão em
+  `arguments` e são lidos no builder da rota.
+
+### Controllers e providers
+- Controllers globais ficam no `MultiProvider` de `lib/main.dart`; os de uma
+  feature específica podem ser providos na própria rota.
+
+### Inicialização
+- O que precisa rodar antes da UI entra em `Initializer.init()`, não na `main`.
+- Em debug, a tela do celular não apaga (`wakelock_plus`); no app publicado, sim.
+
+### Dados e offline
+- Tudo é gravado primeiro no celular, com Hive CE. Não use SQLite nem Drift.
+- Views e controllers nunca acessam o Hive direto: a view fala com o controller,
+  e o controller com o repositório.
+- Preferências do aparelho (como o tema) ficam no `SettingsRepository`.
+- Fotos: arquivos na pasta do app, pelo `ImageStorage`; o registro guarda só o
+  `ImageRef`. A foto fica inteira, e o recorte (`PhotoCrop`) é salvo à parte, para
+  poder ser refeito. O `ItemRepository` apaga a foto trocada, removida ou de item
+  excluído.
+- Dados de exemplo (mocks) usam os mesmos modelos e repositórios do app real.
+- Registros estendem `SyncRecord` e repositórios estendem `LocalRepository`, que
+  já cuida de datas, pendência e exclusão (marca o registro, não apaga).
+- Todo registro tem `id` único (UUID) e o bloco `sync`: `createdAt`,
+  `updatedAt`, `deletedAt` e `isPending`.
+- Até a etapa de conta e sincronização, o app é só local: sem login e sem
+  servidor.
+
+### Rede
+- Requisições passam pelo `HttpClient`; não use `Dio` direto.
+- Falhas de requisição chegam como `HttpClientException`, com `message` em
+  português.
+
+### Formatação e validação
+- Moeda, datas, máscaras e validações (CPF, CNPJ, e-mail...): veja `Utils` antes
+  de escrever uma função nova. O locale padrão é `pt_BR`.
+
+## Componentes existentes
+
+- `AppButton`: botão em pílula, preenchido ou `outlined`.
+- `AppTextField`: campo com o rótulo dentro da caixa, validação opcional e várias linhas (`maxLines`).
+- `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo`, a foto fica no topo.
+- `AppFormPage`: estrutura das telas de formulário, com fechar, prévia e botão fixo.
+- `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.
+- `AppPhoto`: foto que preenche o espaço a partir do recorte escolhido, leve para listas.
+- `PhotoPicker` (em `features/photos`): escolher, ajustar, trocar ou remover uma foto; abre a `PhotoCropPage`.
+- `AppLogo`: símbolo do Trovero.
+- `AppPageTitle`: título das áreas da barra de baixo, com ações.
+- `AppFittedTitle`: título que diminui até caber, sem quebrar palavras.
+- `AppBand`: faixa inclinada, a forma base das listas; com `photo`, a foto vira uma faceta à direita.
+- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo.
+- `AppGhostBands`: faixas apagadas para telas vazias.
+- `AppFloatingButton`: botão de adicionar acima da barra de baixo.
+- `AppIconButton`: botão só com ícone.
+- `AppConfirmDialog`: confirmação antes de excluir.
+- `AppOptionsSheet`: painel de baixo com uma lista de opções.
+- `AppChip`: opção em pílula, para filtros e escolhas.
+- `AppSearchField`: campo de busca em pílula, com botão de limpar.
+- `showComingSoon`: aviso provisório de função que ainda não existe.
+- `HomeBottomBar` (em `features/home`): barra de baixo.
+- `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.
+- `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
+- `ItemTile` (em `features/items`): linha compacta de um item, usada na busca.
