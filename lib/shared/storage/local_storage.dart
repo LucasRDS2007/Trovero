@@ -11,6 +11,7 @@ class LocalStorage {
 
   late Box<Map<dynamic, dynamic>> categories;
   late Box<Map<dynamic, dynamic>> items;
+  late Box<Map<dynamic, dynamic>> collections;
 
   /// Preferências do aparelho, em pares de nome e valor.
   late Box<dynamic> settings;
@@ -24,6 +25,7 @@ class LocalStorage {
 
     categories = await open('categories');
     items = await open('items');
+    collections = await open('collections');
     settings = await open('settings');
   }
 }

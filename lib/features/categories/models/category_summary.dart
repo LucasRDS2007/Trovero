@@ -2,6 +2,7 @@ import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_order.dart';
 import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/shared/utils.dart';
 
 /// Uma categoria com os itens dela, para mostrar na lista.
 class CategorySummary {
@@ -13,12 +14,7 @@ class CategorySummary {
   /// Os itens na ordem escolhida.
   List<Item> itemsIn(ItemOrder order) => order.sort(items);
 
-  /// `Nenhum item`, `1 item`, `4 itens`.
-  String get countLabel => switch (items.length) {
-    0 => 'Nenhum item',
-    1 => '1 item',
-    final count => '$count itens',
-  };
+  String get countLabel => Utils.contarItens(items.length);
 
   /// Quantidade e o que mais interessa agora: o item que a pessoa está
   /// curtindo ou quantos ainda estão na lista.

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -30,38 +28,41 @@ class AppFormPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  _title(context),
-                  const SizedBox(height: 8),
-                  ?preview,
-                  _centered(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSizes.xl,
-                      AppSizes.md,
-                      AppSizes.xl,
-                      AppSizes.xl,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _title(context),
+                    const SizedBox(height: 8),
+                    ?preview,
+                    _centered(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSizes.xl,
+                        AppSizes.md,
+                        AppSizes.xl,
+                        AppSizes.xl,
+                      ),
+                      child: child,
                     ),
-                    child: child,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-          _centered(
-            padding: EdgeInsets.fromLTRB(
-              AppSizes.xl,
-              AppSizes.sm,
-              AppSizes.xl,
-              MediaQuery.paddingOf(context).bottom + AppSizes.md,
+            _centered(
+              padding: EdgeInsets.fromLTRB(
+                AppSizes.xl,
+                AppSizes.sm,
+                AppSizes.xl,
+                MediaQuery.paddingOf(context).bottom + AppSizes.md,
+              ),
+              child: AppButton(label: submitLabel, onPressed: onSubmit),
             ),
-            child: AppButton(label: submitLabel, onPressed: onSubmit),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -76,12 +77,7 @@ class AppFormPage extends StatelessWidget {
 
   Widget _title(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        8,
-        math.max(48, MediaQuery.viewPaddingOf(context).top),
-        AppSizes.xl,
-        0,
-      ),
+      padding: EdgeInsets.fromLTRB(8, AppSizes.sm, AppSizes.xl, 0),
       child: Row(
         spacing: 4,
         children: [

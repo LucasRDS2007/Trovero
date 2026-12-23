@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/views/categories_view.dart';
+import 'package:trovero/features/collections/controllers/collection_search_controller.dart';
+import 'package:trovero/features/collections/views/collections_view.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/profile/views/profile_view.dart';
-import 'package:trovero/shared/theme/app_sizes.dart';
-import 'package:trovero/shared/widgets/app_page_title.dart';
 
 /// Tela principal: a área escolhida e a barra de baixo.
 class HomePage extends StatelessWidget {
@@ -26,39 +26,21 @@ class HomePage extends StatelessWidget {
       child: Scaffold(
         extendBody: true,
         bottomNavigationBar: const HomeBottomBar(),
-        body: IndexedStack(
-          index: tab.index,
-          children: const [
-            CategoriesView(),
-            _UnderConstruction(title: 'Coleções'),
-            ProfileView(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Provisório, até a área ser desenvolvida.
-class _UnderConstruction extends StatelessWidget {
-  const _UnderConstruction({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppPageTitle(title: title),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSizes.xl),
-          child: Text(
-            'Em construção.',
-            style: Theme.of(context).textTheme.bodyMedium,
+        body: SafeArea(
+          bottom: false,
+          child: IndexedStack(
+            index: tab.index,
+            children: [
+              const CategoriesView(),
+              ChangeNotifierProvider(
+                create: (context) => CollectionSearchController(context.read()),
+                child: const CollectionsView(),
+              ),
+              const ProfileView(),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

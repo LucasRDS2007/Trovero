@@ -95,56 +95,59 @@ class CategoryPage extends StatelessWidget {
       extendBody: true,
       backgroundColor: color.pageBackground(context),
       bottomNavigationBar: const HomeBottomBar(),
-      body: Builder(
-        builder: (context) => Stack(
-          children: [
-            Positioned.fill(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AppHeader(
-                      title: category.name,
-                      subtitle: current.countLabel,
-                      color: color,
-                      style: _headerStyle(current),
-                      actions: [
-                        if (current.items.length > 1)
+      body: SafeArea(
+        bottom: false,
+        child: Builder(
+          builder: (context) => Stack(
+            children: [
+              Positioned.fill(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppHeader(
+                        title: category.name,
+                        subtitle: current.countLabel,
+                        color: color,
+                        style: _headerStyle(current),
+                        actions: [
+                          if (current.items.length > 1)
+                            (
+                              icon: LucideIcons.arrowUpDown,
+                              tooltip: 'Mudar ordem',
+                              onPressed: () => _changeOrder(context),
+                            ),
                           (
-                            icon: LucideIcons.arrowUpDown,
-                            tooltip: 'Mudar ordem',
-                            onPressed: () => _changeOrder(context),
+                            icon: LucideIcons.pencil,
+                            tooltip: 'Editar categoria',
+                            onPressed: () => Navigator.pushNamed(
+                              context,
+                              CategoryFormPage.route,
+                              arguments: category,
+                            ),
                           ),
-                        (
-                          icon: LucideIcons.pencil,
-                          tooltip: 'Editar categoria',
-                          onPressed: () => Navigator.pushNamed(
-                            context,
-                            CategoryFormPage.route,
-                            arguments: category,
+                          (
+                            icon: LucideIcons.trash2,
+                            tooltip: 'Excluir categoria',
+                            onPressed: () => _delete(context, current),
                           ),
-                        ),
-                        (
-                          icon: LucideIcons.trash2,
-                          tooltip: 'Excluir categoria',
-                          onPressed: () => _delete(context, current),
-                        ),
-                      ],
-                    ),
-                    if (current.items.isEmpty)
-                      _empty(context, color)
-                    else
-                      _items(context, current, color),
-                  ],
+                        ],
+                      ),
+                      if (current.items.isEmpty)
+                        _empty(context, color)
+                      else
+                        _items(context, current, color),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            AppFloatingButton(
-              label: 'Novo item',
-              onPressed: () =>
-                  ItemFormPage.create(context, categoryId: category.id),
-            ),
-          ],
+              AppFloatingButton(
+                label: 'Novo item',
+                onPressed: () =>
+                    ItemFormPage.create(context, categoryId: category.id),
+              ),
+            ],
+          ),
         ),
       ),
     );

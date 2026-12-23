@@ -22,9 +22,9 @@ abstract final class PhotoPicker {
   static Future<void> show(
     BuildContext context, {
     required Photo? current,
-    required String name,
-    required CategoryColor? color,
     required ValueChanged<Photo?> onChanged,
+    required String name,
+    CategoryColor? color,
   }) async {
     // Senão, o teclado reabre ao voltar para um formulário.
     FocusManager.instance.primaryFocus?.unfocus();

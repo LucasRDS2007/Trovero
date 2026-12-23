@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/models/photo.dart';
+import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
+import 'package:trovero/shared/widgets/app_facets.dart';
 import 'package:trovero/shared/widgets/app_photo.dart';
 
 /// Faixa lapidada: um bloco de largura total com as bordas inclinadas e uma
@@ -19,9 +21,11 @@ class AppBand extends StatelessWidget {
     required this.child,
     this.facetColor,
     this.photo,
+    this.coverColors = const [],
     this.index = 0,
     this.minHeight = 0,
     this.closed = false,
+    this.hasDivider = false,
     this.onTap,
   });
 
@@ -32,12 +36,19 @@ class AppBand extends StatelessWidget {
 
   /// Ocupa uma faceta à direita. O conteúdo fica no espaço que sobra.
   final Photo? photo;
+
+  /// Sem [photo], ocupam o lugar dela, lado a lado. Com [photo], a primeira vira
+  /// uma face entre ela e o conteúdo, e [color] fica lisa.
+  final List<Color> coverColors;
   final Widget child;
   final int index;
   final double minHeight;
 
   /// Inclina também a base, para uma faixa sem outra embaixo.
   final bool closed;
+
+  /// Linha sutil na borda de cima, para separar da faixa anterior.
+  final bool hasDivider;
 
   final VoidCallback? onTap;
 
@@ -67,6 +78,9 @@ class AppBand extends StatelessWidget {
   /// Diferença entre o topo e a base do corte da foto.
   static const double _photoLean = 34;
 
+  /// Largura da face de cor encostada na foto.
+  static const double _photoFacet = 22;
+
   /// Largura da foto em uma faixa de largura [width], no lado maior.
   static double photoWidth(double width) => math.min(width * .4, 260);
 
@@ -81,10 +95,14 @@ class AppBand extends StatelessWidget {
     ], true);
   }
 
+  /// Altura da borda de cima, à esquerda e à direita.
+  static (double, double) _topOf(int index) =>
+      index.isEven ? (slant, 0) : (0, slant);
+
   /// Contorno da faixa.
   static Path outline(Size size, int index, {bool closed = false}) {
     final Size(:width, :height) = size;
-    final (left, right) = index.isEven ? (slant, 0.0) : (0.0, slant);
+    final (left, right) = _topOf(index);
     return Path()..addPolygon([
       Offset(0, left),
       Offset(width, right),
@@ -104,6 +122,8 @@ class AppBand extends StatelessWidget {
     ], true);
   }
 
+  bool get _hasPhotoFacet => photo != null && coverColors.isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -112,23 +132,43 @@ class AppBand extends StatelessWidget {
       child: ClipPath(
         clipper: _BandClipper(index, closed),
         child: CustomPaint(
-          painter: _BandPainter(color, facetColor, index),
-          child: photo == null
+          painter: _BandPainter(
+            color,
+            _hasPhotoFacet ? null : facetColor,
+            index,
+          ),
+          foregroundPainter: hasDivider
+              ? _DividerPainter(AppColors.of(context).background, index)
+              : null,
+          child: photo == null && coverColors.isEmpty
               ? _content(padding)
               : LayoutBuilder(
                   builder: (context, constraints) =>
-                      _withPhoto(photoWidth(constraints.maxWidth)),
+                      _withCover(photoWidth(constraints.maxWidth)),
                 ),
         ),
       ),
     );
   }
 
-  Widget _withPhoto(double width) {
+  Widget _withCover(double width) {
+    final fullWidth = width + (_hasPhotoFacet ? _photoFacet : 0);
+
     return Stack(
       // Repassa a altura da faixa, para o conteúdo ficar no meio.
       fit: StackFit.passthrough,
       children: [
+        if (_hasPhotoFacet)
+          Positioned(
+            top: 0,
+            right: 0,
+            bottom: 0,
+            width: fullWidth,
+            child: ClipPath(
+              clipper: _PhotoClipper(index),
+              child: ColoredBox(color: coverColors.first),
+            ),
+          ),
         Positioned(
           top: 0,
           right: 0,
@@ -136,10 +176,10 @@ class AppBand extends StatelessWidget {
           width: width,
           child: ClipPath(
             clipper: _PhotoClipper(index),
-            child: AppPhoto(photo!),
+            child: photo == null ? AppFacets(coverColors) : AppPhoto(photo!),
           ),
         ),
-        _content(padding.copyWith(right: width + AppSizes.xs)),
+        _content(padding.copyWith(right: fullWidth + AppSizes.xs)),
       ],
     );
   }
@@ -187,6 +227,32 @@ class _PhotoClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(_PhotoClipper old) => old.index != index;
+}
+
+class _DividerPainter extends CustomPainter {
+  const _DividerPainter(this.color, this.index);
+
+  final Color color;
+  final int index;
+
+  /// A metade de cima fica fora da faixa e não aparece.
+  static const double _width = 3;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (left, right) = AppBand._topOf(index);
+    canvas.drawLine(
+      Offset(0, left),
+      Offset(size.width, right),
+      Paint()
+        ..color = color.withValues(alpha: .55)
+        ..strokeWidth = _width,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_DividerPainter old) =>
+      old.color != color || old.index != index;
 }
 
 class _BandPainter extends CustomPainter {

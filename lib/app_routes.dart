@@ -9,6 +9,13 @@ import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/categories/views/category_page.dart';
+import 'package:trovero/features/collections/controllers/add_items_controller.dart';
+import 'package:trovero/features/collections/controllers/collection_form_controller.dart';
+import 'package:trovero/features/collections/models/collection_summary.dart';
+import 'package:trovero/features/collections/models/item_collection.dart';
+import 'package:trovero/features/collections/views/add_items_page.dart';
+import 'package:trovero/features/collections/views/collection_form_page.dart';
+import 'package:trovero/features/collections/views/collection_page.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/features/items/controllers/item_form_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
@@ -57,6 +64,29 @@ class AppRoutes {
       return ChangeNotifierProvider(
         create: (context) => CategoryFormController(context.read(), category),
         child: const CategoryFormPage(),
+      );
+    },
+    CollectionPage.route: (context) {
+      final summary =
+          ModalRoute.of(context)!.settings.arguments as CollectionSummary;
+      return CollectionPage(summary: summary);
+    },
+    // Sem argumento, cria; com uma coleção, edita.
+    CollectionFormPage.route: (context) {
+      final summary =
+          ModalRoute.of(context)!.settings.arguments as CollectionSummary?;
+      return ChangeNotifierProvider(
+        create: (context) => CollectionFormController(context.read(), summary),
+        child: const CollectionFormPage(),
+      );
+    },
+    AddItemsPage.route: (context) {
+      final collection =
+          ModalRoute.of(context)!.settings.arguments as ItemCollection;
+      return ChangeNotifierProvider(
+        create: (context) =>
+            AddItemsController(context.read(), context.read(), collection),
+        child: const AddItemsPage(),
       );
     },
     ItemPage.route: (context) {

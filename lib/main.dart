@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:trovero/app_routes.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category_repository.dart';
+import 'package:trovero/features/collections/controllers/collections_controller.dart';
+import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
@@ -27,6 +29,7 @@ class MainApp extends StatelessWidget {
       providers: [
         Provider(create: (_) => CategoryRepository()),
         Provider(create: (_) => ItemRepository()),
+        Provider(create: (_) => CollectionRepository()),
         Provider(create: (_) => SettingsRepository()),
 
         // Controllers globais. Controllers de uma feature específica podem,
@@ -41,6 +44,10 @@ class MainApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (context) =>
               CategoriesController(context.read(), context.read()),
+        ),
+        ChangeNotifierProvider(
+          create: (context) =>
+              CollectionsController(context.read(), context.read()),
         ),
       ],
       builder: (context, child) {

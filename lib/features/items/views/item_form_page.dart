@@ -4,12 +4,12 @@ import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
+import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/controllers/item_form_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/widgets/item_category_picker.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
-import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -24,23 +24,30 @@ class ItemFormPage extends StatelessWidget {
   static const String route = '/item-form';
   static const double _photoButtonSize = 52;
 
-  /// Abre para um item novo, com a categoria já escolhida se houver.
-  static void create(BuildContext context, {String? categoryId}) =>
-      Navigator.pushNamed(
-        context,
-        route,
-        arguments: (item: null, categoryId: categoryId),
-      );
+  /// Abre para um item novo, com a categoria já escolhida ou para entrar em uma
+  /// [collection]. Retorna `true` se ele foi criado.
+  static Future<bool> create(
+    BuildContext context, {
+    String? categoryId,
+    ItemCollection? collection,
+  }) async {
+    final saved = await Navigator.pushNamed(
+      context,
+      route,
+      arguments: (item: null, categoryId: categoryId, collection: collection),
+    );
+    return saved == true;
+  }
 
   static void edit(BuildContext context, Item item) => Navigator.pushNamed(
     context,
     route,
-    arguments: (item: item, categoryId: null),
+    arguments: (item: item, categoryId: null, collection: null),
   );
 
   Future<void> _save(BuildContext context) async {
     final saved = await context.read<ItemFormController>().save();
-    if (saved && context.mounted) Navigator.pop(context);
+    if (saved && context.mounted) Navigator.pop(context, true);
   }
 
   /// Cria uma categoria sem perder o que já foi preenchido.
@@ -58,7 +65,11 @@ class ItemFormPage extends StatelessWidget {
     final categories = context.watch<CategoriesController>();
 
     return AppFormPage(
-      title: controller.isEditing ? 'Editar item' : 'Novo item',
+      title: switch (controller.collection) {
+        _ when controller.isEditing => 'Editar item',
+        null => 'Novo item',
+        final collection => 'Novo item em ${collection.name}',
+      },
       submitLabel: 'Salvar item',
       onSubmit: () => _save(context),
       preview: _preview(
@@ -86,6 +97,7 @@ class ItemFormPage extends StatelessWidget {
               selectedId: controller.categoryId,
               onSelected: controller.selectCategory,
               onCreate: () => _createCategory(context),
+              withoutCategoryLabel: controller.withoutCategoryLabel,
               error: controller.categoryError,
             ),
             Column(
@@ -136,22 +148,23 @@ class ItemFormPage extends StatelessWidget {
     ItemFormController controller,
     Category? category,
   ) {
-    final colors = AppColors.of(context);
     final texts = Theme.of(context).textTheme;
     final color = category == null
         ? null
         : CategoryColor.fromKey(category.colorKey);
-    final ink = color?.ink ?? colors.onSecondary;
+    // Enquanto falta escolher a categoria, usa a cor da marca.
+    final (:base, facet: _, :ink) = color == null && !controller.canSkipCategory
+        ? CategoryColor.brandBand(context)
+        : CategoryColor.bandOf(context, color);
     final name = controller.name.text.trim();
 
-    final background = color?.base ?? colors.secondary;
     final photo = controller.photo;
 
     return Stack(
       alignment: Alignment.centerRight,
       children: [
         AppBand(
-          color: background,
+          color: base,
           photo: photo,
           minHeight: 142,
           closed: true,
@@ -175,7 +188,9 @@ class ItemFormPage extends StatelessWidget {
                     maxLines: photo == null ? 1 : 2,
                   ),
                   Text(
-                    category?.name ?? 'Sem categoria',
+                    category?.name ??
+                        controller.withoutCategoryLabel ??
+                        'Sem categoria',
                     style: texts.labelMedium!.copyWith(color: ink),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -199,7 +214,7 @@ class ItemFormPage extends StatelessWidget {
             icon: const Icon(LucideIcons.image, size: 23),
             color: ink,
             style: IconButton.styleFrom(
-              backgroundColor: photo == null ? null : background,
+              backgroundColor: photo == null ? null : base,
               fixedSize: const Size.square(_photoButtonSize),
               side: BorderSide(color: ink, width: AppSizes.borderWidth),
             ),

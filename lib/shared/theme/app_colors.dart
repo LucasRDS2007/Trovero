@@ -26,6 +26,9 @@ class AppColors {
     required this.error,
     required this.onError,
     required this.scrim,
+    required this.loose,
+    required this.onLoose,
+    required this.looseFacet,
     required this.ghost,
     required this.ghostFacet,
     required this.ghostAlt,
@@ -77,6 +80,11 @@ class AppColors {
   /// Véu atrás de diálogos.
   final Color scrim;
 
+  // Itens sem categoria, que só existem em coleções.
+  final Color loose;
+  final Color onLoose;
+  final Color looseFacet;
+
   // Faixas apagadas que preenchem telas vazias.
   final Color ghost;
   final Color ghostFacet;
@@ -114,6 +122,9 @@ class AppColors {
     error: Color(0xFFB8364C),
     onError: Color(0xFFFFFFFF),
     scrim: Color(0x8C0B3F49),
+    loose: Color(0xFF14606D),
+    onLoose: Color(0xFFDDF4F4),
+    looseFacet: Color(0xFF135A67),
     ghost: Color(0xFFD3ECEC),
     ghostFacet: Color(0xFFE2F3F3),
     ghostAlt: Color(0xFFDDF1F0),
@@ -144,6 +155,9 @@ class AppColors {
     error: Color(0xFFF58A9A),
     onError: Color(0xFF4D0F1B),
     scrim: Color(0xB3021216),
+    loose: Color(0xFF14606D),
+    onLoose: Color(0xFFDDF4F4),
+    looseFacet: Color(0xFF1D6C79),
     ghost: Color(0xFF08282F),
     ghostFacet: Color(0xFF0A2C33),
     ghostAlt: Color(0xFF07252B),

@@ -15,13 +15,19 @@ class ItemCategoryPicker extends StatelessWidget {
     required this.selectedId,
     required this.onSelected,
     required this.onCreate,
+    this.withoutCategoryLabel,
     this.error,
   });
 
   final List<Category> categories;
   final String? selectedId;
-  final ValueChanged<String> onSelected;
+
+  /// Recebe `null` se a pessoa escolher ficar sem categoria.
+  final ValueChanged<String?> onSelected;
   final VoidCallback onCreate;
+
+  /// Texto da opção de ficar sem categoria. Sem ele, ela não aparece.
+  final String? withoutCategoryLabel;
   final String? error;
 
   @override
@@ -40,6 +46,14 @@ class ItemCategoryPicker extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
+            if (withoutCategoryLabel case final label?)
+              AppChip(
+                label: label,
+                icon: (color, size) =>
+                    Icon(LucideIcons.layers, color: color, size: size),
+                isSelected: selectedId == null,
+                onTap: () => onSelected(null),
+              ),
             for (final category in categories)
               AppChip(
                 label: category.name,

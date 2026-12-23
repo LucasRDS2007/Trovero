@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
+/// Cores de uma faixa: fundo, faceta e texto.
+typedef BandColors = ({Color base, Color facet, Color ink});
+
 /// Cores que uma categoria pode ter. Cada uma leva o nome de uma pedra.
 ///
 /// São iguais no claro e no escuro: o texto usa sempre [ink], que contrasta com
@@ -78,6 +81,70 @@ enum CategoryColor {
   /// Cor salva com o nome [key]. Se não existir mais, usa a primeira.
   static CategoryColor fromKey(String? key) =>
       values.firstWhere((color) => color.key == key, orElse: () => aqua);
+
+  /// Como [fromKey], mas `null` em item sem categoria.
+  static CategoryColor? ofCategory(String? key) =>
+      key == null ? null : fromKey(key);
+
+  /// Cores da faixa de um item em listas que misturam categorias. Sem [color],
+  /// são as de item sem categoria.
+  static BandColors bandOf(BuildContext context, CategoryColor? color) {
+    final colors = AppColors.of(context);
+    return color == null
+        ? (base: colors.loose, facet: colors.looseFacet, ink: colors.onLoose)
+        : (base: color.base, facet: color.facet, ink: color.ink);
+  }
+
+  /// Outro tom das mesmas cores, sempre para longe do texto.
+  static BandColors _shifted(BandColors band) {
+    final hasLightInk =
+        ThemeData.estimateBrightnessForColor(band.ink) == Brightness.light;
+    final target = hasLightInk ? Colors.black : Colors.white;
+    return (
+      base: Color.lerp(band.base, target, .22)!,
+      facet: Color.lerp(band.facet, target, .22)!,
+      ink: band.ink,
+    );
+  }
+
+  /// Cores de quem ainda não tem uma categoria: as da marca.
+  static BandColors brandBand(BuildContext context) {
+    final colors = AppColors.of(context);
+    return (
+      base: colors.secondary,
+      facet: colors.secondaryFacet,
+      ink: colors.onSecondary,
+    );
+  }
+
+  /// Cores da faixa que tem [colors], pela principal. Sem nenhuma, as da marca.
+  /// Se ficarem iguais às de [previous], a faixa vizinha, muda um pouco o tom.
+  static BandColors mainBandOf(
+    BuildContext context,
+    List<CategoryColor?> colors, {
+    BandColors? previous,
+  }) {
+    final band = colors.isEmpty
+        ? brandBand(context)
+        : bandOf(context, colors.first);
+    return band.base == previous?.base ? _shifted(band) : band;
+  }
+
+  static List<Color> basesOf(
+    BuildContext context,
+    Iterable<CategoryColor?> colors,
+  ) => [for (final color in colors) bandOf(context, color).base];
+
+  /// Cores que acompanham a principal, a primeira de [colors], na capa. Ao lado de
+  /// uma foto, usam o segundo tom, para não se emendarem com a faixa vizinha.
+  static List<Color> coverOf(
+    BuildContext context,
+    List<CategoryColor?> colors, {
+    required bool hasPhoto,
+  }) => [
+    for (final color in colors.skip(1))
+      hasPhoto ? bandOf(context, color).facet : bandOf(context, color).base,
+  ];
 
   final String label;
 

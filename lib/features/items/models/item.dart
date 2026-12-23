@@ -75,6 +75,14 @@ class Item extends SyncRecord<Item> {
 
   ItemStatus get status => ItemStatus.fromId(statusId);
 
+  /// Sem categoria e em uma coleção só: deixa de existir se sair dela.
+  bool get isOnlyInOneCollection =>
+      categoryId == null && collectionIds.length == 1;
+
+  /// O que mostrar no lugar da categoria quando o item não tem uma.
+  String get withoutCategoryLabel =>
+      isOnlyInOneCollection ? 'Só nesta coleção' : 'Só em coleções';
+
   /// A foto de [image], quando ela está no aparelho.
   Photo? get photo => ImageStorage.instance.photoOf(image);
 
@@ -120,6 +128,29 @@ class Item extends SyncRecord<Item> {
     description: description,
     notes: notes,
   );
+
+  Item withCategory(String categoryId) => edited(
+    name: name,
+    categoryId: categoryId,
+    statusId: statusId,
+    description: description,
+    notes: notes,
+  );
+
+  Item withCollections(Iterable<String> collectionIds) => Item(
+    id: id,
+    sync: sync,
+    name: name,
+    categoryId: categoryId,
+    statusId: statusId,
+    description: description,
+    notes: notes,
+    image: image,
+    collectionIds: collectionIds.toList(),
+  );
+
+  Item withoutCollection(String collectionId) =>
+      withCollections(collectionIds.where((id) => id != collectionId));
 
   /// Texto em branco vale como não preenchido.
   static String? _clean(String? text) {

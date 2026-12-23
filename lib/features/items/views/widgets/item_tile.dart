@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
@@ -14,6 +15,7 @@ class ItemTile extends StatelessWidget {
     required this.item,
     required this.category,
     required this.onTap,
+    this.isSelected,
   });
 
   final Item item;
@@ -22,18 +24,23 @@ class ItemTile extends StatelessWidget {
   final Category? category;
   final VoidCallback onTap;
 
+  /// Em listas de escolha, mostra a marcação no lugar do status.
+  final bool? isSelected;
+
   static const double _minHeight = 78;
-  static const double _avatarSize = 50;
+  static const double avatarSize = 50;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final texts = Theme.of(context).textTheme;
     final status = item.status.nameIn(category?.statusNames);
+    final origin = category?.name ?? 'Só em coleção';
 
     return Semantics(
       container: true,
       button: true,
+      selected: isSelected,
       child: InkWell(
         onTap: onTap,
         child: Container(
@@ -64,7 +71,7 @@ class ItemTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      '${category?.name ?? 'Só em coleção'} · $status',
+                      isSelected == null ? '$origin · $status' : origin,
                       style: texts.titleSmall!.copyWith(
                         fontWeight: FontWeight.w400,
                         color: colors.textSecondary,
@@ -75,11 +82,14 @@ class ItemTile extends StatelessWidget {
                   ],
                 ),
               ),
-              ItemStatusIcon(
-                status: item.status,
-                color: colors.textSecondary,
-                size: 20,
-              ),
+              if (isSelected case final isSelected?)
+                _check(colors, isSelected)
+              else
+                ItemStatusIcon(
+                  status: item.status,
+                  color: colors.textSecondary,
+                  size: 20,
+                ),
             ],
           ),
         ),
@@ -87,28 +97,45 @@ class ItemTile extends StatelessWidget {
     );
   }
 
+  Widget _check(AppColors colors, bool isSelected) {
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: isSelected ? colors.primary : colors.surface,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: isSelected ? colors.primary : colors.textHint,
+          width: 2,
+        ),
+      ),
+      child: isSelected
+          ? Icon(LucideIcons.check, size: 18, color: colors.onPrimary)
+          : null,
+    );
+  }
+
   /// A foto ou, sem ela, o ícone da categoria.
   Widget _avatar(BuildContext context) {
-    final colors = AppColors.of(context);
-    final color = category == null
-        ? null
-        : CategoryColor.fromKey(category!.colorKey);
+    final colors = CategoryColor.bandOf(
+      context,
+      CategoryColor.ofCategory(category?.colorKey),
+    );
     final photo = item.photo;
 
     return Container(
-      width: _avatarSize,
-      height: _avatarSize,
+      width: avatarSize,
+      height: avatarSize,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: color?.base ?? colors.secondary,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: colors.base, shape: BoxShape.circle),
       child: photo != null
           ? AppPhoto(photo)
           : Icon(
-              CategoryIcon.fromKey(category?.iconKey).data,
+              category == null
+                  ? LucideIcons.layers
+                  : CategoryIcon.fromKey(category!.iconKey).data,
               size: 24,
-              color: color?.ink ?? colors.onSecondary,
+              color: colors.ink,
             ),
     );
   }

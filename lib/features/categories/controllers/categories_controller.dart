@@ -4,6 +4,7 @@ import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/shared/theme/category_color.dart';
 
 /// Categorias do usuário, sempre em dia com o que está salvo.
 class CategoriesController extends ChangeNotifier {
@@ -27,6 +28,10 @@ class CategoriesController extends ChangeNotifier {
     }
     return null;
   }
+
+  /// Cor da categoria do item, ou `null` se ele não tem uma.
+  CategoryColor? colorOf(Item item) =>
+      CategoryColor.ofCategory(byId(item.categoryId)?.category.colorKey);
 
   Future<void> save(Category category) => _categories.save(category);
 

@@ -1,23 +1,33 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:trovero/features/categories/models/category_summary.dart';
-import 'package:trovero/shared/theme/category_color.dart';
-import 'package:trovero/shared/theme/category_icon.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
 
-/// Ícone, nome e resumo de uma categoria, dentro da faixa dela.
-class CategoryBandContent extends StatelessWidget {
-  const CategoryBandContent({super.key, required this.summary});
+/// Ícone, nome e resumo dentro de uma `AppBand`.
+class AppBandContent extends StatelessWidget {
+  const AppBandContent({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.ink,
+    this.titleLines = 1,
+  });
 
-  final CategorySummary summary;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+
+  /// Cor do texto e do ícone.
+  final Color ink;
+  final int titleLines;
 
   static const double _minBandHeight = 123;
   static const double _gap = 3;
 
   /// Altura da faixa: a do desenho, ou mais se a fonte do celular for grande.
-  static double bandHeightOf(BuildContext context) {
+  static double bandHeightOf(BuildContext context, {int titleLines = 1}) {
     final texts = Theme.of(context).textTheme;
     final scaler = MediaQuery.textScalerOf(context);
     double lineHeight(TextStyle style) =>
@@ -26,7 +36,7 @@ class CategoryBandContent extends StatelessWidget {
     return math.max(
       _minBandHeight,
       AppBand.padding.vertical +
-          lineHeight(texts.headlineMedium!) +
+          lineHeight(texts.headlineMedium!) * titleLines +
           _gap +
           lineHeight(texts.titleSmall!),
     );
@@ -35,13 +45,11 @@ class CategoryBandContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = Theme.of(context).textTheme;
-    final category = summary.category;
-    final ink = CategoryColor.fromKey(category.colorKey).ink;
 
     return Row(
       spacing: 14,
       children: [
-        Icon(CategoryIcon.fromKey(category.iconKey).data, size: 30, color: ink),
+        Icon(icon, size: 30, color: ink),
         Expanded(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -49,13 +57,13 @@ class CategoryBandContent extends StatelessWidget {
             spacing: _gap,
             children: [
               AppFittedTitle(
-                category.name,
+                title,
                 style: texts.headlineMedium!.copyWith(color: ink),
-                maxLines: 1,
+                maxLines: titleLines,
                 isHeader: false,
               ),
               Text(
-                summary.description,
+                subtitle,
                 style: texts.titleSmall!.copyWith(color: ink),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

@@ -95,7 +95,7 @@ class PhotoCropPage extends StatelessWidget {
   }
 
   Widget _listPreview(BuildContext context, Photo photo) {
-    final colors = AppColors.of(context);
+    final colors = CategoryColor.bandOf(context, color);
     final texts = Theme.of(context).textTheme;
 
     return Column(
@@ -107,15 +107,13 @@ class PhotoCropPage extends StatelessWidget {
         ),
         ExcludeSemantics(
           child: AppBand(
-            color: color?.base ?? colors.secondary,
+            color: colors.base,
             photo: photo,
             minHeight: AppBand.photoHeight,
             closed: true,
             child: AppFittedTitle(
               name,
-              style: texts.headlineSmall!.copyWith(
-                color: color?.ink ?? colors.onSecondary,
-              ),
+              style: texts.headlineSmall!.copyWith(color: colors.ink),
               minFontSize: 20,
             ),
           ),

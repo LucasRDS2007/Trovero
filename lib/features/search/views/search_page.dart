@@ -1,9 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/collections/controllers/collections_controller.dart';
+import 'package:trovero/features/collections/models/collection_summary.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_page.dart';
@@ -17,7 +17,7 @@ import 'package:trovero/shared/widgets/app_chip.dart';
 import 'package:trovero/shared/widgets/app_icon_button.dart';
 import 'package:trovero/shared/widgets/app_search_field.dart';
 
-/// Busca em todos os itens, com filtros por status e categoria.
+/// Busca em todos os itens, com filtros por status, categoria e coleção.
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
 
@@ -34,36 +34,37 @@ class SearchPage extends StatelessWidget {
 
     // Rola tudo junto: com o teclado aberto em tela baixa, sobra pouco espaço.
     return Scaffold(
-      body: CustomScrollView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
-          SliverToBoxAdapter(child: _header(context, controller)),
-          if (results.isEmpty)
-            SliverToBoxAdapter(child: _empty(context, controller))
-          else
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                AppSizes.xl,
-                0,
-                AppSizes.xl,
-                MediaQuery.paddingOf(context).bottom + AppSizes.xl,
+      body: SafeArea(
+        bottom: false,
+        child: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            SliverToBoxAdapter(child: _header(context, controller)),
+            if (results.isEmpty)
+              SliverToBoxAdapter(child: _empty(context, controller))
+            else
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSizes.xl,
+                  0,
+                  AppSizes.xl,
+                  MediaQuery.paddingOf(context).bottom + AppSizes.xl,
+                ),
+                sliver: SliverList.builder(
+                  itemCount: results.length,
+                  itemBuilder: (context, index) =>
+                      _tile(context, results[index]),
+                ),
               ),
-              sliver: SliverList.builder(
-                itemCount: results.length,
-                itemBuilder: (context, index) => _tile(context, results[index]),
-              ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget _header(BuildContext context, ItemSearchController controller) {
     return Padding(
-      padding: EdgeInsets.only(
-        top: math.max(48, MediaQuery.viewPaddingOf(context).top),
-        bottom: AppSizes.xs,
-      ),
+      padding: EdgeInsets.only(top: AppSizes.sm, bottom: AppSizes.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSizes.md,
@@ -127,6 +128,15 @@ class SearchPage extends StatelessWidget {
               color: CategoryColor.fromKey(summary.category.colorKey),
               isSelected: controller.categoryId == summary.category.id,
               onTap: () => controller.toggleCategory(summary.category.id),
+            ),
+          for (final CollectionSummary(:collection)
+              in context.watch<CollectionsController>().summaries)
+            AppChip(
+              label: collection.name,
+              icon: (color, size) =>
+                  Icon(LucideIcons.layers, color: color, size: size),
+              isSelected: controller.collectionId == collection.id,
+              onTap: () => controller.toggleCollection(collection.id),
             ),
         ],
       ),

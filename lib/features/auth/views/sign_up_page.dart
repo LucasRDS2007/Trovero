@@ -23,26 +23,29 @@ class SignUpPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const AppHeader(
-              title: 'Criar conta',
-              subtitle: 'Tudo o que você quer, num lugar só',
-            ),
-            Container(
-              constraints: const BoxConstraints(
-                maxWidth: AppSizes.maxContentWidth,
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const AppHeader(
+                title: 'Criar conta',
+                subtitle: 'Tudo o que você quer, num lugar só',
               ),
-              padding: EdgeInsets.fromLTRB(
-                AppSizes.page,
-                AppSizes.xxl,
-                AppSizes.page,
-                AppSizes.page + MediaQuery.viewPaddingOf(context).bottom,
+              Container(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSizes.maxContentWidth,
+                ),
+                padding: EdgeInsets.fromLTRB(
+                  AppSizes.page,
+                  AppSizes.xxl,
+                  AppSizes.page,
+                  AppSizes.page + MediaQuery.viewPaddingOf(context).bottom,
+                ),
+                child: _form(context),
               ),
-              child: _form(context),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

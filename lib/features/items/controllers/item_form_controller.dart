@@ -1,17 +1,23 @@
 import 'package:flutter/widgets.dart';
+import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/shared/models/photo.dart';
 
-/// O que a tela de item precisa para abrir: um [item] para editar, ou a
-/// categoria já escolhida para um novo.
-typedef ItemFormArguments = ({Item? item, String? categoryId});
+/// O que a tela de item precisa para abrir: um [item] para editar ou, para um
+/// novo, a categoria já escolhida ou a coleção em que ele vai entrar.
+typedef ItemFormArguments = ({
+  Item? item,
+  String? categoryId,
+  ItemCollection? collection,
+});
 
 /// Estado e ações da tela de criar ou editar um item.
 class ItemFormController extends ChangeNotifier {
   ItemFormController(this._items, ItemFormArguments arguments)
     : _item = arguments.item,
+      collection = arguments.collection,
       _categoryId = arguments.item?.categoryId ?? arguments.categoryId,
       _status = arguments.item?.status ?? ItemStatus.onList,
       _photo = arguments.item?.photo,
@@ -24,6 +30,9 @@ class ItemFormController extends ChangeNotifier {
 
   final ItemsController _items;
   final Item? _item;
+
+  /// Coleção em que o item novo vai entrar.
+  final ItemCollection? collection;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController name;
@@ -46,15 +55,24 @@ class ItemFormController extends ChangeNotifier {
   bool _submitted = false;
   bool _isSaving = false;
 
-  /// Só um item que já está em uma coleção pode ficar sem categoria.
-  bool get _needsCategory =>
-      _categoryId == null && (_item?.collectionIds.isEmpty ?? true);
+  /// Só um item de coleção pode ficar sem categoria.
+  bool get canSkipCategory =>
+      collection != null || (_item?.collectionIds.isNotEmpty ?? false);
+
+  bool get _needsCategory => _categoryId == null && !canSkipCategory;
+
+  /// Texto da opção de ficar sem categoria, se ela existir.
+  String? get withoutCategoryLabel => !canSkipCategory
+      ? null
+      : collection == null
+      ? 'Só em coleção'
+      : 'Só em ${collection!.name}';
 
   /// Aparece depois da primeira tentativa de salvar.
   String? get categoryError =>
       _submitted && _needsCategory ? 'Escolha uma categoria.' : null;
 
-  void selectCategory(String id) {
+  void selectCategory(String? id) {
     _categoryId = id;
     notifyListeners();
   }
@@ -95,6 +113,7 @@ class ItemFormController extends ChangeNotifier {
           statusId: _status.id,
           description: description.text,
           notes: notes.text,
+          collectionIds: [?collection?.id],
         );
     try {
       await (_photoChanged ? _items.setPhoto(item, _photo) : _items.save(item));

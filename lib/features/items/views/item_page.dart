@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/collections/views/widgets/item_collections_section.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
@@ -65,51 +66,62 @@ class ItemPage extends StatelessWidget {
       extendBody: true,
       backgroundColor: color?.pageBackground(context),
       bottomNavigationBar: const HomeBottomBar(),
-      body: Builder(
-        builder: (context) => SingleChildScrollView(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.paddingOf(context).bottom + AppSizes.xl,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppHeader(
-                title: current.name,
-                subtitle: category?.name ?? 'Só nesta coleção',
-                color: color,
-                style: AppHeaderStyle.hero,
-                photo: current.photo,
-                actions: [
-                  (
-                    icon: LucideIcons.image,
-                    tooltip: current.photo == null ? 'Usar foto' : 'Mudar foto',
-                    onPressed: () => _changePhoto(context, current, color),
-                  ),
-                  (
-                    icon: LucideIcons.pencil,
-                    tooltip: 'Editar item',
-                    onPressed: () => ItemFormPage.edit(context, current),
-                  ),
-                  (
-                    icon: LucideIcons.trash2,
-                    tooltip: 'Excluir item',
-                    onPressed: () => _delete(context, current),
-                  ),
-                ],
-              ),
-              Container(
-                constraints: const BoxConstraints(
-                  maxWidth: AppSizes.maxContentWidth,
+      body: SafeArea(
+        bottom: false,
+        child: Builder(
+          builder: (context) => SingleChildScrollView(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.paddingOf(context).bottom + AppSizes.xl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppHeader(
+                  title: current.name,
+                  subtitle: category?.name ?? current.withoutCategoryLabel,
+                  isLoose: category == null,
+                  color: color,
+                  style: AppHeaderStyle.hero,
+                  photo: current.photo,
+                  actions: [
+                    (
+                      icon: LucideIcons.image,
+                      tooltip: current.photo == null
+                          ? 'Usar foto'
+                          : 'Mudar foto',
+                      onPressed: () => _changePhoto(context, current, color),
+                    ),
+                    (
+                      icon: LucideIcons.pencil,
+                      tooltip: 'Editar item',
+                      onPressed: () => ItemFormPage.edit(context, current),
+                    ),
+                    (
+                      icon: LucideIcons.trash2,
+                      tooltip: 'Excluir item',
+                      onPressed: () => _delete(context, current),
+                    ),
+                  ],
                 ),
-                padding: const EdgeInsets.fromLTRB(
-                  AppSizes.xl,
-                  14,
-                  AppSizes.xl,
-                  0,
+                Container(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppSizes.maxContentWidth,
+                  ),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSizes.xl,
+                    14,
+                    AppSizes.xl,
+                    0,
+                  ),
+                  child: _details(
+                    context,
+                    current,
+                    color,
+                    category?.statusNames,
+                  ),
                 ),
-                child: _details(context, current, color, category?.statusNames),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -157,6 +169,11 @@ class ItemPage extends StatelessWidget {
               label: const Text('Adicionar observações'),
             ),
           ),
+        ItemCollectionsSection(
+          item: item,
+          ink: ink,
+          onDelete: () => _delete(context, item),
+        ),
       ],
     );
   }

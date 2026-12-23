@@ -9,6 +9,7 @@ class AppBandData {
     required this.facetColor,
     required this.child,
     this.photo,
+    this.coverColors = const [],
     this.height,
     this.onTap,
   });
@@ -17,6 +18,9 @@ class AppBandData {
   final Color facetColor;
   final Widget child;
   final Photo? photo;
+
+  /// Ver `AppBand.coverColors`.
+  final List<Color> coverColors;
 
   /// Só se for diferente da altura das outras.
   final double? height;
@@ -27,6 +31,8 @@ class AppBandData {
 ///
 /// A última sempre termina inclinada, com o fundo da tela aparecendo embaixo,
 /// para ficar claro que a lista acabou.
+///
+/// Uma linha sutil separa cada faixa da anterior.
 ///
 /// Não rola sozinha: coloque dentro de uma área rolável.
 class AppBandList extends StatelessWidget {
@@ -71,6 +77,8 @@ class AppBandList extends StatelessWidget {
                 color: band.color,
                 facetColor: band.facetColor,
                 photo: band.photo,
+                coverColors: band.coverColors,
+                hasDivider: index > 0,
                 closed: index == bands.length - 1,
                 onTap: band.onTap,
                 child: band.child,

@@ -4,10 +4,17 @@ import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 
-/// Convite para criar a primeira categoria.
-class CreateFirstCategory extends StatelessWidget {
-  const CreateFirstCategory({super.key, required this.onTap});
+/// Convite para criar o primeiro registro de uma área vazia.
+class AppInviteBand extends StatelessWidget {
+  const AppInviteBand({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.onTap,
+  });
 
+  final String title;
+  final String message;
   final VoidCallback onTap;
 
   static const double minHeight = 224;
@@ -32,13 +39,13 @@ class CreateFirstCategory extends StatelessWidget {
               spacing: AppSizes.sm,
               children: [
                 Text(
-                  'Crie sua primeira categoria',
+                  title,
                   style: texts.headlineMedium!.copyWith(
                     color: colors.onSecondary,
                   ),
                 ),
                 Text(
-                  'Livros, filmes, lugares. O tema é você quem escolhe.',
+                  message,
                   style: texts.titleMedium!.copyWith(
                     color: colors.onSecondary,
                     fontWeight: FontWeight.w400,

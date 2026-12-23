@@ -7,15 +7,16 @@ import 'package:trovero/features/categories/controllers/categories_controller.da
 import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/categories/views/category_page.dart';
-import 'package:trovero/features/categories/views/widgets/category_band_content.dart';
-import 'package:trovero/features/categories/views/widgets/create_first_category.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/search/views/search_page.dart';
 import 'package:trovero/shared/theme/category_color.dart';
+import 'package:trovero/shared/theme/category_icon.dart';
+import 'package:trovero/shared/widgets/app_band_content.dart';
 import 'package:trovero/shared/widgets/app_band_list.dart';
 import 'package:trovero/shared/widgets/app_floating_button.dart';
 import 'package:trovero/shared/widgets/app_ghost_bands.dart';
 import 'package:trovero/shared/widgets/app_icon_button.dart';
+import 'package:trovero/shared/widgets/app_invite_band.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
 
 /// Área Categorias, a primeira da `HomePage`.
@@ -50,11 +51,15 @@ class CategoriesView extends StatelessWidget {
       child: Column(
         children: [
           const AppPageTitle(title: _title),
-          CreateFirstCategory(onTap: () => _create(context)),
+          AppInviteBand(
+            title: 'Crie sua primeira categoria',
+            message: 'Livros, filmes, lugares. O tema é você quem escolhe.',
+            onTap: () => _create(context),
+          ),
           AppGhostBands(
             height: math.max(
               MediaQuery.paddingOf(context).bottom,
-              availableHeight - CreateFirstCategory.minHeight,
+              availableHeight - AppInviteBand.minHeight,
             ),
           ),
         ],
@@ -86,7 +91,7 @@ class CategoriesView extends StatelessWidget {
                   ],
                 ),
                 AppBandList(
-                  bandHeight: CategoryBandContent.bandHeightOf(context),
+                  bandHeight: AppBandContent.bandHeightOf(context),
                   bottomInset: AppFloatingButton.clearanceOf(context),
                   bands: [
                     for (final summary in summaries) _band(context, summary),
@@ -116,7 +121,12 @@ class CategoriesView extends StatelessWidget {
       color: color.base,
       facetColor: color.facet,
       onTap: () => _open(context, summary),
-      child: CategoryBandContent(summary: summary),
+      child: AppBandContent(
+        icon: CategoryIcon.fromKey(summary.category.iconKey).data,
+        title: summary.category.name,
+        subtitle: summary.description,
+        ink: color.ink,
+      ),
     );
   }
 }

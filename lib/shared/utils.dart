@@ -231,6 +231,40 @@ class Utils {
     ).replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
   }
 
+  /// Busca por todas as palavras de [texto] no nome ou na descrição, sem contar
+  /// acentos e maiúsculas. Os achados pelo nome vêm antes; em cada grupo, vale a
+  /// ordem de [lista]. Sem texto, devolve todos.
+  static List<T> buscar<T>(
+    Iterable<T> lista,
+    String texto, {
+    required String Function(T) nome,
+    required String? Function(T) descricao,
+  }) {
+    final palavras = semAcentos(
+      texto,
+    ).split(RegExp(r'\s+')).where((palavra) => palavra.isNotEmpty).toList();
+    final porNome = <T>[];
+    final porDescricao = <T>[];
+
+    for (final valor in lista) {
+      final soNome = semAcentos(nome(valor));
+      final tudo = '$soNome ${semAcentos(descricao(valor) ?? '')}';
+      if (palavras.every(soNome.contains)) {
+        porNome.add(valor);
+      } else if (palavras.every(tudo.contains)) {
+        porDescricao.add(valor);
+      }
+    }
+    return [...porNome, ...porDescricao];
+  }
+
+  /// `Nenhum item`, `1 item`, `4 itens`.
+  static String contarItens(int quantidade) => switch (quantidade) {
+    0 => 'Nenhum item',
+    1 => '1 item',
+    _ => '$quantidade itens',
+  };
+
   // ---------------------------------------------------------------------------
   // Helpers privados
   // ---------------------------------------------------------------------------

@@ -1,0 +1,202 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/collections/controllers/collections_controller.dart';
+import 'package:trovero/features/collections/models/collection_summary.dart';
+import 'package:trovero/features/collections/views/add_items_page.dart';
+import 'package:trovero/features/collections/views/collection_form_page.dart';
+import 'package:trovero/features/home/views/home_bottom_bar.dart';
+import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/views/item_page.dart';
+import 'package:trovero/features/items/views/widgets/item_band_content.dart';
+import 'package:trovero/shared/theme/app_sizes.dart';
+import 'package:trovero/shared/theme/category_color.dart';
+import 'package:trovero/shared/widgets/app_band.dart';
+import 'package:trovero/shared/widgets/app_band_list.dart';
+import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
+import 'package:trovero/shared/widgets/app_floating_button.dart';
+import 'package:trovero/shared/widgets/app_header.dart';
+
+/// Coleção aberta, com os itens dela.
+class CollectionPage extends StatelessWidget {
+  const CollectionPage({super.key, required this.summary});
+
+  static const String route = '/collection';
+
+  /// Como a coleção estava ao abrir a tela.
+  final CollectionSummary summary;
+
+  Future<void> _delete(BuildContext context, CollectionSummary summary) async {
+    final controller = context.read<CollectionsController>();
+    final confirmed = await AppConfirmDialog.show(
+      context,
+      title: 'Excluir ${summary.collection.name}?',
+      message: summary.deleteMessage,
+      confirmLabel: 'Excluir coleção',
+    );
+    if (!confirmed || !context.mounted) return;
+    Navigator.pop(context);
+    await controller.delete(summary);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Depois de excluída, mostra a última versão enquanto a tela fecha.
+    final current =
+        context.watch<CollectionsController>().byId(summary.collection.id) ??
+        summary;
+    final collection = current.collection;
+    final isEmpty = current.items.isEmpty;
+    final colors = current.mainColors(
+      context.watch<CategoriesController>().colorOf,
+    );
+
+    return Scaffold(
+      extendBody: true,
+      bottomNavigationBar: const HomeBottomBar(),
+      body: SafeArea(
+        bottom: false,
+        child: Builder(
+          builder: (context) => Stack(
+            children: [
+              Positioned.fill(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppHeader(
+                        title: collection.name,
+                        subtitle: [
+                          ?collection.description,
+                          current.countLabel,
+                        ].join('\n'),
+                        isLargeTitle: true,
+                        color: colors.firstOrNull,
+                        isLoose: !isEmpty && colors.first == null,
+                        // Uma cor só já é a do próprio cabeçalho. Com foto, a
+                        // principal também.
+                        coverColors: colors.length < 2
+                            ? const []
+                            : collection.photo == null
+                            ? CategoryColor.basesOf(context, colors)
+                            : CategoryColor.coverOf(
+                                context,
+                                colors,
+                                hasPhoto: true,
+                              ),
+                        photo: collection.photo,
+                        style: isEmpty
+                            ? AppHeaderStyle.slanted
+                            : AppHeaderStyle.flat,
+                        actions: [
+                          (
+                            icon: LucideIcons.pencil,
+                            tooltip: 'Editar coleção',
+                            onPressed: () => Navigator.pushNamed(
+                              context,
+                              CollectionFormPage.route,
+                              arguments: current,
+                            ),
+                          ),
+                          (
+                            icon: LucideIcons.trash2,
+                            tooltip: 'Excluir coleção',
+                            onPressed: () => _delete(context, current),
+                          ),
+                        ],
+                      ),
+                      if (isEmpty)
+                        _empty(context)
+                      else
+                        _items(context, current, colors),
+                    ],
+                  ),
+                ),
+              ),
+              AppFloatingButton(
+                label: 'Adicionar itens',
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AddItemsPage.route,
+                  arguments: collection,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _empty(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSizes.xl,
+        AppSizes.xl,
+        AppSizes.xl,
+        AppFloatingButton.clearanceOf(context),
+      ),
+      child: Text(
+        'Nada por aqui ainda. Toque em Adicionar itens para escolher os '
+        'primeiros.',
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+    );
+  }
+
+  Widget _items(
+    BuildContext context,
+    CollectionSummary summary,
+    List<CategoryColor?> headerColors,
+  ) {
+    final categories = context.watch<CategoriesController>();
+    final bands = <AppBandData>[];
+    var previous = CategoryColor.mainBandOf(context, headerColors);
+    for (final item in summary.items) {
+      final category = categories.byId(item.categoryId)?.category;
+      final colors = CategoryColor.mainBandOf(context, [
+        categories.colorOf(item),
+      ], previous: previous);
+      previous = colors;
+      bands.add(
+        _band(context, item, colors, category?.name, category?.statusNames),
+      );
+    }
+
+    return Transform.translate(
+      // A primeira faixa se encaixa sobre a base do cabeçalho.
+      offset: const Offset(0, -AppBand.slant),
+      child: AppBandList(
+        firstIndex: 1,
+        bandHeight: ItemBandContent.bandHeightOf(context),
+        bottomInset: AppFloatingButton.clearanceOf(context),
+        bands: bands,
+      ),
+    );
+  }
+
+  AppBandData _band(
+    BuildContext context,
+    Item item,
+    BandColors colors,
+    String? categoryName,
+    List<String>? statusNames,
+  ) {
+    final photo = item.photo;
+    return AppBandData(
+      color: colors.base,
+      facetColor: colors.facet,
+      photo: photo,
+      height: photo == null ? null : ItemBandContent.photoBandHeightOf(context),
+      onTap: () =>
+          Navigator.pushNamed(context, ItemPage.route, arguments: item),
+      child: ItemBandContent(
+        item: item,
+        ink: colors.ink,
+        subtitle: categoryName ?? item.withoutCategoryLabel,
+        statusNames: statusNames,
+      ),
+    );
+  }
+}

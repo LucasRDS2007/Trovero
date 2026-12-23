@@ -36,7 +36,8 @@ tutorial inicial e entrar como convidado.
 Regras dos itens:
 - Todo item tem uma categoria, com uma exceção: o item criado só para uma coleção
   pode não ter (`categoryId` opcional) e aparece como "Só nesta coleção".
-- Embaixo do nome, as listas mostram o começo da descrição, em uma linha.
+- Embaixo do nome, as listas mostram o começo da descrição, em uma linha. Na
+  coleção aberta, mostram a categoria.
 - O status fica à direita; em item com foto, vai para uma linha própria embaixo,
   separado do nome e da descrição.
 - Os status são sempre três. `Category.statusNames` guarda os três nomes, ou `null`
@@ -46,11 +47,22 @@ Regras dos itens:
   trocar para mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
   categoria e fica no aparelho.
 - A busca olha nome e descrição de todos os itens, sem diferenciar acentos nem
-  maiúsculas, com filtros por status e categoria.
+  maiúsculas, com filtros por status, categoria e coleção.
 - Excluir uma categoria exclui os itens dela.
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
 - As duas exclusões pedem confirmação antes.
+- O item guarda os ids das coleções (`collectionIds`); a coleção não guarda itens.
+- Tirar um item sem categoria da última coleção pede uma categoria para ele ou a
+  exclusão.
+- Coleções são listadas em faixas inclinadas, como categorias e itens. A cor não é
+  escolhida: vem dos itens (`CollectionSummary.mainColors`). O fundo é a cor com
+  mais itens; a segunda e a terceira ficam lado a lado à direita. Com foto, ela ocupa
+  esse lugar, e o segundo tom da segunda cor vira uma face estreita encostada nela, fora
+  do texto. O topo da coleção aberta usa as mesmas cores.
+- Na coleção, cada item usa a cor da sua categoria, e faixas vizinhas da mesma cor
+  variam o tom (`CategoryColor.mainBandOf`).
+- Tocar em uma coleção nos detalhes do item leva à área Coleções, sem empilhar telas.
 
 ## Princípios
 
@@ -116,6 +128,8 @@ lib/
   qualquer quantidade de dados: nenhum, poucos ou muitos.
 - Formulários têm largura máxima (`AppSizes.maxContentWidth`); listas usam a
   largura toda.
+- O corpo de toda tela fica em um `SafeArea(bottom: false)`: nada passa por baixo da
+  hora e da bateria. Embaixo, cada tela soma o espaço da barra de navegação.
 
 ### Componentes (`lib/shared/widgets`)
 - Nome com prefixo `App` (ex.: `AppButton`, `AppCard`).
@@ -152,8 +166,8 @@ Para criar um novo:
 - Preferências do aparelho (como o tema) ficam no `SettingsRepository`.
 - Fotos: arquivos na pasta do app, pelo `ImageStorage`; o registro guarda só o
   `ImageRef`. A foto fica inteira, e o recorte (`PhotoCrop`) é salvo à parte, para
-  poder ser refeito. O `ItemRepository` apaga a foto trocada, removida ou de item
-  excluído.
+  poder ser refeito. O `LocalPhotoRepository` apaga a foto trocada, removida ou de item
+  excluído, em itens e coleções.
 - Dados de exemplo (mocks) usam os mesmos modelos e repositórios do app real.
 - Registros estendem `SyncRecord` e repositórios estendem `LocalRepository`, que
   já cuida de datas, pendência e exclusão (marca o registro, não apaga).
@@ -175,7 +189,7 @@ Para criar um novo:
 
 - `AppButton`: botão em pílula, preenchido ou `outlined`.
 - `AppTextField`: campo com o rótulo dentro da caixa, validação opcional e várias linhas (`maxLines`).
-- `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo`, a foto fica no topo.
+- `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo` ou `coverColors`, a foto ou as cores ficam no topo.
 - `AppFormPage`: estrutura das telas de formulário, com fechar, prévia e botão fixo.
 - `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.
 - `AppPhoto`: foto que preenche o espaço a partir do recorte escolhido, leve para listas.
@@ -183,9 +197,12 @@ Para criar um novo:
 - `AppLogo`: símbolo do Trovero.
 - `AppPageTitle`: título das áreas da barra de baixo, com ações.
 - `AppFittedTitle`: título que diminui até caber, sem quebrar palavras.
-- `AppBand`: faixa inclinada, a forma base das listas; com `photo`, a foto vira uma faceta à direita.
-- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo.
+- `AppBand`: faixa inclinada, a forma base das listas; com `photo` ou `coverColors`, a foto ou as cores viram uma faceta à direita.
+- `AppBandContent`: ícone, nome e resumo dentro de uma faixa.
+- `AppFacets`: cores lado a lado, com cortes inclinados.
+- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo. Uma linha sutil separa as faixas.
 - `AppGhostBands`: faixas apagadas para telas vazias.
+- `AppInviteBand`: convite para criar o primeiro registro de uma área vazia.
 - `AppFloatingButton`: botão de adicionar acima da barra de baixo.
 - `AppIconButton`: botão só com ícone.
 - `AppConfirmDialog`: confirmação antes de excluir.
@@ -196,4 +213,5 @@ Para criar um novo:
 - `HomeBottomBar` (em `features/home`): barra de baixo.
 - `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.
 - `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
-- `ItemTile` (em `features/items`): linha compacta de um item, usada na busca.
+- `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
+- `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.

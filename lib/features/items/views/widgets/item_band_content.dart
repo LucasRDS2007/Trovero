@@ -13,11 +13,15 @@ class ItemBandContent extends StatelessWidget {
     super.key,
     required this.item,
     required this.ink,
+    this.subtitle,
     this.statusNames,
   });
 
   final Item item;
   final Color ink;
+
+  /// Embaixo do nome. Sem ele, é o começo da descrição.
+  final String? subtitle;
 
   /// Nomes dos status na categoria (ver `ItemStatus.nameIn`).
   final List<String>? statusNames;
@@ -70,7 +74,7 @@ class ItemBandContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasPhoto = item.photo != null;
     final small = _small(context).copyWith(color: ink);
-    final description = item.descriptionPreview;
+    final description = subtitle ?? item.descriptionPreview;
 
     return LayoutBuilder(
       builder: (context, constraints) {

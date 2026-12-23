@@ -18,10 +18,10 @@ class LoginPage extends StatelessWidget {
   // Posição da pedra, que sangra pelo topo e pela direita da tela.
   static const double _logoSize = 440;
   static const double _logoLeft = 74;
-  static const double _logoTop = -122;
+  static const double _logoTop = -158;
 
   /// Onde o conteúdo começa, logo abaixo da ponta da pedra.
-  static const double _contentTop = 296;
+  static const double _contentTop = 260;
 
   void _signIn(BuildContext context) {
     if (!context.read<LoginController>().signIn()) return;
@@ -31,30 +31,35 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppSizes.maxContentWidth,
-            ),
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                const Positioned(
-                  left: _logoLeft,
-                  top: _logoTop,
-                  child: ExcludeSemantics(child: AppLogo(size: _logoSize)),
-                ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    AppSizes.page,
-                    _contentTop,
-                    AppSizes.page,
-                    AppSizes.page + MediaQuery.viewPaddingOf(context).bottom,
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          // O símbolo continua até o topo, por trás da hora.
+          clipBehavior: Clip.none,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.maxContentWidth,
+              ),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  const Positioned(
+                    left: _logoLeft,
+                    top: _logoTop,
+                    child: ExcludeSemantics(child: AppLogo(size: _logoSize)),
                   ),
-                  child: _content(context),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      AppSizes.page,
+                      _contentTop,
+                      AppSizes.page,
+                      AppSizes.page + MediaQuery.viewPaddingOf(context).bottom,
+                    ),
+                    child: _content(context),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

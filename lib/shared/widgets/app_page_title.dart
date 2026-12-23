@@ -11,13 +11,7 @@ class AppPageTitle extends StatelessWidget {
   final String title;
   final List<Widget> actions;
 
-  static const double _topPadding = 54;
   static const double _rowHeight = 70;
-
-  static double _topOf(BuildContext context) => math.max(
-    _topPadding,
-    MediaQuery.viewPaddingOf(context).top + AppSizes.md,
-  );
 
   static double _rowHeightOf(BuildContext context) {
     final style = Theme.of(context).textTheme.displaySmall!;
@@ -27,15 +21,15 @@ class AppPageTitle extends StatelessWidget {
 
   /// Altura total, para quem precisa calcular o espaço que sobra na tela.
   static double heightOf(BuildContext context) =>
-      _topOf(context) + _rowHeightOf(context);
+      AppSizes.lg + _rowHeightOf(context);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: heightOf(context),
-      padding: EdgeInsets.fromLTRB(
+      padding: const EdgeInsets.fromLTRB(
         AppSizes.xl,
-        _topOf(context),
+        AppSizes.lg,
         AppSizes.sm,
         0,
       ),

@@ -1,13 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/models/photo.dart';
-import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
-import 'package:trovero/shared/theme/app_theme.dart';
 import 'package:trovero/shared/theme/category_color.dart';
+import 'package:trovero/shared/widgets/app_facets.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
 import 'package:trovero/shared/widgets/app_icon_button.dart';
 import 'package:trovero/shared/widgets/app_photo.dart';
@@ -32,7 +30,7 @@ enum AppHeaderStyle {
 }
 
 /// Cabeçalho lapidado: faixa colorida com a base inclinada, botão de voltar,
-/// título e subtítulo. Ocupa a largura toda e passa por baixo da barra de status.
+/// título e subtítulo. Ocupa a largura toda.
 ///
 /// ```dart
 /// AppHeader(title: 'Criar conta', subtitle: 'Tudo num lugar só');
@@ -46,6 +44,9 @@ class AppHeader extends StatelessWidget {
     this.actions = const [],
     this.style = AppHeaderStyle.slanted,
     this.photo,
+    this.coverColors = const [],
+    this.isLargeTitle = false,
+    this.isLoose = false,
   });
 
   final String title;
@@ -59,14 +60,30 @@ class AppHeader extends StatelessWidget {
   /// Fica no topo, com corte inclinado, e o título logo abaixo, sobre a cor.
   final Photo? photo;
 
-  static const double _height = 250;
-  static const double _heroHeight = 340;
+  /// Sem [photo], ocupam o lugar dela, lado a lado, em uma área mais baixa. Com
+  /// [photo], a primeira vira uma face entre ela e o título.
+  final List<Color> coverColors;
+
+  bool get hasCover => photo != null || coverColors.isNotEmpty;
+
+  /// Título grande também sem [color].
+  final bool isLargeTitle;
+
+  /// Usa as cores de item sem categoria.
+  final bool isLoose;
+
+  static const double _height = 212;
+  static const double _heroHeight = 302;
   static const double _heroFontSize = 104;
-  static const double _topPadding = 48;
-  static const double _photoHeight = 300;
+  static const double _topPadding = AppSizes.sm;
+  static const double _photoHeight = 264;
+  static const double _facetsHeight = 142;
 
   /// Quanto a base sobe da esquerda para a direita.
   static const double _slant = 26;
+
+  /// Altura da face de cor sobre a foto, no lado direito.
+  static const double _photoFacet = 48;
 
   /// Altura mínima. Em telas baixas (celular deitado), encolhe para sobrar
   /// espaço para o conteúdo.
@@ -77,7 +94,7 @@ class AppHeader extends StatelessWidget {
       );
 
   TextStyle _titleStyle(TextTheme texts) {
-    if (color == null && style != AppHeaderStyle.hero) {
+    if (color == null && !isLargeTitle && style != AppHeaderStyle.hero) {
       return texts.displayMedium!;
     }
     final large = texts.displayLarge!;
@@ -89,40 +106,36 @@ class AppHeader extends StatelessWidget {
     );
   }
 
+  BandColors _colors(BuildContext context) => color != null || isLoose
+      ? CategoryColor.bandOf(context, color)
+      : CategoryColor.brandBand(context);
+
   @override
   Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
-    final ink = color?.ink ?? colors.onSecondary;
-    final topPadding = math.max(
-      _topPadding,
-      MediaQuery.viewPaddingOf(context).top,
-    );
-
-    // Hora e bateria contrastam com o cabeçalho, e não com o tema. Sobre fotos,
-    // ficam claras, com uma sombra atrás.
-    final isDark =
-        photo != null ||
-        ThemeData.estimateBrightnessForColor(ink) == Brightness.light;
-
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppTheme.systemOverlay(
-        isDark ? Brightness.dark : Brightness.light,
-      ),
-      child: CustomPaint(
-        painter: _HeaderPainter(
-          color: color?.base ?? colors.secondary,
-          facetColor: color?.facet ?? colors.secondaryFacet,
-          slant: style == AppHeaderStyle.flat ? 0 : _slant,
-          isHero: style == AppHeaderStyle.hero,
-        ),
-        child: photo == null
-            ? _plain(context, ink, topPadding)
-            : _withPhoto(context, ink, topPadding),
-      ),
-    );
+    final (:base, :facet, :ink) = _colors(context);
+    return hasCover
+        ? _withCover(context, ink)
+        : CustomPaint(
+            painter: _painter(base, facet),
+            child: _plain(context, ink),
+          );
   }
 
-  Widget _plain(BuildContext context, Color ink, double topPadding) {
+  _HeaderPainter _painter(
+    Color base,
+    Color facet, {
+    double coverHeight = 0,
+    Color? coverFacet,
+  }) => _HeaderPainter(
+    color: base,
+    facetColor: facet,
+    slant: style == AppHeaderStyle.flat ? 0 : _slant,
+    coverHeight: coverHeight,
+    coverFacet: coverFacet,
+    isHero: style == AppHeaderStyle.hero,
+  );
+
+  Widget _plain(BuildContext context, Color ink) {
     return Center(
       heightFactor: 1,
       child: Container(
@@ -133,7 +146,10 @@ class AppHeader extends StatelessWidget {
               ? AppSizes.maxContentWidth
               : double.infinity,
         ),
-        padding: EdgeInsets.only(top: topPadding, bottom: _slant + AppSizes.xl),
+        padding: const EdgeInsets.only(
+          top: _topPadding,
+          bottom: _slant + AppSizes.xl,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -144,59 +160,54 @@ class AppHeader extends StatelessWidget {
     );
   }
 
-  Widget _withPhoto(BuildContext context, Color ink, double topPadding) {
-    final photoHeight = math.max(
-      topPadding + AppSizes.touchTarget + _slant + AppSizes.md,
-      math.min(_photoHeight, MediaQuery.sizeOf(context).height * .4),
+  Widget _withCover(BuildContext context, Color ink) {
+    final (:base, :facet, ink: _) = _colors(context);
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final height = math.max(
+      _topPadding + AppSizes.touchTarget + _slant + AppSizes.md,
+      photo == null
+          ? math.min(_facetsHeight, screenHeight * .25)
+          : math.min(_photoHeight, screenHeight * .4),
     );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Stack(
       children: [
-        SizedBox(
-          height: photoHeight,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: ClipPath(
-                  clipper: const _PhotoClipper(_slant),
-                  child: AppPhoto(photo!),
-                ),
-              ),
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                height: topPadding + AppSizes.page,
-                child: const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.black54, Colors.transparent],
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                top: topPadding,
-                left: 0,
-                right: 0,
-                child: _buttons(
-                  context,
-                  ink,
-                  background: color?.base ?? AppColors.of(context).secondary,
-                ),
-              ),
-            ],
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: height,
+          child: photo == null ? AppFacets(coverColors) : AppPhoto(photo!),
+        ),
+        // Por cima da capa, para não aparecer uma linha entre os dois quando a
+        // tela estica ao ser puxada.
+        Positioned.fill(
+          child: CustomPaint(
+            painter: _painter(
+              base,
+              facet,
+              coverHeight: height,
+              coverFacet: photo == null ? null : coverColors.firstOrNull,
+            ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.only(
-            top: AppSizes.sm,
-            bottom: _slant + AppSizes.xl,
-          ),
-          child: _titles(context, ink),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              height: height,
+              padding: const EdgeInsets.only(top: _topPadding),
+              alignment: Alignment.topCenter,
+              child: _buttons(context, ink, background: base),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(
+                top: AppSizes.sm,
+                bottom: _slant + AppSizes.xl,
+              ),
+              child: _titles(context, ink),
+            ),
+          ],
         ),
       ],
     );
@@ -255,73 +266,81 @@ class AppHeader extends StatelessWidget {
   }
 }
 
-/// Base da foto inclinada para o lado contrário ao da base do cabeçalho.
-class _PhotoClipper extends CustomClipper<Path> {
-  const _PhotoClipper(this.slant);
-
-  final double slant;
-
-  @override
-  Path getClip(Size size) => Path()
-    ..addPolygon([
-      Offset.zero,
-      Offset(size.width, 0),
-      Offset(size.width, size.height),
-      Offset(0, size.height - slant),
-    ], true);
-
-  @override
-  bool shouldReclip(_PhotoClipper old) => old.slant != slant;
-}
-
 class _HeaderPainter extends CustomPainter {
   const _HeaderPainter({
     required this.color,
     required this.facetColor,
     required this.slant,
+    required this.coverHeight,
+    required this.coverFacet,
     required this.isHero,
   });
 
   final Color color;
   final Color facetColor;
   final double slant;
+
+  /// Espaço da capa no topo, que fica sem pintar. A borda dela é inclinada para
+  /// o lado contrário ao da base.
+  final double coverHeight;
+
+  /// Face sobre a capa, que cresce da esquerda para a direita.
+  final Color? coverFacet;
   final bool isHero;
 
   @override
   void paint(Canvas canvas, Size size) {
     final Size(:width, :height) = size;
 
-    canvas.clipPath(
-      Path()..addPolygon([
-        Offset.zero,
-        Offset(width, 0),
+    if (coverFacet != null) {
+      // Desce além da borda, e a cor principal cobre o resto: sem frestas.
+      canvas.drawPath(
+        Path()..addPolygon([
+          Offset(0, coverHeight - AppHeader._slant),
+          Offset(width, coverHeight - AppHeader._photoFacet),
+          Offset(width, coverHeight + 1),
+          Offset(0, coverHeight - AppHeader._slant + 1),
+        ], true),
+        Paint()..color = coverFacet!,
+      );
+    }
+
+    final outline = Path()
+      ..addPolygon([
+        Offset(0, coverHeight == 0 ? 0 : coverHeight - AppHeader._slant),
+        Offset(width, coverHeight),
         Offset(width, height - slant),
         Offset(0, height),
-      ], true),
+      ], true);
+    // Corta as formas, e não o canvas: o corte do canvas deixa uma linha nas
+    // bordas quando a tela estica.
+    void draw(Color color, List<Offset> points) => canvas.drawPath(
+      Path.combine(
+        PathOperation.intersect,
+        outline,
+        Path()..addPolygon(points, true),
+      ),
+      Paint()..color = color,
     );
-    canvas.drawRect(Offset.zero & size, Paint()..color = color);
+    canvas.drawPath(outline, Paint()..color = color);
 
-    if (isHero) return _paintHeroFacets(canvas, size);
+    if (isHero) return _paintHeroFacets(draw, size);
 
     // Faceta de luz: começa em 64% da largura no topo e em 46% na base.
-    canvas.drawPath(
-      Path()..addPolygon([
-        Offset(width * 0.64, 0),
-        Offset(width, 0),
-        Offset(width, height),
-        Offset(width * 0.46, height),
-      ], true),
-      Paint()..color = facetColor,
-    );
+    draw(facetColor, [
+      Offset(width * 0.64, 0),
+      Offset(width, 0),
+      Offset(width, height),
+      Offset(width * 0.46, height),
+    ]);
   }
 
   /// Quatro facetas que se encontram em um ponto, como uma pedra vista de cima.
-  void _paintHeroFacets(Canvas canvas, Size size) {
+  void _paintHeroFacets(
+    void Function(Color color, List<Offset> points) facet,
+    Size size,
+  ) {
     Offset at(double x, double y) => Offset(size.width * x, size.height * y);
-    void facet(Color color, List<Offset> points) => canvas.drawPath(
-      Path()..addPolygon(points, true),
-      Paint()..color = color,
-    );
 
     final center = at(.385, .47);
     facet(Color.lerp(color, const Color(0xFFFFFFFF), .05)!, [
@@ -344,5 +363,7 @@ class _HeaderPainter extends CustomPainter {
       oldDelegate.color != color ||
       oldDelegate.facetColor != facetColor ||
       oldDelegate.slant != slant ||
+      oldDelegate.coverHeight != coverHeight ||
+      oldDelegate.coverFacet != coverFacet ||
       oldDelegate.isHero != isHero;
 }

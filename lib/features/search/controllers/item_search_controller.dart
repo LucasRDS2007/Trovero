@@ -20,32 +20,23 @@ class ItemSearchController extends ChangeNotifier {
   String? get categoryId => _categoryId;
   String? _categoryId;
 
+  String? get collectionId => _collectionId;
+  String? _collectionId;
+
   bool get hasItems => _items.items.isNotEmpty;
 
-  /// Itens que têm todas as palavras no nome ou na descrição, sem contar
-  /// acentos e maiúsculas. Os achados pelo nome vêm antes; em cada grupo, os
-  /// mais recentes primeiro.
-  List<Item> get results {
-    final words = Utils.semAcentos(
-      query.text,
-    ).split(RegExp(r'\s+')).where((word) => word.isNotEmpty).toList();
-    final byName = <Item>[];
-    final byDescription = <Item>[];
-
-    for (final item in _items.items) {
-      if (_status != null && item.status != _status) continue;
-      if (_categoryId != null && item.categoryId != _categoryId) continue;
-
-      final name = Utils.semAcentos(item.name);
-      final all = '$name ${Utils.semAcentos(item.description ?? '')}';
-      if (words.every(name.contains)) {
-        byName.add(item);
-      } else if (words.every(all.contains)) {
-        byDescription.add(item);
-      }
-    }
-    return [...byName, ...byDescription];
-  }
+  /// Os itens dos filtros escolhidos que combinam com a busca.
+  List<Item> get results => Utils.buscar(
+    _items.items.where(
+      (item) =>
+          (_status == null || item.status == _status) &&
+          (_categoryId == null || item.categoryId == _categoryId) &&
+          (_collectionId == null || item.collectionIds.contains(_collectionId)),
+    ),
+    query.text,
+    nome: (item) => item.name,
+    descricao: (item) => item.description,
+  );
 
   /// Tocar de novo no mesmo filtro tira ele.
   void toggleStatus(ItemStatus status) {
@@ -55,6 +46,11 @@ class ItemSearchController extends ChangeNotifier {
 
   void toggleCategory(String id) {
     _categoryId = _categoryId == id ? null : id;
+    notifyListeners();
+  }
+
+  void toggleCollection(String id) {
+    _collectionId = _collectionId == id ? null : id;
     notifyListeners();
   }
 
