@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/app_routes.dart';
+import 'package:trovero/features/auth/models/auth_repository.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/collections/controllers/collections_controller.dart';
@@ -21,12 +22,16 @@ Future<void> main() async {
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  const MainApp({super.key, this.authRepository = const AuthRepository()});
+
+  /// Os testes usam um falso, sem internet.
+  final AuthRepository authRepository;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider.value(value: authRepository),
         Provider(create: (_) => CategoryRepository()),
         Provider(create: (_) => ItemRepository()),
         Provider(create: (_) => CollectionRepository()),

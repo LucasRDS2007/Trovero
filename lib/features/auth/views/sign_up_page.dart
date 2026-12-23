@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/sign_up_controller.dart';
 import 'package:trovero/features/auth/models/auth_rules.dart';
+import 'package:trovero/features/auth/views/widgets/auth_submit_button.dart';
 import 'package:trovero/shared/widgets/app_coming_soon.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -15,8 +16,9 @@ class SignUpPage extends StatelessWidget {
 
   static const String route = '/sign-up';
 
-  void _signUp(BuildContext context) {
-    if (!context.read<SignUpController>().signUp()) return;
+  Future<void> _signUp(BuildContext context) async {
+    final hasEntered = await context.read<SignUpController>().submit();
+    if (!hasEntered || !context.mounted) return;
     Navigator.pushNamedAndRemoveUntil(context, HomePage.route, (_) => false);
   }
 
@@ -92,7 +94,12 @@ class SignUpPage extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: AppSizes.xxl),
-          AppButton(label: 'Criar conta', onPressed: () => _signUp(context)),
+          AuthSubmitButton(
+            controller: controller,
+            label: 'Criar conta',
+            busyLabel: 'Criando conta...',
+            onPressed: () => _signUp(context),
+          ),
           const SizedBox(height: AppSizes.sm),
           AppButton(
             label: 'Continuar com Google',

@@ -10,10 +10,11 @@ import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/views/item_page.dart';
-import 'package:trovero/main.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_photo.dart';
+
+import '../../signed_in_app.dart';
 
 void main() {
   /// PNG de 1 pixel.
@@ -94,9 +95,8 @@ void main() {
         ),
       );
     }
-    await tester.pumpWidget(const MainApp());
+    await tester.pumpWidget(signedInApp());
     await tester.pumpAndSettle();
-    await tap(tester, find.text('Entrar'));
     await tap(tester, find.text('Livros'));
     return books;
   }

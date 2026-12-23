@@ -39,17 +39,17 @@ import 'package:trovero/features/search/views/search_page.dart';
 class AppRoutes {
   const AppRoutes._();
 
-  /// Rota exibida ao abrir o app.
+  /// Rota exibida ao abrir o app sem uma conta.
   static const String initial = LoginPage.route;
 
   /// Rotas disponíveis. Registre cada tela nova aqui.
   static final Map<String, WidgetBuilder> routes = {
     LoginPage.route: (_) => ChangeNotifierProvider(
-      create: (_) => LoginController(),
+      create: (context) => LoginController(context.read()),
       child: const LoginPage(),
     ),
     SignUpPage.route: (_) => ChangeNotifierProvider(
-      create: (_) => SignUpController(),
+      create: (context) => SignUpController(context.read()),
       child: const SignUpPage(),
     ),
     HomePage.route: (_) => const HomePage(),

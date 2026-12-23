@@ -10,10 +10,11 @@ import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
 import 'package:trovero/features/items/views/widgets/item_tile.dart';
-import 'package:trovero/main.dart';
 import 'package:trovero/shared/models/sync_info.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
+
+import '../../signed_in_app.dart';
 
 void main() {
   setUp(() => LocalStorage.instance.load(inMemory: true));
@@ -72,9 +73,8 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await tester.pumpWidget(MainApp(key: UniqueKey()));
+    await tester.pumpWidget(signedInApp());
     await tester.pumpAndSettle();
-    await tap(tester, find.text('Entrar'));
   }
 
   Finder field(String label) => find.descendant(

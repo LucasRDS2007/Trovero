@@ -19,6 +19,11 @@ class AuthRules {
     return null;
   }
 
+  static String? password(String? value) {
+    if ((value ?? '').isEmpty) return 'Informe sua senha.';
+    return null;
+  }
+
   static String? newPassword(String? value) {
     if ((value ?? '').length < minPasswordLength) {
       return 'Use pelo menos $minPasswordLength caracteres.';

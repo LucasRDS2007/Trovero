@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
+import 'package:trovero/features/auth/models/auth_rules.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
+import 'package:trovero/features/auth/views/widgets/auth_submit_button.dart';
 import 'package:trovero/shared/widgets/app_coming_soon.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -23,8 +25,9 @@ class LoginPage extends StatelessWidget {
   /// Onde o conteúdo começa, logo abaixo da ponta da pedra.
   static const double _contentTop = 260;
 
-  void _signIn(BuildContext context) {
-    if (!context.read<LoginController>().signIn()) return;
+  Future<void> _signIn(BuildContext context) async {
+    final hasEntered = await context.read<LoginController>().submit();
+    if (!hasEntered || !context.mounted) return;
     Navigator.pushNamedAndRemoveUntil(context, HomePage.route, (_) => false);
   }
 
@@ -68,60 +71,71 @@ class LoginPage extends StatelessWidget {
   }
 
   Widget _content(BuildContext context) {
-    final controller = context.read<LoginController>();
+    final controller = context.watch<LoginController>();
     final texts = Theme.of(context).textTheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          header: true,
-          child: Text('Trovero', style: texts.displayLarge),
-        ),
-        const SizedBox(height: AppSizes.lg),
-        Text('Guarde o que você quer descobrir.', style: texts.titleLarge),
-        const SizedBox(height: AppSizes.xl),
-        AppTextField(
-          label: 'E-mail',
-          hint: 'voce@email.com',
-          controller: controller.email,
-          keyboardType: TextInputType.emailAddress,
-        ),
-        const SizedBox(height: AppSizes.md),
-        AppTextField(
-          label: 'Senha',
-          hint: 'Sua senha',
-          controller: controller.password,
-          obscureText: true,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _signIn(context),
-        ),
-        const SizedBox(height: AppSizes.xl),
-        AppButton(label: 'Entrar', onPressed: () => _signIn(context)),
-        const SizedBox(height: AppSizes.sm),
-        AppButton(
-          label: 'Continuar com Google',
-          outlined: true,
-          onPressed: () => showComingSoon(context),
-        ),
-        const SizedBox(height: AppSizes.md),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          children: [
-            _link(
-              context,
-              label: 'Criar conta',
-              strong: true,
-              onPressed: () => Navigator.pushNamed(context, SignUpPage.route),
-            ),
-            _link(
-              context,
-              label: 'Esqueci minha senha',
-              onPressed: () => showComingSoon(context),
-            ),
-          ],
-        ),
-      ],
+    return Form(
+      key: controller.formKey,
+      autovalidateMode: controller.autovalidateMode,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text('Trovero', style: texts.displayLarge),
+          ),
+          const SizedBox(height: AppSizes.lg),
+          Text('Guarde o que você quer descobrir.', style: texts.titleLarge),
+          const SizedBox(height: AppSizes.xl),
+          AppTextField(
+            label: 'E-mail',
+            hint: 'voce@email.com',
+            controller: controller.email,
+            validator: AuthRules.email,
+            keyboardType: TextInputType.emailAddress,
+          ),
+          const SizedBox(height: AppSizes.md),
+          AppTextField(
+            label: 'Senha',
+            hint: 'Sua senha',
+            controller: controller.password,
+            validator: AuthRules.password,
+            obscureText: true,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _signIn(context),
+          ),
+          const SizedBox(height: AppSizes.xl),
+          AuthSubmitButton(
+            controller: controller,
+            label: 'Entrar',
+            busyLabel: 'Entrando...',
+            onPressed: () => _signIn(context),
+          ),
+          const SizedBox(height: AppSizes.sm),
+          AppButton(
+            label: 'Continuar com Google',
+            outlined: true,
+            onPressed: () => showComingSoon(context),
+          ),
+          const SizedBox(height: AppSizes.md),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              _link(
+                context,
+                label: 'Criar conta',
+                strong: true,
+                onPressed: () => Navigator.pushNamed(context, SignUpPage.route),
+              ),
+              _link(
+                context,
+                label: 'Esqueci minha senha',
+                onPressed: () => showComingSoon(context),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

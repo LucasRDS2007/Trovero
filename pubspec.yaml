@@ -17,6 +17,7 @@ dependencies:
   lucide_icons_flutter: ^4.0.5
   path_provider: ^2.1.6
   provider: ^6.1.6
+  supabase_flutter: ^2.18.6
   uuid: ^4.7.0
   wakelock_plus: ^1.8.2
 

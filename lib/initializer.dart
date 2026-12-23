@@ -1,7 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' hide LocalStorage;
 import 'package:trovero/app_routes.dart';
+import 'package:trovero/features/auth/models/auth_repository.dart';
+import 'package:trovero/features/home/views/home_page.dart';
+import 'package:trovero/shared/network/supabase_config.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -43,6 +47,10 @@ class Initializer {
     // await RemoteConfigService.instance.init();
     await LocalStorage.instance.load();
     await ImageStorage.instance.load();
+    await Supabase.initialize(
+      url: SupabaseConfig.url,
+      publishableKey: SupabaseConfig.publishableKey,
+    );
 
     // Em debug, a tela não apaga, para facilitar os testes no celular.
     if (kDebugMode) await WakelockPlus.enable();
@@ -51,10 +59,10 @@ class Initializer {
     await _resolveInitialRoute();
   }
 
-  /// Decide a rota inicial. Troque esta lógica conforme a regra do app
-  /// (ex.: se tem token salvo vai para a Home, senão para o Login).
+  /// Quem já entrou vai direto para a Home; os outros, para o Login.
   Future<void> _resolveInitialRoute() async {
-    initialRoute = AppRoutes.initial;
+    final hasAccount = const AuthRepository().account != null;
+    initialRoute = hasAccount ? HomePage.route : AppRoutes.initial;
     message = null;
   }
 }

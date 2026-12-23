@@ -9,6 +9,9 @@ import 'package:trovero/main.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 
+import '../../fake_auth_repository.dart';
+import '../../signed_in_app.dart';
+
 void main() {
   setUp(() => LocalStorage.instance.load(inMemory: true));
   tearDown(Hive.close);
@@ -20,7 +23,7 @@ void main() {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const MainApp());
+    await tester.pumpWidget(MainApp(authRepository: FakeAuthRepository()));
     await tester.pumpAndSettle();
   }
 
@@ -41,14 +44,47 @@ void main() {
 
   final signUpButton = find.widgetWithText(AppButton, 'Criar conta');
 
-  testWidgets('Entrar abre o app sem preencher nada e sem voltar ao login', (
+  testWidgets('Entrar confere os campos e a senha, e não volta ao login', (
     tester,
   ) async {
     await openApp(tester);
     await tapVisible(tester, find.text('Entrar'));
+    expect(find.text('Informe seu e-mail.'), findsOneWidget);
+    expect(find.text('Informe sua senha.'), findsOneWidget);
+
+    await tester.enterText(field('voce@email.com'), 'marina@email.com');
+    await tester.enterText(field('Sua senha'), 'errada');
+    await tapVisible(tester, find.text('Entrar'));
+    expect(find.text('E-mail ou senha incorretos.'), findsOneWidget);
+    expect(find.byType(HomePage), findsNothing);
+
+    await tester.enterText(
+      find.byType(TextFormField).last,
+      FakeAuthRepository.validPassword,
+    );
+    await tapVisible(tester, find.text('Entrar'));
 
     expect(find.byType(HomePage), findsOneWidget);
     expect(find.byType(LoginPage, skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('Perfil mostra a conta e sair volta para o login', (
+    tester,
+  ) async {
+    final auth = FakeAuthRepository(
+      account: (name: 'Marina', email: 'marina@email.com'),
+    );
+    await tester.pumpWidget(signedInApp(auth));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Perfil').last);
+    expect(find.text('Marina'), findsOneWidget);
+    expect(find.text('marina@email.com'), findsOneWidget);
+
+    await tapVisible(tester, find.text('Sair da conta'));
+    await tapVisible(tester, find.text('Sair'));
+    expect(auth.account, isNull);
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.byType(HomePage, skipOffstage: false), findsNothing);
   });
 
   testWidgets('Criar conta abre e a seta volta para o login', (tester) async {

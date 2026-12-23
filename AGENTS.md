@@ -174,11 +174,22 @@ Para criar um novo:
   já cuida de datas, pendência e exclusão (marca o registro, não apaga).
 - Todo registro tem `id` único (UUID) e o bloco `sync`: `createdAt`,
   `updatedAt`, `deletedAt` e `isPending`.
-- Até a etapa de conta e sincronização, o app é só local: sem login e sem
-  servidor.
+- Até a sincronização ficar pronta, os registros existem só no celular.
+
+### Conta e nuvem (Supabase)
+- A conta passa pelo `AuthRepository`, o único que fala com o login do Supabase. As
+  falhas chegam como `AuthFailure`, com `message` em português.
+- A sessão fica salva no aparelho: quem já entrou abre direto na Home, também sem
+  internet.
+- O banco está em `supabase/schema.sql`. Toda mudança nele vira um arquivo SQL na
+  pasta `supabase/`, para o dono rodar no SQL Editor.
+- No app só entram a URL e a chave pública (`SupabaseConfig`). Nunca use a chave
+  secreta nem a `service_role`.
+- Os testes usam um `AuthRepository` falso (`test/fake_auth_repository.dart`).
 
 ### Rede
-- Requisições passam pelo `HttpClient`; não use `Dio` direto.
+- Requisições passam pelo `HttpClient`; não use `Dio` direto. A exceção é o Supabase,
+  que usa a própria biblioteca.
 - Falhas de requisição chegam como `HttpClientException`, com `message` em
   português.
 

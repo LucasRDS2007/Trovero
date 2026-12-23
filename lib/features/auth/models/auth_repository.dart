@@ -1,0 +1,61 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:trovero/features/auth/models/auth_failure.dart';
+
+/// Dados da conta que aparecem no app.
+typedef Account = ({String name, String email});
+
+/// Conta do usuário no Supabase. A sessão fica salva no aparelho, então o app
+/// continua aberto na conta mesmo sem internet.
+class AuthRepository {
+  const AuthRepository();
+
+  GoTrueClient get _auth => Supabase.instance.client.auth;
+
+  /// A conta em uso, ou `null` se ninguém entrou.
+  Account? get account {
+    final user = _auth.currentUser;
+    if (user == null) return null;
+    return (
+      name: user.userMetadata?['name'] as String? ?? '',
+      email: user.email ?? '',
+    );
+  }
+
+  /// Falha com [AuthFailure].
+  Future<void> signIn({required String email, required String password}) =>
+      _guard(() => _auth.signInWithPassword(email: email, password: password));
+
+  /// Cria a conta e já entra. Falha com [AuthFailure].
+  Future<void> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) => _guard(() async {
+    final response = await _auth.signUp(
+      email: email,
+      password: password,
+      data: {'name': name},
+    );
+    // Sem sessão, o Supabase está esperando a confirmação do e-mail.
+    if (response.session == null) throw AuthFailure.needsConfirmation;
+  });
+
+  /// Sai da conta neste aparelho, também sem internet.
+  Future<void> signOut() async {
+    try {
+      await _auth.signOut();
+    } on AuthException {
+      // A sessão já saiu do aparelho; só faltou avisar o servidor.
+    }
+  }
+
+  Future<void> _guard(Future<void> Function() action) async {
+    try {
+      await action();
+    } on AuthRetryableFetchException {
+      throw AuthFailure.offline;
+    } on AuthException catch (error) {
+      throw AuthFailure.fromCode(error.code);
+    }
+  }
+}

@@ -1,0 +1,24 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:trovero/features/home/views/home_page.dart';
+import 'package:trovero/initializer.dart';
+import 'package:trovero/main.dart';
+
+import 'fake_auth_repository.dart';
+
+/// O app aberto por alguém que já entrou na conta. Cada chamada recria o app
+/// inteiro, como fechar e abrir.
+Widget signedInApp([FakeAuthRepository? auth]) {
+  final initialRoute = Initializer.instance.initialRoute;
+  Initializer.instance.initialRoute = HomePage.route;
+  addTearDown(() => Initializer.instance.initialRoute = initialRoute);
+
+  return MainApp(
+    key: UniqueKey(),
+    authRepository:
+        auth ??
+        FakeAuthRepository(
+          account: (name: 'Marina', email: 'marina@email.com'),
+        ),
+  );
+}

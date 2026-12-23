@@ -5,6 +5,7 @@ import 'package:trovero/features/collections/controllers/collection_search_contr
 import 'package:trovero/features/collections/views/collections_view.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
+import 'package:trovero/features/profile/controllers/profile_controller.dart';
 import 'package:trovero/features/profile/views/profile_view.dart';
 
 /// Tela principal: a área escolhida e a barra de baixo.
@@ -36,7 +37,10 @@ class HomePage extends StatelessWidget {
                 create: (context) => CollectionSearchController(context.read()),
                 child: const CollectionsView(),
               ),
-              const ProfileView(),
+              ChangeNotifierProvider(
+                create: (context) => ProfileController(context.read()),
+                child: const ProfileView(),
+              ),
             ],
           ),
         ),

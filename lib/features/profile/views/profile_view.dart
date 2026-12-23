@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/features/auth/views/login_page.dart';
+import 'package:trovero/features/home/controllers/home_controller.dart';
+import 'package:trovero/features/profile/controllers/profile_controller.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
+import 'package:trovero/shared/widgets/app_button.dart';
+import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
 import 'package:trovero/shared/widgets/app_segmented_picker.dart';
 
-/// Área Perfil da `HomePage`. Os dados da conta entram na etapa de conta.
+/// Área Perfil da `HomePage`: a conta e a aparência do app.
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
@@ -31,9 +36,65 @@ class ProfileView extends StatelessWidget {
               maxWidth: AppSizes.maxContentWidth,
             ),
             padding: const EdgeInsets.symmetric(horizontal: AppSizes.xl),
-            child: _appearance(context),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSizes.page,
+              children: [_account(context), _appearance(context)],
+            ),
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _signOut(BuildContext context) async {
+    final confirmed = await AppConfirmDialog.show(
+      context,
+      title: 'Sair da conta?',
+      message: 'Para entrar de novo, você vai precisar de internet.',
+      confirmLabel: 'Sair',
+    );
+    if (!confirmed || !context.mounted) return;
+
+    await context.read<ProfileController>().signOut();
+    if (!context.mounted) return;
+    // A próxima pessoa a entrar começa pela tela inicial.
+    context.read<HomeController>().select(HomeTab.categories);
+    Navigator.pushNamedAndRemoveUntil(context, LoginPage.route, (_) => false);
+  }
+
+  Widget _account(BuildContext context) {
+    final account = context.watch<ProfileController>().account;
+    final texts = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSizes.xs,
+      children: [
+        _sectionTitle(context, 'Conta'),
+        if (account != null) ...[
+          if (account.name.isNotEmpty)
+            Text(account.name, style: texts.titleLarge),
+          Text(account.email, style: texts.bodyMedium),
+        ],
+        const SizedBox(height: AppSizes.xs),
+        AppButton(
+          label: 'Sair da conta',
+          outlined: true,
+          onPressed: () => _signOut(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _sectionTitle(BuildContext context, String title) {
+    return Semantics(
+      header: true,
+      child: Text(
+        title,
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -45,15 +106,7 @@ class ProfileView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSizes.sm,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Aparência',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w600),
-          ),
-        ),
+        _sectionTitle(context, 'Aparência'),
         AppSegmentedPicker(
           selected: controller.mode,
           onSelected: controller.setMode,

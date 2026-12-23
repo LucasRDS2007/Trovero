@@ -1,20 +1,10 @@
-import 'package:flutter/widgets.dart';
+import 'package:trovero/features/auth/controllers/auth_form_controller.dart';
 
 /// Estado e ações da tela de entrar.
-class LoginController extends ChangeNotifier {
-  final TextEditingController email = TextEditingController();
-  final TextEditingController password = TextEditingController();
-
-  /// Entra no app. Retorna `true` se o acesso foi liberado.
-  ///
-  /// Provisório: até a etapa de conta e sincronização, sempre libera, sem
-  /// conferir os campos.
-  bool signIn() => true;
+class LoginController extends AuthFormController {
+  LoginController(super.repository);
 
   @override
-  void dispose() {
-    email.dispose();
-    password.dispose();
-    super.dispose();
-  }
+  Future<void> send() =>
+      repository.signIn(email: email.text.trim(), password: password.text);
 }

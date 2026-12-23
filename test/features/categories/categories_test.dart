@@ -9,11 +9,12 @@ import 'package:trovero/features/categories/views/category_page.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_status.dart';
-import 'package:trovero/main.dart';
 import 'package:trovero/shared/models/image_ref.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
+
+import '../../signed_in_app.dart';
 
 void main() {
   setUp(() => LocalStorage.instance.load(inMemory: true));
@@ -39,10 +40,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpWidget(const MainApp());
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Entrar'));
-    await tester.tap(find.text('Entrar'));
+    await tester.pumpWidget(signedInApp());
     await tester.pumpAndSettle();
   }
 

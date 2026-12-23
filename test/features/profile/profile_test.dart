@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:trovero/main.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
+
+import '../../signed_in_app.dart';
 
 void main() {
   setUp(() => LocalStorage.instance.load(inMemory: true));
@@ -12,10 +13,7 @@ void main() {
 
   Future<void> openProfile(WidgetTester tester) async {
     // Uma chave nova recria o app inteiro, como fechar e abrir.
-    await tester.pumpWidget(MainApp(key: UniqueKey()));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Entrar'));
-    await tester.tap(find.text('Entrar'));
+    await tester.pumpWidget(signedInApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Perfil'));
     await tester.pumpAndSettle();
