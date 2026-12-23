@@ -90,7 +90,7 @@ class SignUpPage extends StatelessWidget {
           ),
           const SizedBox(height: AppSizes.xxl),
           Text(
-            'Seus interesses ficam salvos na nuvem e também abrem sem internet.',
+            'Suas joias ficam salvas na nuvem e também abrem sem internet.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: AppSizes.xxl),

@@ -71,6 +71,9 @@ Regras dos itens:
 - Reutilize o que já existe em `lib/shared` antes de criar algo novo.
 - Nada de cores, tamanhos ou espaçamentos "mágicos" espalhados: use o tema.
 - Antes de adicionar um package, confirme que vale o custo e avise o dono.
+- Textos: o tema de joias (lapidar, brilhar) aparece com leveza, só em boas-vindas e
+  telas vazias, e sem perder a informação. Botões, nomes (item, categoria), erros e
+  avisos de exclusão ficam literais.
 
 ## Arquitetura
 

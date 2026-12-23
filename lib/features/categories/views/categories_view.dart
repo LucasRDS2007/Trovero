@@ -58,7 +58,8 @@ class CategoriesView extends StatelessWidget {
           const AppPageTitle(title: _title),
           AppInviteBand(
             title: 'Crie sua primeira categoria',
-            message: 'Livros, filmes, lugares. O tema é você quem escolhe.',
+            message:
+                'Livros, filmes, lugares. Você escolhe o tema e lapida do seu jeito.',
             onTap: () => _create(context),
           ),
           AppGhostBands(

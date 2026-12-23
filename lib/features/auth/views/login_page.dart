@@ -85,7 +85,7 @@ class LoginPage extends StatelessWidget {
             child: Text('Trovero', style: texts.displayLarge),
           ),
           const SizedBox(height: AppSizes.lg),
-          Text('Guarde o que você quer descobrir.', style: texts.titleLarge),
+          Text('Comece a lapidar seus interesses.', style: texts.titleLarge),
           const SizedBox(height: AppSizes.xl),
           AppTextField(
             label: 'E-mail',

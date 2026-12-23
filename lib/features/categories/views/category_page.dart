@@ -167,7 +167,7 @@ class CategoryPage extends StatelessWidget {
         AppFloatingButton.clearanceOf(context),
       ),
       child: Text(
-        'Nada por aqui ainda. Toque em Novo item para guardar o primeiro.',
+        'Nada por aqui ainda. Toque em Novo item para começar a lapidar.',
         style: Theme.of(
           context,
         ).textTheme.bodyMedium!.copyWith(color: color.inkOnPage(context)),

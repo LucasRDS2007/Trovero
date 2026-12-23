@@ -64,8 +64,8 @@ class CollectionsView extends StatelessWidget {
         AppInviteBand(
           title: 'Crie sua primeira coleção',
           message:
-              'Férias, noite com a galera. Junte itens de categorias '
-              'diferentes.',
+              'Férias, noite com a galera. Itens de categorias diferentes '
+              'também brilham juntos.',
           onTap: () => _create(context),
         ),
         AppGhostBands(
