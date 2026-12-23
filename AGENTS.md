@@ -124,7 +124,8 @@ lib/
   (montado em `lib/shared/theme/app_typography.dart`).
 
 ### Responsividade
-- Toda tela deve funcionar de 320 px a tablet, deitada e com fonte grande, e com
+- O app fica travado na vertical (`screenOrientation`, no `AndroidManifest.xml`).
+- Toda tela deve funcionar de 320 px a tablet e com fonte grande, e com
   qualquer quantidade de dados: nenhum, poucos ou muitos.
 - Formulários têm largura máxima (`AppSizes.maxContentWidth`); listas usam a
   largura toda.
