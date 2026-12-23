@@ -16,6 +16,7 @@ class Item extends SyncRecord<Item> {
     this.categoryId,
     this.description,
     this.notes,
+    this.link,
     this.image,
     this.collectionIds = const [],
   }) : assert(
@@ -30,6 +31,7 @@ class Item extends SyncRecord<Item> {
     String? statusId,
     String? description,
     String? notes,
+    String? link,
     ImageRef? image,
     List<String> collectionIds = const [],
   }) => Item(
@@ -40,6 +42,7 @@ class Item extends SyncRecord<Item> {
     statusId: statusId ?? ItemStatus.onList.id,
     description: _clean(description),
     notes: _clean(notes),
+    link: link,
     image: image,
     collectionIds: collectionIds,
   );
@@ -54,6 +57,7 @@ class Item extends SyncRecord<Item> {
       statusId: map['statusId'] as String,
       description: map['description'] as String?,
       notes: map['notes'] as String?,
+      link: map['link'] as String?,
       image: image == null ? null : ImageRef.fromMap(image),
       collectionIds: (map['collectionIds'] as List).cast<String>(),
     );
@@ -70,6 +74,9 @@ class Item extends SyncRecord<Item> {
 
   /// Observações pessoais.
   final String? notes;
+
+  /// Endereço completo na internet (ver `ItemLink`).
+  final String? link;
   final ImageRef? image;
   final List<String> collectionIds;
 
@@ -97,6 +104,7 @@ class Item extends SyncRecord<Item> {
     required String statusId,
     required String? description,
     required String? notes,
+    required String? link,
   }) => Item(
     id: id,
     sync: sync,
@@ -105,6 +113,7 @@ class Item extends SyncRecord<Item> {
     statusId: statusId,
     description: _clean(description),
     notes: _clean(notes),
+    link: link,
     image: image,
     collectionIds: collectionIds,
   );
@@ -117,6 +126,7 @@ class Item extends SyncRecord<Item> {
     statusId: statusId,
     description: description,
     notes: notes,
+    link: link,
     image: image,
     collectionIds: collectionIds,
   );
@@ -127,6 +137,7 @@ class Item extends SyncRecord<Item> {
     statusId: status.id,
     description: description,
     notes: notes,
+    link: link,
   );
 
   Item withCategory(String categoryId) => edited(
@@ -135,6 +146,7 @@ class Item extends SyncRecord<Item> {
     statusId: statusId,
     description: description,
     notes: notes,
+    link: link,
   );
 
   Item withCollections(Iterable<String> collectionIds) => Item(
@@ -145,6 +157,7 @@ class Item extends SyncRecord<Item> {
     statusId: statusId,
     description: description,
     notes: notes,
+    link: link,
     image: image,
     collectionIds: collectionIds.toList(),
   );
@@ -167,6 +180,7 @@ class Item extends SyncRecord<Item> {
     statusId: statusId,
     description: description,
     notes: notes,
+    link: link,
     image: image,
     collectionIds: collectionIds,
   );
@@ -180,6 +194,7 @@ class Item extends SyncRecord<Item> {
     'statusId': statusId,
     'description': description,
     'notes': notes,
+    'link': link,
     'image': image?.toMap(),
     'collectionIds': collectionIds,
   };

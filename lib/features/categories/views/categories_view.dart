@@ -111,10 +111,7 @@ class CategoriesView extends StatelessWidget {
           label: 'Novo item',
           onPressed: () => ItemFormPage.create(
             context,
-            // Com uma categoria só, não há o que escolher.
-            categoryId: summaries.length == 1
-                ? summaries.single.category.id
-                : null,
+            categoryId: context.read<CategoriesController>().onlyCategoryId,
           ),
         ),
       ],

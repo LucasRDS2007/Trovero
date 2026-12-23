@@ -2,15 +2,19 @@ import 'package:flutter/widgets.dart';
 import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_link.dart';
 import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/share/models/shared_content.dart';
 import 'package:trovero/shared/models/photo.dart';
 
 /// O que a tela de item precisa para abrir: um [item] para editar ou, para um
-/// novo, a categoria já escolhida ou a coleção em que ele vai entrar.
+/// novo, a categoria já escolhida, a coleção em que ele vai entrar ou o que outro
+/// app compartilhou.
 typedef ItemFormArguments = ({
   Item? item,
   String? categoryId,
   ItemCollection? collection,
+  SharedContent? shared,
 });
 
 /// Estado e ações da tela de criar ou editar um item.
@@ -21,8 +25,15 @@ class ItemFormController extends ChangeNotifier {
       _categoryId = arguments.item?.categoryId ?? arguments.categoryId,
       _status = arguments.item?.status ?? ItemStatus.onList,
       _photo = arguments.item?.photo,
-      name = TextEditingController(text: arguments.item?.name),
-      description = TextEditingController(text: arguments.item?.description),
+      name = TextEditingController(
+        text: arguments.item?.name ?? arguments.shared?.name,
+      ),
+      description = TextEditingController(
+        text: arguments.item?.description ?? arguments.shared?.description,
+      ),
+      link = TextEditingController(
+        text: arguments.item?.link ?? arguments.shared?.link,
+      ),
       notes = TextEditingController(text: arguments.item?.notes) {
     // A prévia acompanha o nome digitado.
     name.addListener(notifyListeners);
@@ -37,6 +48,7 @@ class ItemFormController extends ChangeNotifier {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController name;
   final TextEditingController description;
+  final TextEditingController link;
   final TextEditingController notes;
 
   bool get isEditing => _item != null;
@@ -91,6 +103,13 @@ class ItemFormController extends ChangeNotifier {
   String? validateName(String? value) =>
       (value ?? '').trim().isEmpty ? 'Dê um nome para o item.' : null;
 
+  String? validateLink(String? value) {
+    final text = (value ?? '').trim();
+    return text.isEmpty || ItemLink.parse(text) != null
+        ? null
+        : 'Confira o link. Exemplo: youtube.com';
+  }
+
   /// Salva o item. Retorna `true` se deu certo.
   Future<bool> save() async {
     if (_isSaving) return false;
@@ -106,6 +125,7 @@ class ItemFormController extends ChangeNotifier {
           statusId: _status.id,
           description: description.text,
           notes: notes.text,
+          link: ItemLink.parse(link.text),
         ) ??
         Item.create(
           name: name.text,
@@ -113,6 +133,7 @@ class ItemFormController extends ChangeNotifier {
           statusId: _status.id,
           description: description.text,
           notes: notes.text,
+          link: ItemLink.parse(link.text),
           collectionIds: [?collection?.id],
         );
     try {
@@ -127,6 +148,7 @@ class ItemFormController extends ChangeNotifier {
   void dispose() {
     name.dispose();
     description.dispose();
+    link.dispose();
     notes.dispose();
     super.dispose();
   }

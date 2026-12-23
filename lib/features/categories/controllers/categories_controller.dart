@@ -22,6 +22,10 @@ class CategoriesController extends ChangeNotifier {
   List<CategorySummary> get summaries => _summaries;
   List<CategorySummary> _summaries = const [];
 
+  /// Com uma categoria só, um item novo já vai para ela: não há o que escolher.
+  String? get onlyCategoryId =>
+      _summaries.length == 1 ? _summaries.single.category.id : null;
+
   CategorySummary? byId(String? id) {
     for (final summary in _summaries) {
       if (summary.category.id == id) return summary;

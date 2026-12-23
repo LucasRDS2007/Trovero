@@ -10,6 +10,7 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/widgets/item_category_picker.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
+import 'package:trovero/features/share/models/shared_content.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -24,17 +25,24 @@ class ItemFormPage extends StatelessWidget {
   static const String route = '/item-form';
   static const double _photoButtonSize = 52;
 
-  /// Abre para um item novo, com a categoria já escolhida ou para entrar em uma
-  /// [collection]. Retorna `true` se ele foi criado.
+  /// Abre para um item novo, com a categoria já escolhida, para entrar em uma
+  /// [collection] ou com o que outro app compartilhou. Retorna `true` se ele foi
+  /// criado.
   static Future<bool> create(
     BuildContext context, {
     String? categoryId,
     ItemCollection? collection,
+    SharedContent? shared,
   }) async {
     final saved = await Navigator.pushNamed(
       context,
       route,
-      arguments: (item: null, categoryId: categoryId, collection: collection),
+      arguments: (
+        item: null,
+        categoryId: categoryId,
+        collection: collection,
+        shared: shared,
+      ),
     );
     return saved == true;
   }
@@ -42,7 +50,7 @@ class ItemFormPage extends StatelessWidget {
   static void edit(BuildContext context, Item item) => Navigator.pushNamed(
     context,
     route,
-    arguments: (item: item, categoryId: null, collection: null),
+    arguments: (item: item, categoryId: null, collection: null, shared: null),
   );
 
   Future<void> _save(BuildContext context) async {
@@ -126,6 +134,14 @@ class ItemFormPage extends StatelessWidget {
               controller: controller.description,
               textCapitalization: TextCapitalization.sentences,
               maxLines: 5,
+            ),
+            AppTextField(
+              label: 'Link (opcional)',
+              hint: 'Trailer, loja, receita',
+              controller: controller.link,
+              validator: controller.validateLink,
+              keyboardType: TextInputType.url,
+              textInputAction: TextInputAction.done,
             ),
             // Em um item novo, fica para depois, nos detalhes.
             if (controller.isEditing)

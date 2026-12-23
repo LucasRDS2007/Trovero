@@ -47,6 +47,7 @@ create table public.items (
   status_id text not null,
   description text,
   notes text,
+  link text,
   image jsonb,
   collection_ids uuid[] not null default '{}',
   created_at timestamptz not null,

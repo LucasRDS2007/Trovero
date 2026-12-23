@@ -53,6 +53,10 @@ Regras dos itens:
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
 - As duas exclusões pedem confirmação antes.
+- O item pode ter um link (`ItemLink`), que abre pelos detalhes. Ao compartilhar um
+  texto ou link de outro app, o `ShareReceiver` abre um item novo já preenchido; sem
+  conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`:
+  duas cópias do app abertas estragariam os dados.
 - O item guarda os ids das coleções (`collectionIds`); a coleção não guarda itens.
 - Tirar um item sem categoria da última coleção pede uma categoria para ele ou a
   exclusão.
@@ -203,7 +207,8 @@ Para criar um novo:
   apagado do aparelho, menos o tema. Antes, o app tenta enviar o que falta e avisa se
   algo vai se perder.
 - O banco está em `supabase/schema.sql`. Toda mudança nele vira um arquivo SQL na
-  pasta `supabase/`, para o dono rodar no SQL Editor.
+  pasta `supabase/`, para o dono rodar no SQL Editor **antes** de instalar a versão
+  que a usa: sem a coluna, a sincronização falha.
 - No app só entram a URL e a chave pública (`SupabaseConfig`). Nunca use a chave
   secreta nem a `service_role`.
 - Os testes usam conta e nuvem falsas (`test/fake_auth_repository.dart` e

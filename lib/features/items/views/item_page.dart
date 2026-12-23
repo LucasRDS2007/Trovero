@@ -6,6 +6,7 @@ import 'package:trovero/features/collections/views/widgets/item_collections_sect
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_link.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
@@ -47,6 +48,14 @@ class ItemPage extends StatelessWidget {
       name: item.name,
       color: color,
       onChanged: (photo) => controller.setPhoto(item, photo),
+    );
+  }
+
+  Future<void> _openLink(BuildContext context, String link) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (await ItemLink.open(link)) return;
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Não foi possível abrir esse link.')),
     );
   }
 
@@ -152,24 +161,23 @@ class ItemPage extends StatelessWidget {
         ),
         if (item.description case final description?)
           _section(context, 'Descrição', description, ink),
+        if (item.link case final link?)
+          _action(
+            context,
+            icon: LucideIcons.externalLink,
+            label: 'Abrir ${ItemLink.siteOf(link)}',
+            ink: ink,
+            onPressed: () => _openLink(context, link),
+          ),
         if (item.notes case final notes?)
           _section(context, 'Observações', notes, ink)
         else
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () => ItemFormPage.edit(context, item),
-              style: TextButton.styleFrom(
-                foregroundColor: ink,
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(0, AppSizes.touchTarget),
-                textStyle: Theme.of(
-                  context,
-                ).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w600),
-              ),
-              icon: const Icon(LucideIcons.plus, size: 20),
-              label: const Text('Adicionar observações'),
-            ),
+          _action(
+            context,
+            icon: LucideIcons.plus,
+            label: 'Adicionar observações',
+            ink: ink,
+            onPressed: () => ItemFormPage.edit(context, item),
           ),
         ItemCollectionsSection(
           item: item,
@@ -177,6 +185,31 @@ class ItemPage extends StatelessWidget {
           onDelete: () => _delete(context, item),
         ),
       ],
+    );
+  }
+
+  Widget _action(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required Color ink,
+    required VoidCallback onPressed,
+  }) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: ink,
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(0, AppSizes.touchTarget),
+          textStyle: Theme.of(
+            context,
+          ).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w600),
+        ),
+        icon: Icon(icon, size: 20),
+        label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
     );
   }
 

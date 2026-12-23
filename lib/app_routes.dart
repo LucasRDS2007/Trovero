@@ -25,6 +25,7 @@ import 'package:trovero/features/photos/controllers/photo_crop_controller.dart';
 import 'package:trovero/features/photos/views/photo_crop_page.dart';
 import 'package:trovero/features/search/controllers/item_search_controller.dart';
 import 'package:trovero/features/search/views/search_page.dart';
+import 'package:trovero/features/share/views/share_receiver.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
 
 /// Mapa central de rotas nomeadas do app.
@@ -59,7 +60,7 @@ class AppRoutes {
       lazy: false,
       create: (context) =>
           SyncController(context.read(), context.read(), context.read()),
-      child: const HomePage(),
+      child: const ShareReceiver(child: HomePage()),
     ),
     CategoryPage.route: (context) {
       final summary =
