@@ -93,6 +93,8 @@ class CategoryPage extends StatelessWidget {
 
     return Scaffold(
       extendBody: true,
+      // Sem campos aqui: o teclado da tela anterior não pode encolher esta.
+      resizeToAvoidBottomInset: false,
       backgroundColor: color.pageBackground(context),
       bottomNavigationBar: const HomeBottomBar(),
       body: SafeArea(

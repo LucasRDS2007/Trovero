@@ -130,6 +130,8 @@ lib/
   qualquer quantidade de dados: nenhum, poucos ou muitos.
 - Formulários têm largura máxima (`AppSizes.maxContentWidth`); listas usam a
   largura toda.
+- Tela sem campo de texto usa `resizeToAvoidBottomInset: false`: às vezes o Android
+  avisa tarde que o teclado fechou, e a tela ficaria cortada.
 - O corpo de toda tela fica em um `SafeArea(bottom: false)`: nada passa por baixo da
   hora e da bateria. Embaixo, cada tela soma o espaço da barra de navegação.
 
@@ -189,6 +191,9 @@ Para criar um novo:
   isso ao abrir o app, ao voltar para ele e 2 segundos depois de cada alteração.
 - Cada resposta da nuvem demora: peça tudo de uma vez, não em fila. As fotos são
   baixadas depois dos registros, e o `AppPhoto` mostra cada uma quando ela chega.
+- Sem rede, ou se a nuvem falhar duas vezes seguidas, uma faixa fica no topo de todas
+  as telas até sincronizar. Ao salvar na nuvem, aparece um selo rápido. Quem decide é
+  o `SyncController`, pelo `SyncNoticeController`; a rede vem do `NetworkMonitor`.
 - Campo novo em um registro precisa da coluna de mesmo nome no banco (`iconKey` vira
   `icon_key`): o `CloudRow` converte sozinho.
 - Os dados do aparelho são de uma conta só (`AccountStorage`). Ao sair dela, tudo é
@@ -238,6 +243,7 @@ Para criar um novo:
 - `AppChip`: opção em pílula, para filtros e escolhas.
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.
 - `SyncStatusTile` (em `features/sync`): diz se está tudo salvo na nuvem.
+- `SyncNotices` (em `features/sync`): em volta do app, a faixa fixa de problema de conexão e o selo rápido "Salvo na nuvem".
 - `showComingSoon`: aviso provisório de função que ainda não existe.
 - `HomeBottomBar` (em `features/home`): barra de baixo.
 - `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.

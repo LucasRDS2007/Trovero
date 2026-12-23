@@ -54,6 +54,8 @@ class CollectionPage extends StatelessWidget {
 
     return Scaffold(
       extendBody: true,
+      // Sem campos aqui: o teclado da tela anterior não pode encolher esta.
+      resizeToAvoidBottomInset: false,
       bottomNavigationBar: const HomeBottomBar(),
       body: SafeArea(
         bottom: false,

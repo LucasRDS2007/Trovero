@@ -26,6 +26,8 @@ class HomePage extends StatelessWidget {
       },
       child: Scaffold(
         extendBody: true,
+        // Só Coleções tem um campo, o de busca.
+        resizeToAvoidBottomInset: tab == HomeTab.collections,
         bottomNavigationBar: const HomeBottomBar(),
         body: SafeArea(
           bottom: false,

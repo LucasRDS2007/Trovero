@@ -10,9 +10,12 @@ import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/sync/controllers/sync_notice_controller.dart';
 import 'package:trovero/features/sync/models/cloud_repository.dart';
 import 'package:trovero/features/sync/models/sync_repository.dart';
+import 'package:trovero/features/sync/views/sync_notices.dart';
 import 'package:trovero/initializer.dart';
+import 'package:trovero/shared/network/network_monitor.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/shared/theme/app_theme.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
@@ -28,17 +31,20 @@ class MainApp extends StatelessWidget {
     super.key,
     this.authRepository = const AuthRepository(),
     this.cloudRepository = const CloudRepository(),
+    this.networkMonitor = const NetworkMonitor(),
   });
 
-  /// Os testes usam versões falsas destes dois, sem internet.
+  /// Os testes usam versões falsas destes três, sem internet.
   final AuthRepository authRepository;
   final CloudRepository cloudRepository;
+  final NetworkMonitor networkMonitor;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider.value(value: authRepository),
+        Provider.value(value: networkMonitor),
         Provider(create: (_) => CategoryRepository()),
         Provider(create: (_) => ItemRepository()),
         Provider(create: (_) => CollectionRepository()),
@@ -59,6 +65,7 @@ class MainApp extends StatelessWidget {
           create: (context) => ThemeController(context.read()),
         ),
         ChangeNotifierProvider(create: (_) => HomeController()),
+        ChangeNotifierProvider(create: (_) => SyncNoticeController()),
         ChangeNotifierProvider(
           create: (context) => ItemsController(context.read(), context.read()),
         ),
@@ -80,7 +87,7 @@ class MainApp extends StatelessWidget {
           themeMode: context.watch<ThemeController>().mode,
           builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
             value: AppTheme.systemOverlay(Theme.of(context).brightness),
-            child: child!,
+            child: SyncNotices(child: child!),
           ),
           routes: AppRoutes.routes,
           initialRoute: Initializer.instance.initialRoute,

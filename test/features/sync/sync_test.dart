@@ -22,6 +22,7 @@ import 'package:trovero/shared/widgets/app_loading_bands.dart';
 
 import '../../fake_auth_repository.dart';
 import '../../fake_cloud_repository.dart';
+import '../../fake_network_monitor.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -301,6 +302,87 @@ void main() {
       await tester.pumpAndSettle();
       expect(categories.getAll(), hasLength(1));
       expect(auth.account, isNotNull);
+    });
+  });
+
+  testWidgets('Teclado preso não corta telas sem campos', (tester) async {
+    final category = books();
+    await categories.save(category);
+    await items.save(
+      Item.create(
+        name: 'Duna',
+        categoryId: category.id,
+        statusId: ItemStatus.enjoying.id,
+      ),
+    );
+    await tester.pumpWidget(signedInApp(auth, cloud));
+    await tester.pumpAndSettle();
+    addTearDown(tester.view.reset);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 900);
+
+    final screen = tester.getSize(find.byType(MaterialApp)).height;
+    void expectFullHeight() => expect(
+      tester.getSize(find.byType(SingleChildScrollView).last).height,
+      greaterThan(screen * .9),
+    );
+    await tester.tap(find.text('Livros'));
+    await tester.pumpAndSettle();
+    expectFullHeight();
+    await tester.tap(find.text('Duna'));
+    await tester.pumpAndSettle();
+    expectFullHeight();
+  });
+
+  group('Avisos', () {
+    const offline = 'Sem conexão. Reconecte para sincronizar.';
+    const unreachable = 'A nuvem não respondeu. Vamos tentar de novo.';
+    const saved = 'Salvo na nuvem';
+
+    testWidgets('sem rede, a faixa fica até sincronizar', (tester) async {
+      final network = FakeNetworkMonitor();
+      await tester.pumpWidget(signedInApp(auth, cloud, network));
+      await tester.pumpAndSettle();
+      expect(find.text(saved), findsNothing);
+
+      cloud.isOffline = true;
+      network.change(isConnected: false);
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+      await categories.save(books());
+      await tester.pump(const Duration(minutes: 2));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+
+      cloud.isOffline = false;
+      network.change(isConnected: true);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text(offline), findsNothing);
+      expect(find.text(saved), findsOneWidget);
+      expect(sync.pendingCount, 0);
+
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.text(saved), findsNothing);
+    });
+
+    testWidgets('abrir o app já sem rede também avisa', (tester) async {
+      cloud.isOffline = true;
+      final network = FakeNetworkMonitor()..change(isConnected: false);
+      await tester.pumpWidget(signedInApp(auth, cloud, network));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+    });
+
+    testWidgets('com rede, só avisa se falhar duas vezes', (tester) async {
+      cloud.isOffline = true;
+      await tester.pumpWidget(signedInApp(auth, cloud));
+      await tester.pumpAndSettle();
+      expect(find.text(unreachable), findsNothing);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.text(unreachable), findsOneWidget);
     });
   });
 

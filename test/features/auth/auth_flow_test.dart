@@ -14,6 +14,7 @@ import 'package:trovero/shared/widgets/app_button.dart';
 
 import '../../fake_auth_repository.dart';
 import '../../fake_cloud_repository.dart';
+import '../../fake_network_monitor.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -40,6 +41,7 @@ void main() {
       MainApp(
         authRepository: FakeAuthRepository(),
         cloudRepository: FakeCloudRepository(),
+        networkMonitor: FakeNetworkMonitor(),
       ),
     );
     await tester.pumpAndSettle();

@@ -57,7 +57,8 @@ class AppRoutes {
     // ela.
     HomePage.route: (_) => ChangeNotifierProvider(
       lazy: false,
-      create: (context) => SyncController(context.read()),
+      create: (context) =>
+          SyncController(context.read(), context.read(), context.read()),
       child: const HomePage(),
     ),
     CategoryPage.route: (context) {
