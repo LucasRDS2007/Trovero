@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O símbolo do Trovero (AppLogo) na tela de abertura. A sobra em volta é a área
+     que o Android 12 ou mais novo corta em círculo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group android:translateX="60" android:translateY="58">
+        <path android:fillColor="#43B0BA" android:pathData="M5,44 L49,96.8 L53,90 L53,42 L8,42 Z"/>
+        <path android:fillColor="#2996A3" android:pathData="M115,44 L71,96.8 L67,90 L67,42 L112,42 Z"/>
+        <path android:fillColor="#55BCC4" android:pathData="M32,14 L5,44 L40,44 L40,30 Z"/>
+        <path android:fillColor="#3BA9B4" android:pathData="M88,14 L115,44 L80,44 L80,30 Z"/>
+        <path android:fillColor="#7ED5D8" android:pathData="M32,14 L88,14 L95,44 L71,44 L71,96.8 L60,110 L49,96.8 L49,44 L25,44 Z"/>
+    </group>
+</vector>

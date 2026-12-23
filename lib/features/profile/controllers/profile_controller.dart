@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:trovero/features/auth/models/auth_repository.dart';
+import 'package:trovero/shared/storage/account_storage.dart';
 
 /// Dados da conta e ação de sair, para a área Perfil.
 class ProfileController extends ChangeNotifier {
@@ -9,5 +10,9 @@ class ProfileController extends ChangeNotifier {
 
   final Account? account;
 
-  Future<void> signOut() => _auth.signOut();
+  /// Sai da conta e tira os dados dela do aparelho.
+  Future<void> signOut() async {
+    await _auth.signOut();
+    await AccountStorage().clear();
+  }
 }

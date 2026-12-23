@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
@@ -6,6 +8,7 @@ import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/main.dart';
+import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 
@@ -14,8 +17,17 @@ import '../../fake_cloud_repository.dart';
 import '../../signed_in_app.dart';
 
 void main() {
-  setUp(() => LocalStorage.instance.load(inMemory: true));
-  tearDown(Hive.close);
+  late Directory folder;
+
+  setUp(() async {
+    await LocalStorage.instance.load(inMemory: true);
+    folder = Directory.systemTemp.createTempSync('trovero_auth');
+    await ImageStorage.instance.load(folder: folder);
+  });
+  tearDown(() async {
+    await Hive.close();
+    folder.deleteSync(recursive: true);
+  });
 
   Future<void> openApp(
     WidgetTester tester, {

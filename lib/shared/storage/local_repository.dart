@@ -13,6 +13,9 @@ abstract class LocalRepository<T extends SyncRecord<T>> {
   /// Avisa sempre que algo é gravado.
   Listenable get changes => _box.listenable();
 
+  /// Nada gravado, nem registros excluídos.
+  bool get isEmpty => _box.isEmpty;
+
   /// Registros não excluídos, dos mais recentes para os mais antigos.
   List<T> getAll() {
     return _box.values

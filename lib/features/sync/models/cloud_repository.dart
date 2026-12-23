@@ -62,8 +62,14 @@ class CloudRepository {
   /// A foto, ou `null` se ela não existe na nuvem.
   Future<Uint8List?> downloadPhoto(String userId, String fileName) async {
     final path = '$userId/$fileName';
-    final photos = _client.storage.from(_bucket);
-    if (!await photos.exists(path).timeout(_timeout)) return null;
-    return photos.download(path).timeout(_photoTimeout);
+    try {
+      return await _client.storage
+          .from(_bucket)
+          .download(path)
+          .timeout(_photoTimeout);
+    } on StorageException catch (error) {
+      if (error.statusCode == '404' || error.error == 'not_found') return null;
+      rethrow;
+    }
   }
 }

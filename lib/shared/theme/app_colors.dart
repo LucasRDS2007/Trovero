@@ -33,6 +33,8 @@ class AppColors {
     required this.ghostFacet,
     required this.ghostAlt,
     required this.ghostAltFacet,
+    required this.skeleton,
+    required this.skeletonHighlight,
     required this.logoTable,
     required this.logoTopLeft,
     required this.logoTopRight,
@@ -91,6 +93,10 @@ class AppColors {
   final Color ghostAlt;
   final Color ghostAltFacet;
 
+  /// Lugar dos textos enquanto uma lista carrega, e o brilho que passa por ele.
+  final Color skeleton;
+  final Color skeletonHighlight;
+
   // Facetas da pedra da marca (ver `AppLogo`).
   final Color logoTable;
   final Color logoTopLeft;
@@ -129,6 +135,8 @@ class AppColors {
     ghostFacet: Color(0xFFE2F3F3),
     ghostAlt: Color(0xFFDDF1F0),
     ghostAltFacet: Color(0xFFE9F6F5),
+    skeleton: Color(0xFFB4D8DA),
+    skeletonHighlight: Color(0xFFF3FBFB),
     logoTable: Color(0xFF7ED5D8),
     logoTopLeft: Color(0xFF55BCC4),
     logoTopRight: Color(0xFF3BA9B4),
@@ -162,6 +170,8 @@ class AppColors {
     ghostFacet: Color(0xFF0A2C33),
     ghostAlt: Color(0xFF07252B),
     ghostAltFacet: Color(0xFF08292F),
+    skeleton: Color(0xFF14434C),
+    skeletonHighlight: Color(0xFF3B7680),
     logoTable: Color(0xFF7ED5D8),
     logoTopLeft: Color(0xFF55BCC4),
     logoTopRight: Color(0xFF3BA9B4),

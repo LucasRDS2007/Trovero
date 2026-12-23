@@ -28,6 +28,7 @@ lugares, cursos...), sem ficar preso a categorias predefinidas.
 - **Navegação:** barra inferior com Categorias (tela inicial), Coleções e Perfil.
 - **Telas desenhadas:** [quadro do Trovero](https://claude.ai/code/artifact/2b9e0fb0-67ee-47c9-a7e4-d756b4f9e0cc).
 - **Plataforma alvo:** Android (Google Play).
+- **Identificador do app:** `com.trovero.app`. Não pode mudar depois da publicação.
 - **Custo:** nenhum gasto até a publicação, incluindo hospedagem e banco.
 
 Fora da primeira versão: pesquisa automática de imagens, prioridade dos itens,
@@ -186,10 +187,13 @@ Para criar um novo:
 - `SyncRepository` envia os registros pendentes (a foto antes) e baixa os que mudaram;
   se um mudou nos dois lados, vale a alteração mais recente. O `SyncController` faz
   isso ao abrir o app, ao voltar para ele e 2 segundos depois de cada alteração.
+- Cada resposta da nuvem demora: peça tudo de uma vez, não em fila. As fotos são
+  baixadas depois dos registros, e o `AppPhoto` mostra cada uma quando ela chega.
 - Campo novo em um registro precisa da coluna de mesmo nome no banco (`iconKey` vira
   `icon_key`): o `CloudRow` converte sozinho.
-- Os dados do aparelho são de uma conta só (`AccountStorage`). Se outra entrar, os da
-  anterior saem do aparelho.
+- Os dados do aparelho são de uma conta só (`AccountStorage`). Ao sair dela, tudo é
+  apagado do aparelho, menos o tema. Antes, o app tenta enviar o que falta e avisa se
+  algo vai se perder.
 - O banco está em `supabase/schema.sql`. Toda mudança nele vira um arquivo SQL na
   pasta `supabase/`, para o dono rodar no SQL Editor.
 - No app só entram a URL e a chave pública (`SupabaseConfig`). Nunca use a chave
@@ -224,7 +228,9 @@ Para criar um novo:
 - `AppFacets`: cores lado a lado, com cortes inclinados.
 - `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo. Uma linha sutil separa as faixas.
 - `AppGhostBands`: faixas apagadas para telas vazias.
-- `AppInviteBand`: convite para criar o primeiro registro de uma área vazia.
+- `AppInviteBand`: convite para uma ação em uma área vazia, como criar o primeiro registro.
+- `AppLoadingBands`: esqueleto de uma lista enquanto ela carrega, com um brilho que passa (`skeletonizer`).
+- `FirstLoadView` (em `features/sync`): o que uma área mostra até os dados da conta chegarem ao aparelho.
 - `AppFloatingButton`: botão de adicionar acima da barra de baixo.
 - `AppIconButton`: botão só com ícone.
 - `AppConfirmDialog`: confirmação antes de excluir.

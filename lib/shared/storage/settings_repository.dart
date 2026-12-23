@@ -25,4 +25,12 @@ class SettingsRepository {
 
   Future<void> saveItemOrder(String categoryId, String order) =>
       LocalStorage.instance.settings.put('$_itemOrderKey.$categoryId', order);
+
+  Future<void> clearItemOrders() {
+    final settings = LocalStorage.instance.settings;
+    final orders = settings.keys.where(
+      (key) => '$key'.startsWith(_itemOrderKey),
+    );
+    return settings.deleteAll(orders.toList());
+  }
 }

@@ -50,15 +50,16 @@ class ProfileView extends StatelessWidget {
   }
 
   Future<void> _signOut(BuildContext context) async {
-    final hasPending = context.read<SyncController>().pendingCount > 0;
+    final pending = await context.read<SyncController>().flush();
+    if (!context.mounted) return;
     final confirmed = await AppConfirmDialog.show(
       context,
       title: 'Sair da conta?',
-      message: hasPending
-          ? 'Há alterações que ainda não foram para a nuvem. Elas se perdem se '
-                'outra conta entrar neste celular.'
-          : 'Para entrar de novo, você vai precisar de internet.',
-      confirmLabel: 'Sair',
+      message: pending > 0
+          ? 'O que você mudou por último ainda não foi para a nuvem e vai se '
+                'perder. Para não perder, confira sua internet antes de sair.'
+          : 'Seus dados saem deste celular e voltam quando você entrar de novo.',
+      confirmLabel: pending > 0 ? 'Sair mesmo assim' : 'Sair',
     );
     if (!confirmed || !context.mounted) return;
 

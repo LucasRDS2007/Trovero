@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:trovero/shared/models/image_ref.dart';
 import 'package:trovero/shared/models/photo.dart';
@@ -13,6 +13,10 @@ class ImageStorage {
   static final ImageStorage instance = ImageStorage._();
 
   late Directory _folder;
+
+  /// Muda a cada foto que chega da nuvem, para as telas mostrarem.
+  ValueListenable<int> get downloads => _downloads;
+  final ValueNotifier<int> _downloads = ValueNotifier(0);
 
   /// Prepara a pasta. Os testes passam a deles em [folder].
   Future<void> load({Directory? folder}) async {
@@ -47,6 +51,7 @@ class ImageStorage {
     // Com outro nome até terminar, para nunca sobrar uma foto pela metade.
     final file = fileOf('$fileName.part')..writeAsBytesSync(bytes);
     file.renameSync(fileOf(fileName).path);
+    _downloads.value++;
   }
 
   void deleteAll() {

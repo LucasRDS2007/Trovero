@@ -2,11 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/models/photo.dart';
+import 'package:trovero/shared/storage/image_storage.dart';
 
 /// Foto que preenche o espaço, a partir do recorte escolhido. Carrega em um
 /// tamanho próximo ao da tela, para não pesar em listas.
 ///
-/// Se o arquivo não abrir, fica transparente e a cor de trás aparece.
+/// Se o arquivo não abrir ou ainda estiver vindo da nuvem, fica transparente e a
+/// cor de trás aparece.
 class AppPhoto extends StatelessWidget {
   const AppPhoto(this.photo, {super.key});
 
@@ -18,6 +20,14 @@ class AppPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: ImageStorage.instance.downloads,
+      builder: (context, _, _) =>
+          photo.file.existsSync() ? _cropped() : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _cropped() {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;

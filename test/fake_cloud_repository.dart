@@ -18,6 +18,10 @@ class FakeCloudRepository implements CloudRepository {
   /// Roda no meio de um envio, para simular algo que acontece durante a espera.
   Future<void> Function()? duringPush;
 
+  /// Segura a resposta, para simular uma internet lenta.
+  Future<void> Function()? beforePull;
+  Future<void> Function()? beforePhoto;
+
   Map<String, dynamic>? row(String table, String id) =>
       _rows['$table/$userId/$id'];
 
@@ -46,6 +50,7 @@ class FakeCloudRepository implements CloudRepository {
     DateTime? since,
   }) async {
     _checkConnection();
+    await beforePull?.call();
     DateTime syncedAt(Map<String, dynamic> row) =>
         DateTime.parse(row['synced_at'] as String);
     return [
@@ -65,6 +70,7 @@ class FakeCloudRepository implements CloudRepository {
   @override
   Future<Uint8List?> downloadPhoto(String userId, String fileName) async {
     _checkConnection();
+    await beforePhoto?.call();
     return photos['$userId/$fileName'];
   }
 

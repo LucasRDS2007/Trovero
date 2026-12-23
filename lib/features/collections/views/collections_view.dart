@@ -9,6 +9,8 @@ import 'package:trovero/features/collections/controllers/collections_controller.
 import 'package:trovero/features/collections/models/collection_summary.dart';
 import 'package:trovero/features/collections/views/collection_form_page.dart';
 import 'package:trovero/features/collections/views/collection_page.dart';
+import 'package:trovero/features/sync/controllers/sync_controller.dart';
+import 'package:trovero/features/sync/views/first_load_view.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -40,6 +42,9 @@ class CollectionsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.watch<SyncController>().isFirstLoad) {
+      return const FirstLoadView(title: _title);
+    }
     final isEmpty = context.watch<CollectionsController>().summaries.isEmpty;
 
     return LayoutBuilder(

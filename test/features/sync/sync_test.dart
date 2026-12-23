@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/collections/models/collection_repository.dart';
@@ -14,6 +17,8 @@ import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/storage/account_storage.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
+import 'package:trovero/shared/widgets/app_loading_bands.dart';
 
 import '../../fake_auth_repository.dart';
 import '../../fake_cloud_repository.dart';
@@ -95,6 +100,7 @@ void main() {
 
       await openDevice();
       await sync.sync();
+      await sync.downloadPhotos();
       expect(sync.pendingCount, 0);
       expect(categories.byId(category.id)!.statusNames, category.statusNames);
       expect(collections.byId(collection.id)!.description, 'Sol');
@@ -198,6 +204,104 @@ void main() {
     cloud.duringPush = () async => auth.account = null;
     await expectLater(sync.sync(), throwsStateError);
     expect(sync.pendingCount, 1);
+  });
+
+  testWidgets('A lista aparece sem esperar as fotos', (tester) async {
+    final photo = File('${folder.path}/galeria')..writeAsStringSync('foto');
+    final collection = ItemCollection.create(name: 'Férias').withCover(
+      ImageStorage.instance.saveFromGallery((file: photo, crop: null)),
+    );
+    await categories.save(books());
+    await collections.save(collection);
+    await sync.sync();
+    await openDevice();
+
+    final answer = Completer<void>();
+    cloud.beforePhoto = () => answer.future;
+    await tester.pumpWidget(signedInApp(auth, cloud));
+    await tester.pumpAndSettle();
+    expect(find.text('Livros'), findsOneWidget);
+    final file = collections.byId(collection.id)!.photo!.file;
+    expect(file.existsSync(), isFalse);
+
+    answer.complete();
+    await tester.pumpAndSettle();
+    expect(file.existsSync(), isTrue);
+  });
+
+  testWidgets('Em um aparelho novo, espera tudo chegar antes de mostrar', (
+    tester,
+  ) async {
+    await categories.save(books());
+    await sync.sync();
+    await openDevice();
+
+    cloud.isOffline = true;
+    await tester.pumpWidget(signedInApp(auth, cloud));
+    await tester.pumpAndSettle();
+    expect(find.text('Não deu para buscar suas coisas'), findsOneWidget);
+    expect(find.text('Crie sua primeira categoria'), findsNothing);
+
+    // Com a internet de volta, mas lenta.
+    final answer = Completer<void>();
+    cloud
+      ..isOffline = false
+      ..beforePull = () => answer.future;
+    await tester.tap(find.text('Não deu para buscar suas coisas'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(AppLoadingBands), findsOneWidget);
+
+    answer.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(AppLoadingBands), findsNothing);
+    expect(find.text('Livros'), findsOneWidget);
+  });
+
+  group('Ao sair da conta', () {
+    Future<void> openSignOut(WidgetTester tester) async {
+      await tester.pumpWidget(signedInApp(auth, cloud));
+      await tester.pumpAndSettle();
+      final category = books();
+      await categories.save(category);
+      await SettingsRepository().saveItemOrder(category.id, 'name');
+      await SettingsRepository().saveThemeMode(ThemeMode.dark);
+      File('${folder.path}/foto.jpg').writeAsStringSync('foto');
+      await tester.tap(find.text('Perfil'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sair da conta'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('envia o que falta e limpa o aparelho', (tester) async {
+      await openSignOut(tester);
+      final id = categories.getAll().single.id;
+      expect(cloud.row('categories', id), isNotNull);
+
+      await tester.tap(find.text('Sair'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginPage), findsOneWidget);
+      expect(categories.isEmpty, isTrue);
+      expect(folder.listSync(), isEmpty);
+      expect(LocalStorage.instance.settings.keys, ['themeMode']);
+
+      // Ao entrar de novo, tudo volta.
+      auth.account = FakeAuthRepository.marina;
+      await sync.sync();
+      expect(categories.byId(id)!.name, 'Livros');
+    });
+
+    testWidgets('sem internet, avisa que vai perder e deixa desistir', (
+      tester,
+    ) async {
+      cloud.isOffline = true;
+      await openSignOut(tester);
+      expect(find.text('Sair mesmo assim'), findsOneWidget);
+
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(categories.getAll(), hasLength(1));
+      expect(auth.account, isNotNull);
+    });
   });
 
   testWidgets('Perfil avisa do que falta e tenta de novo sozinho', (

@@ -32,6 +32,9 @@ class SyncRepository {
   final ItemRepository _items;
   final AccountStorage _account = AccountStorage();
 
+  /// Fotos que não existem na nuvem, para não pedir de novo a cada vez.
+  final Set<String> _absentPhotos = {};
+
   static const int _batchSize = 200;
   static const int _photosAtOnce = 6;
 
@@ -51,7 +54,16 @@ class SyncRepository {
       _collections.pending.length +
       _items.pending.length;
 
+  /// O aparelho está vazio e os dados da conta ainda não chegaram.
+  bool get needsFirstLoad =>
+      !_account.hasLoaded &&
+      _categories.isEmpty &&
+      _collections.isEmpty &&
+      _items.isEmpty;
+
   /// Falha se faltar internet ou se a nuvem recusar. O que já foi feito fica.
+  ///
+  /// As fotos novas vêm depois, com [downloadPhotos], para a lista não esperar.
   Future<void> sync() async {
     final userId = _auth.account?.id;
     if (userId == null) return;
@@ -62,9 +74,38 @@ class SyncRepository {
     await _push('collections', _collections, userId);
     await _push('items', _items, userId);
 
-    await _pull('categories', _categories, userId);
-    await _pull('collections', _collections, userId);
-    await _pull('items', _items, userId);
+    // Pede tudo de uma vez, porque cada resposta demora, e grava em ordem.
+    final [categories, collections, items] = await Future.wait([
+      _pull('categories'),
+      _pull('collections'),
+      _pull('items'),
+    ]);
+    _checkAccount(userId);
+    await _save('categories', categories, _categories);
+    await _save('collections', collections, _collections);
+    await _save('items', items, _items);
+    if (!_account.hasLoaded) await _account.markLoaded();
+  }
+
+  /// Baixa as fotos que os registros usam e ainda não estão no aparelho.
+  Future<void> downloadPhotos() async {
+    final userId = _auth.account?.id;
+    if (userId == null) return;
+
+    Future<void> download(String fileName) async {
+      if (_absentPhotos.contains(fileName)) return;
+      if (ImageStorage.instance.fileOf(fileName).existsSync()) return;
+      final bytes = await _cloud.downloadPhoto(userId, fileName);
+      _checkAccount(userId);
+      if (bytes == null) {
+        _absentPhotos.add(fileName);
+      } else {
+        ImageStorage.instance.saveBytes(fileName, bytes);
+      }
+    }
+
+    await _eachPhoto(_collections, _collections.getAll(), download);
+    await _eachPhoto(_items, _items.getAll(), download);
   }
 
   Future<void> _push<T extends SyncRecord<T>>(
@@ -94,25 +135,19 @@ class SyncRepository {
     }
   }
 
-  Future<void> _pull<T extends SyncRecord<T>>(
-    String table,
-    LocalRepository<T> local,
-    String userId,
-  ) async {
-    final cursor = _account.cursorOf(table);
-    final rows = await _cloud.pull(table, since: cursor?.subtract(_overlap));
-    _checkAccount(userId);
-    if (rows.isEmpty) return;
+  /// O que chegou à nuvem desde a última vez.
+  Future<List<Map<String, dynamic>>> _pull(String table) =>
+      _cloud.pull(table, since: _account.cursorOf(table)?.subtract(_overlap));
 
-    final newer = local.newerThanSaved(rows.map(CloudRow.toRecord));
-    await _eachPhoto(local, newer, (fileName) async {
-      final file = ImageStorage.instance.fileOf(fileName);
-      if (file.existsSync()) return;
-      final bytes = await _cloud.downloadPhoto(userId, fileName);
-      _checkAccount(userId);
-      if (bytes != null) ImageStorage.instance.saveBytes(fileName, bytes);
-    });
-    await local.saveFromCloud(newer);
+  Future<void> _save<T extends SyncRecord<T>>(
+    String table,
+    List<Map<String, dynamic>> rows,
+    LocalRepository<T> local,
+  ) async {
+    if (rows.isEmpty) return;
+    await local.saveFromCloud(
+      local.newerThanSaved(rows.map(CloudRow.toRecord)),
+    );
     await _account.saveCursor(
       table,
       DateTime.parse(rows.last['synced_at'] as String),

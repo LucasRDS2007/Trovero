@@ -9,6 +9,8 @@ import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/categories/views/category_page.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/search/views/search_page.dart';
+import 'package:trovero/features/sync/controllers/sync_controller.dart';
+import 'package:trovero/features/sync/views/first_load_view.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/theme/category_icon.dart';
 import 'package:trovero/shared/widgets/app_band_content.dart';
@@ -33,6 +35,9 @@ class CategoriesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.watch<SyncController>().isFirstLoad) {
+      return const FirstLoadView(title: _title);
+    }
     final summaries = context.watch<CategoriesController>().summaries;
 
     return LayoutBuilder(
