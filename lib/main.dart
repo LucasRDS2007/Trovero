@@ -10,6 +10,7 @@ import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/share/models/link_preview_repository.dart';
 import 'package:trovero/features/sync/controllers/sync_notice_controller.dart';
 import 'package:trovero/features/sync/models/cloud_repository.dart';
 import 'package:trovero/features/sync/models/sync_repository.dart';
@@ -32,12 +33,14 @@ class MainApp extends StatelessWidget {
     this.authRepository = const AuthRepository(),
     this.cloudRepository = const CloudRepository(),
     this.networkMonitor = const NetworkMonitor(),
+    this.linkPreviewRepository,
   });
 
-  /// Os testes usam versões falsas destes três, sem internet.
+  /// Os testes usam versões falsas destes, sem internet.
   final AuthRepository authRepository;
   final CloudRepository cloudRepository;
   final NetworkMonitor networkMonitor;
+  final LinkPreviewRepository? linkPreviewRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +48,9 @@ class MainApp extends StatelessWidget {
       providers: [
         Provider.value(value: authRepository),
         Provider.value(value: networkMonitor),
+        Provider(
+          create: (_) => linkPreviewRepository ?? LinkPreviewRepository(),
+        ),
         Provider(create: (_) => CategoryRepository()),
         Provider(create: (_) => ItemRepository()),
         Provider(create: (_) => CollectionRepository()),

@@ -121,7 +121,8 @@ class AppRoutes {
       final arguments =
           ModalRoute.of(context)!.settings.arguments as ItemFormArguments;
       return ChangeNotifierProvider(
-        create: (context) => ItemFormController(context.read(), arguments),
+        create: (context) =>
+            ItemFormController(context.read(), context.read(), arguments),
         child: const ItemFormPage(),
       );
     },

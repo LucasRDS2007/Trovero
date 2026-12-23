@@ -204,9 +204,11 @@ class ItemFormPage extends StatelessWidget {
                     maxLines: photo == null ? 1 : 2,
                   ),
                   Text(
-                    category?.name ??
-                        controller.withoutCategoryLabel ??
-                        'Sem categoria',
+                    controller.isFillingFromLink
+                        ? 'Buscando título e foto...'
+                        : category?.name ??
+                              controller.withoutCategoryLabel ??
+                              'Sem categoria',
                     style: texts.labelMedium!.copyWith(color: ink),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -227,7 +229,15 @@ class ItemFormPage extends StatelessWidget {
               onChanged: controller.selectPhoto,
             ),
             tooltip: photo == null ? 'Usar foto' : 'Mudar foto',
-            icon: const Icon(LucideIcons.image, size: 23),
+            icon: controller.isFillingFromLink
+                ? SizedBox.square(
+                    dimension: 23,
+                    child: CircularProgressIndicator(
+                      color: ink,
+                      strokeWidth: 2.5,
+                    ),
+                  )
+                : const Icon(LucideIcons.image, size: 23),
             color: ink,
             style: IconButton.styleFrom(
               backgroundColor: photo == null ? null : base,

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:trovero/shared/network/http_client_exception.dart';
 
@@ -38,6 +40,44 @@ class HttpClient {
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  /// Baixa um arquivo ou uma página, parando em [maxBytes]. Se parou antes do
+  /// fim, `isComplete` é `false`. `url` é o endereço final, sem atalhos.
+  Future<({Uint8List bytes, bool isComplete, Uri url})> getBytes(
+    String url, {
+    required int maxBytes,
+    Map<String, dynamic>? headers,
+  }) async {
+    try {
+      final response = await _dio.get<ResponseBody>(
+        url,
+        options: Options(responseType: ResponseType.stream, headers: headers),
+      );
+      final bytes = BytesBuilder(copy: false);
+      var isComplete = true;
+      await for (final chunk in response.data!.stream) {
+        bytes.add(chunk);
+        if (bytes.length > maxBytes) {
+          isComplete = false;
+          break;
+        }
+      }
+      return (
+        bytes: bytes.takeBytes(),
+        isComplete: isComplete,
+        // Um redirecionamento pode trazer só o caminho, sem o site.
+        url: response.redirects.fold(
+          Uri.parse(url),
+          (current, redirect) => current.resolveUri(redirect.location),
+        ),
+      );
+    } on DioException catch (error) {
+      throw HttpClientException(
+        message: _messageFor(error),
+        statusCode: error.response?.statusCode,
+      );
+    }
   }
 
   Future<Map<String, dynamic>> post(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,11 +10,13 @@ import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/items/models/item_link.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
+import 'package:trovero/features/share/models/link_preview.dart';
 import 'package:trovero/features/share/models/shared_content.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 
 import '../../fake_cloud_repository.dart';
+import '../../fake_link_preview_repository.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -66,9 +69,74 @@ void main() {
         description: '"Um trecho"',
       );
     });
+    test('lugar do Google Maps', () {
+      expectParsed(
+        'Bar do Zé\nRua A, 10\n$video',
+        name: 'Bar do Zé',
+        link: video,
+        description: 'Rua A, 10',
+      );
+    });
     test('texto longo vira descrição', () {
       final long = 'palavra ' * 20;
       expectParsed(long, description: long.trim());
+    });
+  });
+
+  group('Lê a página do link', () {
+    LinkPreview parse(String title, String link, {String site = ''}) =>
+        LinkPreview.parse(
+          '<meta content="$title" property="og:title"/>'
+          "<meta property='og:site_name' content='$site'>"
+          '<meta property="og:image" content="/foto.jpg?a=1&amp;b=2">',
+          link: link,
+        );
+
+    test('tira o que o site põe em volta do nome', () {
+      for (final (title, link, name) in [
+        ('Bolo - TudoGostoso', 'https://www.tudogostoso.com.br/1', 'Bolo'),
+        (
+          'Confira Stranger Things | Site oficial da Netflix',
+          'https://www.netflix.com/title/1',
+          'Stranger Things',
+        ),
+        (
+          'Ouça Duna – Álbum de Hans Zimmer | Spotify',
+          'https://open.spotify.com/album/1',
+          'Duna',
+        ),
+        (
+          'Economize 40% em Stardew Valley no Steam',
+          'https://store.steampowered.com/app/1',
+          'Stardew Valley',
+        ),
+        ('Duna - Parte 2', 'https://exemplo.com', 'Duna - Parte 2'),
+        ('Tom &amp; Jerry &#39;75', 'https://exemplo.com', "Tom & Jerry '75"),
+      ]) {
+        expect(parse(title, link).title, name);
+      }
+      expect(
+        parse('Bolo', 'https://exemplo.com/x').imageUrl,
+        'https://exemplo.com/foto.jpg?a=1&b=2',
+      );
+    });
+    test('só vale se falar da mesma coisa que o nome recebido', () {
+      const page = LinkPreview(title: 'Pizzaria São João');
+      expect(page.matches('Pizzaria Sao Joao - Centro'), isTrue);
+      expect(page.matches(''), isTrue);
+      expect(page.matches('Entrar ou cadastrar-se'), isFalse);
+    });
+    test('ignora páginas genéricas', () {
+      for (final title in ['Google Search', 'Pesquisa Google']) {
+        expect(parse(title, 'https://www.google.com/search?q=a').title, isNull);
+      }
+      final generic = parse(
+        'Google Maps',
+        'https://www.google.com/maps',
+        site: 'Google Maps',
+      );
+      expect(generic.title, isNull);
+      expect(generic.imageUrl, isNull);
     });
   });
 
@@ -136,6 +204,70 @@ void main() {
       await tester.tap(find.text('Duna'));
       await tester.pumpAndSettle();
       expect(find.text('Abrir exemplo.com'), findsOneWidget);
+    });
+
+    testWidgets('completa o nome e a foto, sem apagar o que foi digitado', (
+      tester,
+    ) async {
+      Future<void> open(Completer<void> answer) async {
+        waiting = {'text': 'https://exemplo.com', 'title': 'Veja: Duna!!'};
+        final image = File('${folder.path}/pagina.jpg')
+          ..writeAsStringSync('foto');
+        await tester.pumpWidget(
+          signedInApp(
+            null,
+            null,
+            null,
+            FakeLinkPreviewRepository(
+              preview: const LinkPreview(title: 'Duna', imageUrl: 'x'),
+              image: image,
+              beforeAnswer: () => answer.future,
+            ),
+          ),
+        );
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        expect(find.text('Buscando título e foto...'), findsOneWidget);
+      }
+
+      final first = Completer<void>();
+      await open(first);
+      first.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Buscando título e foto...'), findsNothing);
+      expect(find.widgetWithText(TextFormField, 'Duna'), findsOneWidget);
+      expect(find.byTooltip('Mudar foto'), findsOneWidget);
+
+      final second = Completer<void>();
+      await open(second);
+      await tester.enterText(find.byType(TextFormField).first, 'Meu nome');
+      second.complete();
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextFormField, 'Meu nome'), findsOneWidget);
+    });
+
+    testWidgets('mantém o nome recebido se a página for outra coisa', (
+      tester,
+    ) async {
+      waiting = {'text': 'https://share.google/abc', 'title': 'Pizzaria do Zé'};
+      await tester.pumpWidget(
+        signedInApp(
+          null,
+          null,
+          null,
+          FakeLinkPreviewRepository(
+            preview: const LinkPreview(title: 'Google Search', imageUrl: 'x'),
+            image: File('${folder.path}/logo.jpg')..writeAsStringSync('logo'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.widgetWithText(TextFormField, 'Pizzaria do Zé'),
+        findsOneWidget,
+      );
+      expect(find.byTooltip('Usar foto'), findsOneWidget);
     });
 
     testWidgets('com o app já aberto, também abre', (tester) async {

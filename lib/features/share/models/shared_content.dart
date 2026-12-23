@@ -21,7 +21,16 @@ class SharedContent {
         description: isRepeated ? null : rest,
       );
     }
-    final isName = rest.length <= _maxNameLength && !rest.contains('\n');
+    // O Google Maps manda o nome na primeira linha e o endereço nas outras.
+    final [first, ...others] = rest.split('\n');
+    if (others.isNotEmpty && first.length <= _maxNameLength) {
+      return SharedContent(
+        name: _cleanTitle(first),
+        link: link,
+        description: others.join('\n').trim(),
+      );
+    }
+    final isName = rest.length <= _maxNameLength;
     return SharedContent(
       name: isName && rest.isNotEmpty ? _cleanTitle(rest) : null,
       link: link,

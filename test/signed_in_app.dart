@@ -6,6 +6,7 @@ import 'package:trovero/main.dart';
 
 import 'fake_auth_repository.dart';
 import 'fake_cloud_repository.dart';
+import 'fake_link_preview_repository.dart';
 import 'fake_network_monitor.dart';
 
 /// O app aberto por alguém que já entrou na conta. Cada chamada recria o app
@@ -14,6 +15,7 @@ Widget signedInApp([
   FakeAuthRepository? auth,
   FakeCloudRepository? cloud,
   FakeNetworkMonitor? network,
+  FakeLinkPreviewRepository? previews,
 ]) {
   final initialRoute = Initializer.instance.initialRoute;
   Initializer.instance.initialRoute = HomePage.route;
@@ -25,5 +27,6 @@ Widget signedInApp([
         auth ?? FakeAuthRepository(account: FakeAuthRepository.marina),
     cloudRepository: cloud ?? FakeCloudRepository(),
     networkMonitor: network ?? FakeNetworkMonitor(),
+    linkPreviewRepository: previews ?? FakeLinkPreviewRepository(),
   );
 }

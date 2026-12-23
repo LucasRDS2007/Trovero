@@ -57,6 +57,10 @@ Regras dos itens:
   texto ou link de outro app, o `ShareReceiver` abre um item novo já preenchido; sem
   conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`:
   duas cópias do app abertas estragariam os dados.
+- Com um link compartilhado, o `LinkPreviewRepository` busca o título e a imagem que a
+  página publica (`og:title` e `og:image`) e completa o item, sem mexer no que a
+  pessoa já mudou. Nem todo site deixa; aí, ou se o título não tiver nada a ver com o
+  nome recebido, fica o que o outro app mandou.
 - O item guarda os ids das coleções (`collectionIds`); a coleção não guarda itens.
 - Tirar um item sem categoria da última coleção pede uma categoria para ele ou a
   exclusão.
