@@ -14,8 +14,10 @@ enum _PhotoAction { adjust, replace, remove }
 /// Escolhe uma foto da galeria e abre o ajuste. Se já houver uma, pergunta antes
 /// o que fazer com ela.
 abstract final class PhotoPicker {
-  /// Lado máximo, em pixels: nítido mesmo com zoom e leve para guardar.
-  static const double _maxSide = 2048;
+  /// Lado máximo, em pixels, e qualidade (de 0 a 100): nítido na tela do celular e
+  /// leve para guardar na nuvem.
+  static const double _maxSide = 1280;
+  static const int _quality = 80;
 
   /// Chama [onChanged] com a foto ajustada, ou com `null` para remover. Não
   /// chama se a pessoa desistir. [name] e [color] aparecem na prévia.
@@ -68,7 +70,7 @@ abstract final class PhotoPicker {
       source: ImageSource.gallery,
       maxWidth: _maxSide,
       maxHeight: _maxSide,
-      imageQuality: 85,
+      imageQuality: _quality,
       requestFullMetadata: false,
     );
     return picked == null ? null : (file: File(picked.path), crop: null);

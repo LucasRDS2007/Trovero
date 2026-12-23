@@ -167,7 +167,8 @@ Para criar um novo:
 - Preferências do aparelho (como o tema) ficam no `SettingsRepository`.
 - Fotos: arquivos na pasta do app, pelo `ImageStorage`; o registro guarda só o
   `ImageRef`. A foto fica inteira, e o recorte (`PhotoCrop`) é salvo à parte, para
-  poder ser refeito. O `LocalPhotoRepository` apaga a foto trocada, removida ou de item
+  poder ser refeito. Ela é reduzida e comprimida ao ser escolhida (`PhotoPicker`), para
+  economizar a nuvem. O `LocalPhotoRepository` apaga a foto trocada, removida ou de item
   excluído, em itens e coleções.
 - Dados de exemplo (mocks) usam os mesmos modelos e repositórios do app real.
 - Registros estendem `SyncRecord` e repositórios estendem `LocalRepository`, que
