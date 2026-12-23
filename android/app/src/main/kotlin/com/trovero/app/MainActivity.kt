@@ -1,4 +1,4 @@
-package com.example.trovero
+package com.trovero.app
 
 import io.flutter.embedding.android.FlutterActivity
 
