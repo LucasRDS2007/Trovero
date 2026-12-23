@@ -1,0 +1,77 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:trovero/features/sync/models/cloud_repository.dart';
+
+/// Nuvem de mentira, na memória, com as mesmas regras do banco: cada conta vê só
+/// o que é dela e vale a alteração mais recente.
+class FakeCloudRepository implements CloudRepository {
+  final Map<String, Map<String, dynamic>> _rows = {};
+  final Map<String, Uint8List> photos = {};
+
+  /// Conta que está pedindo.
+  String userId = 'marina';
+  bool isOffline = false;
+  int _clock = 0;
+
+  /// Roda no meio de um envio, para simular algo que acontece durante a espera.
+  Future<void> Function()? duringPush;
+
+  Map<String, dynamic>? row(String table, String id) =>
+      _rows['$table/$userId/$id'];
+
+  @override
+  Future<void> push(String table, List<Map<String, dynamic>> rows) async {
+    _checkConnection();
+    await duringPush?.call();
+    for (final row in rows) {
+      final key = '$table/${row['user_id']}/${row['id']}';
+      final saved = _rows[key];
+      if (saved != null && _updatedAt(row).isBefore(_updatedAt(saved))) {
+        continue;
+      }
+      _clock++;
+      _rows[key] = {
+        // Passa por JSON, como na internet.
+        ...jsonDecode(jsonEncode(row)) as Map<String, dynamic>,
+        'synced_at': DateTime.utc(2026).add(Duration(hours: _clock)).toString(),
+      };
+    }
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> pull(
+    String table, {
+    DateTime? since,
+  }) async {
+    _checkConnection();
+    DateTime syncedAt(Map<String, dynamic> row) =>
+        DateTime.parse(row['synced_at'] as String);
+    return [
+      for (final MapEntry(:key, value: row) in _rows.entries)
+        if (key.startsWith('$table/$userId/') &&
+            (since == null || syncedAt(row).isAfter(since)))
+          row,
+    ]..sort((a, b) => syncedAt(a).compareTo(syncedAt(b)));
+  }
+
+  @override
+  Future<void> uploadPhoto(String userId, String fileName, File file) async {
+    _checkConnection();
+    photos['$userId/$fileName'] = file.readAsBytesSync();
+  }
+
+  @override
+  Future<Uint8List?> downloadPhoto(String userId, String fileName) async {
+    _checkConnection();
+    return photos['$userId/$fileName'];
+  }
+
+  void _checkConnection() {
+    if (isOffline) throw const SocketException('Sem internet');
+  }
+
+  static DateTime _updatedAt(Map<String, dynamic> row) =>
+      DateTime.parse(row['updated_at'] as String);
+}

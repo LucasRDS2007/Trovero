@@ -174,18 +174,27 @@ Para criar um novo:
   já cuida de datas, pendência e exclusão (marca o registro, não apaga).
 - Todo registro tem `id` único (UUID) e o bloco `sync`: `createdAt`,
   `updatedAt`, `deletedAt` e `isPending`.
-- Até a sincronização ficar pronta, os registros existem só no celular.
+- Os registros vão para a nuvem sozinhos (ver abaixo). Views e controllers não
+  precisam fazer nada: basta gravar pelo repositório.
 
 ### Conta e nuvem (Supabase)
 - A conta passa pelo `AuthRepository`, o único que fala com o login do Supabase. As
   falhas chegam como `AuthFailure`, com `message` em português.
 - A sessão fica salva no aparelho: quem já entrou abre direto na Home, também sem
   internet.
+- `SyncRepository` envia os registros pendentes (a foto antes) e baixa os que mudaram;
+  se um mudou nos dois lados, vale a alteração mais recente. O `SyncController` faz
+  isso ao abrir o app, ao voltar para ele e 2 segundos depois de cada alteração.
+- Campo novo em um registro precisa da coluna de mesmo nome no banco (`iconKey` vira
+  `icon_key`): o `CloudRow` converte sozinho.
+- Os dados do aparelho são de uma conta só (`AccountStorage`). Se outra entrar, os da
+  anterior saem do aparelho.
 - O banco está em `supabase/schema.sql`. Toda mudança nele vira um arquivo SQL na
   pasta `supabase/`, para o dono rodar no SQL Editor.
 - No app só entram a URL e a chave pública (`SupabaseConfig`). Nunca use a chave
   secreta nem a `service_role`.
-- Os testes usam um `AuthRepository` falso (`test/fake_auth_repository.dart`).
+- Os testes usam conta e nuvem falsas (`test/fake_auth_repository.dart` e
+  `test/fake_cloud_repository.dart`).
 
 ### Rede
 - Requisições passam pelo `HttpClient`; não use `Dio` direto. A exceção é o Supabase,
@@ -221,6 +230,7 @@ Para criar um novo:
 - `AppOptionsSheet`: painel de baixo com uma lista de opções.
 - `AppChip`: opção em pílula, para filtros e escolhas.
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.
+- `SyncStatusTile` (em `features/sync`): diz se está tudo salvo na nuvem.
 - `showComingSoon`: aviso provisório de função que ainda não existe.
 - `HomeBottomBar` (em `features/home`): barra de baixo.
 - `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.

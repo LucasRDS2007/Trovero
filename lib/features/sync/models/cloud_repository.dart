@@ -1,0 +1,69 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Tabelas e fotos do usuário no Supabase (ver `supabase/schema.sql`).
+class CloudRepository {
+  const CloudRepository();
+
+  static const Duration _timeout = Duration(seconds: 30);
+  static const Duration _photoTimeout = Duration(minutes: 2);
+  static const int _pageSize = 1000;
+  static const String _bucket = 'photos';
+
+  SupabaseClient get _client => Supabase.instance.client;
+
+  /// Cria ou atualiza [rows]. Se a nuvem tiver uma versão mais nova de alguma,
+  /// ela fica.
+  Future<void> push(String table, List<Map<String, dynamic>> rows) => _client
+      .from(table)
+      .upsert(rows, onConflict: 'user_id,id')
+      .timeout(_timeout);
+
+  /// Linhas que chegaram à nuvem depois de [since], ou todas.
+  Future<List<Map<String, dynamic>>> pull(
+    String table, {
+    DateTime? since,
+  }) async {
+    final rows = <Map<String, dynamic>>[];
+    while (true) {
+      final query = _client.from(table).select();
+      final filtered = since == null
+          ? query
+          : query.gt('synced_at', since.toIso8601String());
+      final page = await filtered
+          .order('synced_at', ascending: true)
+          .order('id', ascending: true)
+          .range(rows.length, rows.length + _pageSize - 1)
+          .timeout(_timeout);
+      rows.addAll(page);
+      if (page.length < _pageSize) return rows;
+    }
+  }
+
+  /// Envia a foto, se ela ainda não estiver lá.
+  Future<void> uploadPhoto(String userId, String fileName, File file) async {
+    final path = '$userId/$fileName';
+    final photos = _client.storage.from(_bucket);
+    if (await photos.exists(path).timeout(_timeout)) return;
+    await photos
+        .upload(
+          path,
+          file,
+          fileOptions: const FileOptions(
+            contentType: 'image/jpeg',
+            upsert: true,
+          ),
+        )
+        .timeout(_photoTimeout);
+  }
+
+  /// A foto, ou `null` se ela não existe na nuvem.
+  Future<Uint8List?> downloadPhoto(String userId, String fileName) async {
+    final path = '$userId/$fileName';
+    final photos = _client.storage.from(_bucket);
+    if (!await photos.exists(path).timeout(_timeout)) return null;
+    return photos.download(path).timeout(_photoTimeout);
+  }
+}

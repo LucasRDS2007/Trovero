@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:trovero/features/auth/models/auth_failure.dart';
 
 /// Dados da conta que aparecem no app.
-typedef Account = ({String name, String email});
+typedef Account = ({String id, String name, String email});
 
 /// Conta do usuário no Supabase. A sessão fica salva no aparelho, então o app
 /// continua aberto na conta mesmo sem internet.
@@ -16,6 +16,7 @@ class AuthRepository {
     final user = _auth.currentUser;
     if (user == null) return null;
     return (
+      id: user.id,
       name: user.userMetadata?['name'] as String? ?? '',
       email: user.email ?? '',
     );

@@ -15,11 +15,11 @@ class PhotoCrop {
   });
 
   factory PhotoCrop.fromMap(Map<dynamic, dynamic> map) => PhotoCrop(
-    left: map['left'] as double,
-    top: map['top'] as double,
-    width: map['width'] as double,
-    height: map['height'] as double,
-    imageRatio: map['imageRatio'] as double,
+    left: (map['left'] as num).toDouble(),
+    top: (map['top'] as num).toDouble(),
+    width: (map['width'] as num).toDouble(),
+    height: (map['height'] as num).toDouble(),
+    imageRatio: (map['imageRatio'] as num).toDouble(),
   );
 
   /// Largura dividida pela altura do recorte: a da foto nos detalhes.

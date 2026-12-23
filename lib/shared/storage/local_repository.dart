@@ -24,10 +24,51 @@ abstract class LocalRepository<T extends SyncRecord<T>> {
 
   /// O registro salvo com este [id], se existir e não estiver excluído.
   T? byId(String id) {
-    final map = _box.get(id);
-    final record = map == null ? null : _fromMap(map);
+    final record = _saved(id);
     return record == null || record.sync.isDeleted ? null : record;
   }
+
+  /// Registros que ainda não foram para a nuvem, inclusive os excluídos.
+  List<T> get pending => _box.values
+      .map(_fromMap)
+      .where((record) => record.sync.isPending)
+      .toList();
+
+  /// Marca como enviados. Os que mudaram durante o envio continuam pendentes.
+  Future<void> markSynced(Iterable<T> records) => _box.putAll({
+    for (final record in records)
+      if (_isSameVersion(_saved(record.id), record))
+        record.id: record.withSync(record.sync.synced()).toMap(),
+  });
+
+  /// Dos registros que vieram da nuvem, os que precisam ser gravados aqui.
+  List<T> newerThanSaved(Iterable<Map<String, dynamic>> maps) =>
+      maps.map(_fromMap).where(_isNewer).toList();
+
+  /// Grava o que veio da nuvem, sem marcar como pendente.
+  Future<void> saveFromCloud(Iterable<T> records) => _box.putAll({
+    // Confere de novo: a pessoa pode ter mudado algo durante a espera.
+    for (final record in records)
+      if (_isNewer(record)) record.id: record.toMap(),
+  });
+
+  T? _saved(String id) {
+    final map = _box.get(id);
+    return map == null ? null : _fromMap(map);
+  }
+
+  bool _isNewer(T fromCloud) {
+    final saved = _saved(fromCloud.id);
+    if (saved == null) return !fromCloud.sync.isDeleted;
+    if (saved.sync.isPending) {
+      return !saved.sync.updatedAt.isAfter(fromCloud.sync.updatedAt);
+    }
+    return !_isSameVersion(saved, fromCloud);
+  }
+
+  bool _isSameVersion(T? saved, T record) =>
+      saved != null &&
+      saved.sync.updatedAt.isAtSameMomentAs(record.sync.updatedAt);
 
   /// Cria ou atualiza.
   Future<void> save(T record) =>

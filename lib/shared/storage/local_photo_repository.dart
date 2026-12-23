@@ -23,6 +23,18 @@ abstract class LocalPhotoRepository<T extends SyncRecord<T>>
   }
 
   @override
+  Future<void> saveFromCloud(Iterable<T> records) async {
+    final previous = {
+      for (final record in records) ?byId(record.id),
+    }.map(imageOf).toList();
+    await super.saveFromCloud(records);
+    final inUse = {for (final record in getAll()) ?imageOf(record)?.fileName};
+    for (final image in previous) {
+      if (!inUse.contains(image?.fileName)) ImageStorage.instance.delete(image);
+    }
+  }
+
+  @override
   Future<void> deleteAll(Iterable<T> records) async {
     // Sem a foto, o registro não aponta para um arquivo que não existe mais.
     final all = records.toList();

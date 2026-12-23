@@ -28,4 +28,8 @@ class LocalStorage {
     collections = await open('collections');
     settings = await open('settings');
   }
+
+  /// Apaga categorias, itens e coleções do aparelho. As preferências ficam.
+  Future<void> clearRecords() =>
+      Future.wait([categories.clear(), items.clear(), collections.clear()]);
 }

@@ -25,6 +25,7 @@ import 'package:trovero/features/photos/controllers/photo_crop_controller.dart';
 import 'package:trovero/features/photos/views/photo_crop_page.dart';
 import 'package:trovero/features/search/controllers/item_search_controller.dart';
 import 'package:trovero/features/search/views/search_page.dart';
+import 'package:trovero/features/sync/controllers/sync_controller.dart';
 
 /// Mapa central de rotas nomeadas do app.
 ///
@@ -52,7 +53,13 @@ class AppRoutes {
       create: (context) => SignUpController(context.read()),
       child: const SignUpPage(),
     ),
-    HomePage.route: (_) => const HomePage(),
+    // A Home fica aberta enquanto alguém está na conta, e a sincronização, com
+    // ela.
+    HomePage.route: (_) => ChangeNotifierProvider(
+      lazy: false,
+      create: (context) => SyncController(context.read()),
+      child: const HomePage(),
+    ),
     CategoryPage.route: (context) {
       final summary =
           ModalRoute.of(context)!.settings.arguments as CategorySummary;

@@ -6,6 +6,11 @@ class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({this.account});
 
   static const String validPassword = '12345678';
+  static const Account marina = (
+    id: 'marina',
+    name: 'Marina',
+    email: 'marina@email.com',
+  );
 
   @override
   Account? account;
@@ -15,7 +20,7 @@ class FakeAuthRepository implements AuthRepository {
     if (password != validPassword) {
       throw AuthFailure.fromCode('invalid_credentials');
     }
-    account = (name: 'Marina', email: email);
+    account = (id: 'marina', name: 'Marina', email: email);
   }
 
   @override
@@ -23,7 +28,7 @@ class FakeAuthRepository implements AuthRepository {
     required String name,
     required String email,
     required String password,
-  }) async => account = (name: name, email: email);
+  }) async => account = (id: 'marina', name: name, email: email);
 
   @override
   Future<void> signOut() async => account = null;

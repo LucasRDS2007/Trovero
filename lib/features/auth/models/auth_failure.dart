@@ -10,6 +10,8 @@ class AuthFailure implements Exception {
     'weak_password' => 'Esta senha é fácil de descobrir. Escolha outra.',
     'email_address_invalid' ||
     'email_address_not_authorized' => 'Não foi possível usar este e-mail.',
+    'email_provider_disabled' ||
+    'signup_disabled' => 'O acesso por e-mail está desligado no momento.',
     'email_not_confirmed' => 'Confirme seu e-mail antes de entrar.',
     'over_request_rate_limit' || 'over_email_send_rate_limit' =>
       'Muitas tentativas seguidas. Espere um pouco e tente de novo.',

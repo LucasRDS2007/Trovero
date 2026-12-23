@@ -10,6 +10,8 @@ import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/sync/models/cloud_repository.dart';
+import 'package:trovero/features/sync/models/sync_repository.dart';
 import 'package:trovero/initializer.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/shared/theme/app_theme.dart';
@@ -22,10 +24,15 @@ Future<void> main() async {
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key, this.authRepository = const AuthRepository()});
+  const MainApp({
+    super.key,
+    this.authRepository = const AuthRepository(),
+    this.cloudRepository = const CloudRepository(),
+  });
 
-  /// Os testes usam um falso, sem internet.
+  /// Os testes usam versões falsas destes dois, sem internet.
   final AuthRepository authRepository;
+  final CloudRepository cloudRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +43,15 @@ class MainApp extends StatelessWidget {
         Provider(create: (_) => ItemRepository()),
         Provider(create: (_) => CollectionRepository()),
         Provider(create: (_) => SettingsRepository()),
+        Provider(
+          create: (context) => SyncRepository(
+            context.read(),
+            cloudRepository,
+            context.read(),
+            context.read(),
+            context.read(),
+          ),
+        ),
 
         // Controllers globais. Controllers de uma feature específica podem,
         // em vez daqui, ser providos na própria rota.

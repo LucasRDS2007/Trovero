@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:trovero/shared/models/image_ref.dart';
@@ -36,7 +37,22 @@ class ImageStorage {
   Photo? photoOf(ImageRef? image) {
     final fileName = image?.fileName;
     if (fileName == null) return null;
-    return (file: File('${_folder.path}/$fileName'), crop: image!.crop);
+    return (file: fileOf(fileName), crop: image!.crop);
+  }
+
+  File fileOf(String fileName) => File('${_folder.path}/$fileName');
+
+  /// Guarda uma foto baixada da nuvem.
+  void saveBytes(String fileName, Uint8List bytes) {
+    // Com outro nome até terminar, para nunca sobrar uma foto pela metade.
+    final file = fileOf('$fileName.part')..writeAsBytesSync(bytes);
+    file.renameSync(fileOf(fileName).path);
+  }
+
+  void deleteAll() {
+    for (final file in _folder.listSync()) {
+      file.deleteSync();
+    }
   }
 
   void delete(ImageRef? image) {

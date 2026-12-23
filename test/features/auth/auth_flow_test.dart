@@ -10,6 +10,7 @@ import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 
 import '../../fake_auth_repository.dart';
+import '../../fake_cloud_repository.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -23,7 +24,12 @@ void main() {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MainApp(authRepository: FakeAuthRepository()));
+    await tester.pumpWidget(
+      MainApp(
+        authRepository: FakeAuthRepository(),
+        cloudRepository: FakeCloudRepository(),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -71,9 +77,7 @@ void main() {
   testWidgets('Perfil mostra a conta e sair volta para o login', (
     tester,
   ) async {
-    final auth = FakeAuthRepository(
-      account: (name: 'Marina', email: 'marina@email.com'),
-    );
+    final auth = FakeAuthRepository(account: FakeAuthRepository.marina);
     await tester.pumpWidget(signedInApp(auth));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Perfil').last);

@@ -1,0 +1,220 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:trovero/features/categories/models/category.dart';
+import 'package:trovero/features/categories/models/category_repository.dart';
+import 'package:trovero/features/collections/models/collection_repository.dart';
+import 'package:trovero/features/collections/models/item_collection.dart';
+import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/sync/models/sync_repository.dart';
+import 'package:trovero/shared/models/photo.dart';
+import 'package:trovero/shared/storage/account_storage.dart';
+import 'package:trovero/shared/storage/image_storage.dart';
+import 'package:trovero/shared/storage/local_storage.dart';
+
+import '../../fake_auth_repository.dart';
+import '../../fake_cloud_repository.dart';
+import '../../signed_in_app.dart';
+
+void main() {
+  late Directory folder;
+  late FakeCloudRepository cloud;
+  late FakeAuthRepository auth;
+  late CategoryRepository categories;
+  late CollectionRepository collections;
+  late ItemRepository items;
+  late SyncRepository sync;
+
+  /// Outro aparelho: tudo vazio, com a mesma nuvem.
+  Future<void> openDevice() async {
+    await Hive.close();
+    await LocalStorage.instance.load(inMemory: true);
+    ImageStorage.instance.deleteAll();
+    categories = CategoryRepository();
+    collections = CollectionRepository();
+    items = ItemRepository();
+    sync = SyncRepository(auth, cloud, categories, collections, items);
+  }
+
+  setUp(() async {
+    folder = Directory.systemTemp.createTempSync('trovero_sync');
+    await ImageStorage.instance.load(folder: folder);
+    cloud = FakeCloudRepository();
+    auth = FakeAuthRepository(account: FakeAuthRepository.marina);
+    await openDevice();
+  });
+  tearDown(() async {
+    await Hive.close();
+    folder.deleteSync(recursive: true);
+  });
+
+  Category books() => Category.create(
+    name: 'Livros',
+    iconKey: 'book',
+    colorKey: 'blue',
+    statusNames: ['Quero ler', 'Lendo', 'Lido'],
+  );
+
+  test(
+    'O que foi criado antes da conta aparece inteiro em outro aparelho',
+    () async {
+      final category = books();
+      final collection = ItemCollection.create(
+        name: 'Férias',
+        description: 'Sol',
+      );
+      final photo = File('${folder.path}/galeria')..writeAsStringSync('foto');
+      final item = Item.create(
+        name: 'Duna',
+        categoryId: category.id,
+        statusId: ItemStatus.enjoying.id,
+        description: 'Frank Herbert',
+        collectionIds: [collection.id],
+        image: ImageStorage.instance.saveFromGallery((
+          file: photo,
+          crop: const PhotoCrop(
+            left: 0,
+            top: .25,
+            width: 1,
+            height: .5,
+            imageRatio: 1.5,
+          ),
+        )),
+      );
+      await categories.save(category);
+      await collections.save(collection);
+      await items.save(item);
+      expect(sync.pendingCount, 3);
+
+      await sync.sync();
+      expect(sync.pendingCount, 0);
+      expect(cloud.row('items', item.id)!['category_id'], category.id);
+
+      await openDevice();
+      await sync.sync();
+      expect(sync.pendingCount, 0);
+      expect(categories.byId(category.id)!.statusNames, category.statusNames);
+      expect(collections.byId(collection.id)!.description, 'Sol');
+      final copy = items.byId(item.id)!;
+      expect(copy.name, 'Duna');
+      expect(copy.status, ItemStatus.enjoying);
+      expect(copy.collectionIds, [collection.id]);
+      expect(copy.photo!.file.readAsStringSync(), 'foto');
+      expect(copy.photo!.crop!.top, .25);
+    },
+  );
+
+  test('Excluir em um aparelho exclui no outro', () async {
+    final category = books();
+    await categories.save(category);
+    await sync.sync();
+    await categories.deleteAll([category]);
+    await sync.sync();
+    expect(cloud.row('categories', category.id)!['deleted_at'], isNotNull);
+
+    await openDevice();
+    await sync.sync();
+    expect(categories.getAll(), isEmpty);
+  });
+
+  test('Se mudou nos dois lados, vale a alteração mais recente', () async {
+    Category renamed(Category category, String name) => category.edited(
+      name: name,
+      iconKey: category.iconKey,
+      colorKey: category.colorKey,
+      statusNames: category.statusNames,
+    );
+    final category = books();
+    await categories.save(category);
+    await sync.sync();
+
+    // O outro aparelho muda depois, mas envia antes.
+    await categories.save(renamed(category, 'Mudou aqui primeiro'));
+    final other = categories.byId(category.id)!;
+    await cloud.push('categories', [
+      {
+        ...cloud.row('categories', category.id)!,
+        'name': 'Mudou lá depois',
+        'updated_at': other.sync.updatedAt
+            .add(const Duration(minutes: 1))
+            .toIso8601String(),
+      },
+    ]);
+    await sync.sync();
+    expect(categories.byId(category.id)!.name, 'Mudou lá depois');
+    expect(sync.pendingCount, 0);
+
+    // Uma mudança em cima dela vale, mesmo com o relógio daqui atrasado.
+    await categories.save(renamed(categories.byId(category.id)!, 'Final'));
+    await sync.sync();
+    expect(cloud.row('categories', category.id)!['name'], 'Final');
+  });
+
+  test('O que muda durante o envio continua pendente', () async {
+    final category = books();
+    await categories.save(category);
+    cloud.duringPush = () async {
+      cloud.duringPush = null;
+      await categories.save(categories.byId(category.id)!);
+    };
+    await sync.sync();
+    expect(sync.pendingCount, 1);
+    await sync.sync();
+    expect(sync.pendingCount, 0);
+  });
+
+  test('Sem internet, nada se perde', () async {
+    await categories.save(books());
+    cloud.isOffline = true;
+    await expectLater(sync.sync(), throwsA(isA<SocketException>()));
+    expect(categories.getAll(), hasLength(1));
+    expect(sync.pendingCount, 1);
+  });
+
+  test('Outra conta não vê nem recebe os dados da anterior', () async {
+    final category = books();
+    await categories.save(category);
+    await sync.sync();
+
+    auth.account = (id: 'joao', name: 'João', email: 'joao@email.com');
+    cloud.userId = 'joao';
+    await AccountStorage().claim('joao');
+    expect(categories.getAll(), isEmpty);
+    await sync.sync();
+    expect(cloud.row('categories', category.id), isNull);
+
+    // Quem volta recebe tudo de novo.
+    auth.account = FakeAuthRepository.marina;
+    cloud.userId = 'marina';
+    await sync.sync();
+    expect(categories.getAll(), hasLength(1));
+  });
+
+  test('Se a conta mudar durante a espera, para sem gravar', () async {
+    await categories.save(books());
+    cloud.duringPush = () async => auth.account = null;
+    await expectLater(sync.sync(), throwsStateError);
+    expect(sync.pendingCount, 1);
+  });
+
+  testWidgets('Perfil avisa do que falta e tenta de novo sozinho', (
+    tester,
+  ) async {
+    cloud.isOffline = true;
+    await tester.pumpWidget(signedInApp(auth, cloud));
+    await tester.pumpAndSettle();
+    await categories.save(books());
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 alteração ainda não foi para a nuvem'), findsOneWidget);
+
+    cloud.isOffline = false;
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Tudo salvo na nuvem'), findsOneWidget);
+    expect(sync.pendingCount, 0);
+  });
+}

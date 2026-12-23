@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/profile/controllers/profile_controller.dart';
+import 'package:trovero/features/sync/controllers/sync_controller.dart';
+import 'package:trovero/features/sync/views/sync_status_tile.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
@@ -48,10 +50,14 @@ class ProfileView extends StatelessWidget {
   }
 
   Future<void> _signOut(BuildContext context) async {
+    final hasPending = context.read<SyncController>().pendingCount > 0;
     final confirmed = await AppConfirmDialog.show(
       context,
       title: 'Sair da conta?',
-      message: 'Para entrar de novo, você vai precisar de internet.',
+      message: hasPending
+          ? 'Há alterações que ainda não foram para a nuvem. Elas se perdem se '
+                'outra conta entrar neste celular.'
+          : 'Para entrar de novo, você vai precisar de internet.',
       confirmLabel: 'Sair',
     );
     if (!confirmed || !context.mounted) return;
@@ -77,6 +83,7 @@ class ProfileView extends StatelessWidget {
             Text(account.name, style: texts.titleLarge),
           Text(account.email, style: texts.bodyMedium),
         ],
+        const SyncStatusTile(),
         const SizedBox(height: AppSizes.xs),
         AppButton(
           label: 'Sair da conta',

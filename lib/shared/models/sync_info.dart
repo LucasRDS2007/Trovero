@@ -38,13 +38,30 @@ class SyncInfo {
   /// Cópia marcada como alterada agora.
   SyncInfo touched() => SyncInfo(
     createdAt: createdAt,
-    updatedAt: DateTime.now().toUtc(),
+    updatedAt: _nextUpdate(),
     deletedAt: deletedAt,
   );
 
+  /// Cópia que já está na nuvem.
+  SyncInfo synced() => SyncInfo(
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: deletedAt,
+    isPending: false,
+  );
+
+  /// Agora, mas sempre depois da versão atual, que pode ter vindo de um aparelho
+  /// com o relógio adiantado.
+  DateTime _nextUpdate() {
+    final now = DateTime.now().toUtc();
+    return now.isAfter(updatedAt)
+        ? now
+        : updatedAt.add(const Duration(milliseconds: 1));
+  }
+
   /// Cópia marcada como excluída agora.
   SyncInfo deleted() {
-    final now = DateTime.now().toUtc();
+    final now = _nextUpdate();
     return SyncInfo(createdAt: createdAt, updatedAt: now, deletedAt: now);
   }
 

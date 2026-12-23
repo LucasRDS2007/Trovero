@@ -5,10 +5,11 @@ import 'package:trovero/initializer.dart';
 import 'package:trovero/main.dart';
 
 import 'fake_auth_repository.dart';
+import 'fake_cloud_repository.dart';
 
 /// O app aberto por alguém que já entrou na conta. Cada chamada recria o app
 /// inteiro, como fechar e abrir.
-Widget signedInApp([FakeAuthRepository? auth]) {
+Widget signedInApp([FakeAuthRepository? auth, FakeCloudRepository? cloud]) {
   final initialRoute = Initializer.instance.initialRoute;
   Initializer.instance.initialRoute = HomePage.route;
   addTearDown(() => Initializer.instance.initialRoute = initialRoute);
@@ -16,9 +17,7 @@ Widget signedInApp([FakeAuthRepository? auth]) {
   return MainApp(
     key: UniqueKey(),
     authRepository:
-        auth ??
-        FakeAuthRepository(
-          account: (name: 'Marina', email: 'marina@email.com'),
-        ),
+        auth ?? FakeAuthRepository(account: FakeAuthRepository.marina),
+    cloudRepository: cloud ?? FakeCloudRepository(),
   );
 }

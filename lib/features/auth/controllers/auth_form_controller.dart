@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:trovero/features/auth/models/auth_failure.dart';
 import 'package:trovero/features/auth/models/auth_repository.dart';
+import 'package:trovero/shared/storage/account_storage.dart';
 
 /// O que as telas de entrar e de criar conta têm em comum: campos, validação,
 /// espera e erro.
@@ -47,6 +48,9 @@ abstract class AuthFormController extends ChangeNotifier {
     notifyListeners();
     try {
       await send();
+      // Antes de abrir o app, para não mostrar dados de outra conta.
+      final account = repository.account;
+      if (account != null) await AccountStorage().claim(account.id);
       return true;
     } on AuthFailure catch (failure) {
       _error = failure.message;
