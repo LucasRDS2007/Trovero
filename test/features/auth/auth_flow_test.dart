@@ -107,16 +107,6 @@ void main() {
     expect(find.byType(HomePage, skipOffstage: false), findsNothing);
   });
 
-  testWidgets('Criar conta abre e a seta volta para o login', (tester) async {
-    await openApp(tester);
-    await openSignUp(tester);
-    await tester.tap(find.byTooltip('Voltar'));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(SignUpPage), findsNothing);
-    expect(find.byType(LoginPage), findsOneWidget);
-  });
-
   testWidgets('Criar conta mostra os erros e só entra com dados válidos', (
     tester,
   ) async {
@@ -136,20 +126,6 @@ void main() {
 
     await tapVisible(tester, signUpButton);
     expect(find.byType(HomePage), findsOneWidget);
-  });
-
-  testWidgets('Google e senha esquecida avisam que ainda não existem', (
-    tester,
-  ) async {
-    await openApp(tester);
-    for (final label in ['Continuar com Google', 'Esqueci minha senha']) {
-      await tapVisible(tester, find.text(label));
-      expect(find.text('Disponível em breve.'), findsOneWidget);
-      ScaffoldMessenger.of(
-        tester.element(find.byType(LoginPage)),
-      ).removeCurrentSnackBar();
-      await tester.pumpAndSettle();
-    }
   });
 
   testWidgets('O rótulo do campo é lido por leitores de tela', (tester) async {

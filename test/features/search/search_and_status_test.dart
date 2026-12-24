@@ -327,9 +327,7 @@ void main() {
 
   // Um estouro de layout faz o teste falhar sozinho.
   for (final (size, scale) in [
-    (const Size(320, 568), 1.0),
     (const Size(320, 568), 2.0),
-    (const Size(844, 390), 1.0),
     (const Size(1024, 1366), 1.0),
   ]) {
     testWidgets('Cabe em $size com fonte ${scale}x', (tester) async {

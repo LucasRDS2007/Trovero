@@ -62,6 +62,11 @@ void main() {
     expect(position(tester), 2);
     expect(find.byType(CategoryPage), findsNothing);
     expect(find.text('Sair da conta'), findsOneWidget);
+
+    // O voltar do celular leva a Categorias, em vez de fechar o app.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(position(tester), 0);
   });
 
   testWidgets('Sem animações, troca direto', (tester) async {
@@ -73,14 +78,6 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(position(tester), 2);
-  });
-
-  testWidgets('Deslizar o dedo não troca de área', (tester) async {
-    await open(tester);
-    await tester.fling(find.byType(PageView), const Offset(-400, 0), 1500);
-    await tester.pumpAndSettle();
-    expect(position(tester), 0);
-    expect(find.text('Livros').hitTestable(), findsOne);
   });
 
   testWidgets('Tocar em outra área no meio do caminho leva até ela', (

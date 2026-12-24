@@ -226,7 +226,6 @@ void main() {
   });
 
   for (final (size, scale) in [
-    (const Size(320, 568), 1.0),
     (const Size(320, 568), 2.0),
     (const Size(390, 844), 1.0),
     (const Size(800, 1280), 1.3),

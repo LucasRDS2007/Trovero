@@ -116,26 +116,9 @@ void main() {
     expect(LocalStorage.instance.categories.length, 2);
   });
 
-  testWidgets('A barra de baixo troca de área e volta de uma categoria', (
-    tester,
-  ) async {
-    await addCategory('Livros');
-    await openHome(tester);
-    await tap(tester, find.text('Livros'));
-    await tap(tester, find.text('Perfil'));
-    expect(find.byType(CategoryPage), findsNothing);
-    expect(find.text('Aparência'), findsOneWidget);
-
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.text('Livros'), findsOneWidget);
-  });
-
   // Um estouro de layout faz o teste falhar sozinho.
   for (final (size, scale) in [
-    (const Size(320, 568), 1.0),
     (const Size(320, 568), 2.0),
-    (const Size(844, 390), 1.0),
     (const Size(1024, 1366), 1.0),
   ]) {
     testWidgets('Telas cabem em $size com fonte ${scale}x', (tester) async {

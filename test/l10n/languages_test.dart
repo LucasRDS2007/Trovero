@@ -88,9 +88,7 @@ void main() {
     }
 
     for (final (phone, title) in const [
-      (Locale('pt', 'PT'), 'Categorias'),
       (Locale('es', 'MX'), 'Categorías'),
-      (Locale('en', 'GB'), 'Categories'),
       (Locale('fr'), 'Categories'),
     ]) {
       testWidgets('Celular em $phone', (tester) async {

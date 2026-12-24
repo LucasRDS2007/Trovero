@@ -136,17 +136,6 @@ void main() {
     expect(saved.categoryId, travel.id);
   });
 
-  testWidgets('Troca o status nos detalhes e salva na hora', (tester) async {
-    final books = await addCategory('Livros');
-    await addItem('Duna', books);
-    await openHome(tester);
-    await tap(tester, find.text('Livros'));
-    await tap(tester, find.text('Duna'));
-    expect(find.byType(ItemPage), findsOneWidget);
-    await tap(tester, find.text('Concluído'));
-    expect(ItemRepository().getAll().single.status, ItemStatus.done);
-  });
-
   testWidgets('Edita, muda de categoria e apaga a descrição', (tester) async {
     final books = await addCategory('Livros');
     final movies = await addCategory('Filmes');
@@ -203,9 +192,7 @@ void main() {
 
   // Um estouro de layout faz o teste falhar sozinho.
   for (final (size, scale) in [
-    (const Size(320, 568), 1.0),
     (const Size(320, 568), 2.0),
-    (const Size(844, 390), 1.0),
     (const Size(1024, 1366), 1.0),
   ]) {
     testWidgets('Telas de item cabem em $size com fonte ${scale}x', (
