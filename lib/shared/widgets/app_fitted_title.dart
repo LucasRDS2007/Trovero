@@ -28,26 +28,30 @@ class AppFittedTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
 
-    return Semantics(
-      header: isHeader,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          var fitted = style;
-          var fits = _measure(fitted, scaler, constraints.maxWidth);
-          while (fitted.fontSize! > minFontSize &&
-              !(fits.words && fits.lines)) {
-            fitted = _resize(fitted.fontSize! - _step);
-            fits = _measure(fitted, scaler, constraints.maxWidth);
-          }
-          return Text(
-            text,
-            style: fitted,
-            textAlign: textAlign,
-            // Em uma linha só, a palavra que não cabe ganha reticências.
-            maxLines: fits.words ? maxLines : 1,
-            overflow: TextOverflow.ellipsis,
-          );
-        },
+    return MetaData(
+      // Para o `AppBandHero` achar o título.
+      metaData: this,
+      child: Semantics(
+        header: isHeader,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            var fitted = style;
+            var fits = _measure(fitted, scaler, constraints.maxWidth);
+            while (fitted.fontSize! > minFontSize &&
+                !(fits.words && fits.lines)) {
+              fitted = _resize(fitted.fontSize! - _step);
+              fits = _measure(fitted, scaler, constraints.maxWidth);
+            }
+            return Text(
+              text,
+              style: fitted,
+              textAlign: textAlign,
+              // Em uma linha só, a palavra que não cabe ganha reticências.
+              maxLines: fits.words ? maxLines : 1,
+              overflow: TextOverflow.ellipsis,
+            );
+          },
+        ),
       ),
     );
   }

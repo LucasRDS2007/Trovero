@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
+import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_facets.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
 import 'package:trovero/shared/widgets/app_icon_button.dart';
@@ -107,36 +108,93 @@ class AppHeader extends StatelessWidget {
     );
   }
 
-  BandColors _colors(BuildContext context) => color != null || isLoose
+  BandColors colorsOf(BuildContext context) => color != null || isLoose
       ? CategoryColor.bandOf(context, color)
       : CategoryColor.brandBand(context);
 
   @override
   Widget build(BuildContext context) {
-    final (:base, :facet, :ink) = _colors(context);
-    return hasCover
-        ? _withCover(context, ink)
-        : CustomPaint(
-            painter: _painter(base, facet),
-            child: _plain(context, ink),
-          );
+    if (hasCover) return _withCover(context);
+    return CustomPaint(painter: _painterOf(context), child: content(context));
   }
 
-  _HeaderPainter _painter(
-    Color base,
-    Color facet, {
-    double coverHeight = 0,
-    Color? coverFacet,
-  }) => _HeaderPainter(
-    color: base,
-    facetColor: facet,
-    slant: style == AppHeaderStyle.flat ? 0 : _slant,
-    coverHeight: coverHeight,
-    coverFacet: coverFacet,
-    isHero: style == AppHeaderStyle.hero,
+  /// Só as cores, sem a capa.
+  Widget background(BuildContext context) =>
+      CustomPaint(painter: _painterOf(context));
+
+  /// Botões, título e subtítulo. Sem [showTitle], o título só ocupa o lugar dele.
+  Widget content(BuildContext context, {bool showTitle = true}) {
+    final ink = colorsOf(context).ink;
+    return hasCover
+        ? _coverContent(context, ink, showTitle: showTitle)
+        : _plain(context, ink, showTitle: showTitle);
+  }
+
+  // Os cantos de cada parte, para o `AppBandFlight`, na mesma ordem dos da `AppBand`.
+
+  /// O que aparece do topo: com a base reta, a primeira faixa da lista cobre parte.
+  List<Offset> visibleOutline(Size size) {
+    final (left, right) = style == AppHeaderStyle.flat
+        ? (AppBand.slant, 0.0)
+        : (0.0, _slant);
+    return [
+      Offset.zero,
+      Offset(size.width, 0),
+      Offset(size.width, size.height - right),
+      Offset(0, size.height - left),
+    ];
+  }
+
+  /// Faceta de luz: começa em 64% da largura no topo e termina em 46% na base.
+  static List<Offset> facetPoints(Size size) => [
+    Offset(size.width * .64, 0),
+    Offset(size.width, 0),
+    Offset(size.width, size.height),
+    Offset(size.width * .46, size.height),
+  ];
+
+  /// Espaço da foto ou das cores da capa.
+  Size coverSize(BuildContext context, double width) =>
+      Size(width, _coverHeight(context));
+
+  List<Offset> coverPoints(Size cover) => _coverPoints(cover, cover.height);
+
+  /// A foto termina antes da capa quando há uma face de outra cor sobre ela.
+  List<Offset> photoPoints(Size cover) => _coverPoints(
+    cover,
+    cover.height - (coverColors.isEmpty ? 0 : _photoFacet),
   );
 
-  Widget _plain(BuildContext context, Color ink) {
+  static List<Offset> _coverPoints(Size cover, double right) => [
+    Offset.zero,
+    Offset(cover.width, 0),
+    Offset(cover.width, right),
+    Offset(0, cover.height - _slant),
+  ];
+
+  double _coverHeight(BuildContext context) {
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    return math.max(
+      _topPadding + AppSizes.touchTarget + _slant + AppSizes.md,
+      photo == null
+          ? math.min(_facetsHeight, screenHeight * .25)
+          : math.min(_photoHeight, screenHeight * .4),
+    );
+  }
+
+  _HeaderPainter _painterOf(BuildContext context) {
+    final (:base, :facet, ink: _) = colorsOf(context);
+    return _HeaderPainter(
+      color: base,
+      facetColor: facet,
+      slant: style == AppHeaderStyle.flat ? 0 : _slant,
+      coverHeight: hasCover ? _coverHeight(context) : 0,
+      coverFacet: photo == null ? null : coverColors.firstOrNull,
+      isHero: style == AppHeaderStyle.hero,
+    );
+  }
+
+  Widget _plain(BuildContext context, Color ink, {required bool showTitle}) {
     return Center(
       heightFactor: 1,
       child: Container(
@@ -155,60 +213,53 @@ class AppHeader extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
-          children: [_buttons(context, ink), _titles(context, ink)],
+          children: [
+            _buttons(context, ink),
+            _titles(context, ink, showTitle: showTitle),
+          ],
         ),
       ),
     );
   }
 
-  Widget _withCover(BuildContext context, Color ink) {
-    final (:base, :facet, ink: _) = _colors(context);
-    final screenHeight = MediaQuery.sizeOf(context).height;
-    final height = math.max(
-      _topPadding + AppSizes.touchTarget + _slant + AppSizes.md,
-      photo == null
-          ? math.min(_facetsHeight, screenHeight * .25)
-          : math.min(_photoHeight, screenHeight * .4),
-    );
-
+  Widget _withCover(BuildContext context) {
     return Stack(
       children: [
         Positioned(
           top: 0,
           left: 0,
           right: 0,
-          height: height,
+          height: _coverHeight(context),
           child: photo == null ? AppFacets(coverColors) : AppPhoto(photo!),
         ),
         // Por cima da capa, para não aparecer uma linha entre os dois quando a
         // tela estica ao ser puxada.
-        Positioned.fill(
-          child: CustomPaint(
-            painter: _painter(
-              base,
-              facet,
-              coverHeight: height,
-              coverFacet: photo == null ? null : coverColors.firstOrNull,
-            ),
-          ),
+        Positioned.fill(child: background(context)),
+        content(context),
+      ],
+    );
+  }
+
+  Widget _coverContent(
+    BuildContext context,
+    Color ink, {
+    required bool showTitle,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          height: _coverHeight(context),
+          padding: const EdgeInsets.only(top: _topPadding),
+          alignment: Alignment.topCenter,
+          child: _buttons(context, ink, background: colorsOf(context).base),
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              height: height,
-              padding: const EdgeInsets.only(top: _topPadding),
-              alignment: Alignment.topCenter,
-              child: _buttons(context, ink, background: base),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                top: AppSizes.sm,
-                bottom: _slant + AppSizes.xl,
-              ),
-              child: _titles(context, ink),
-            ),
-          ],
+        Padding(
+          padding: const EdgeInsets.only(
+            top: AppSizes.sm,
+            bottom: _slant + AppSizes.xl,
+          ),
+          child: _titles(context, ink, showTitle: showTitle),
         ),
       ],
     );
@@ -245,7 +296,7 @@ class AppHeader extends StatelessWidget {
     );
   }
 
-  Widget _titles(BuildContext context, Color ink) {
+  Widget _titles(BuildContext context, Color ink, {required bool showTitle}) {
     final texts = Theme.of(context).textTheme;
 
     return Padding(
@@ -254,10 +305,13 @@ class AppHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSizes.xs,
         children: [
-          AppFittedTitle(
-            title,
-            style: _titleStyle(texts).copyWith(color: ink),
-            maxLines: style == AppHeaderStyle.hero ? 3 : 2,
+          Opacity(
+            opacity: showTitle ? 1 : 0,
+            child: AppFittedTitle(
+              title,
+              style: _titleStyle(texts).copyWith(color: ink),
+              maxLines: style == AppHeaderStyle.hero ? 3 : 2,
+            ),
           ),
           if (subtitle != null)
             Text(subtitle!, style: texts.titleMedium!.copyWith(color: ink)),
@@ -327,13 +381,7 @@ class _HeaderPainter extends CustomPainter {
 
     if (isHero) return _paintHeroFacets(draw, size);
 
-    // Faceta de luz: começa em 64% da largura no topo e em 46% na base.
-    draw(facetColor, [
-      Offset(width * 0.64, 0),
-      Offset(width, 0),
-      Offset(width, height),
-      Offset(width * 0.46, height),
-    ]);
+    draw(facetColor, AppHeader.facetPoints(size));
   }
 
   /// Quatro facetas que se encontram em um ponto, como uma pedra vista de cima.

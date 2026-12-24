@@ -16,6 +16,7 @@ import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
+import 'package:trovero/shared/widgets/app_band_hero.dart';
 import 'package:trovero/shared/widgets/app_band_list.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_floating_button.dart';
@@ -43,7 +44,7 @@ class CategoryPage extends StatelessWidget {
       confirmLabel: l10n.deleteCategoryConfirm(count),
     );
     if (!confirmed || !context.mounted) return;
-    Navigator.pop(context);
+    AppBandHero.skip(() => Navigator.pop(context));
     await controller.delete(summary);
   }
 
@@ -97,33 +98,38 @@ class CategoryPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AppHeader(
-                        title: category.name,
-                        subtitle: context.l10n.itemCount(current.items.length),
-                        color: color,
-                        style: _headerStyle(current),
-                        actions: [
-                          if (current.items.length > 1)
+                      AppBandHero.header(
+                        id: category.id,
+                        child: AppHeader(
+                          title: category.name,
+                          subtitle: context.l10n.itemCount(
+                            current.items.length,
+                          ),
+                          color: color,
+                          style: _headerStyle(current),
+                          actions: [
+                            if (current.items.length > 1)
+                              (
+                                icon: LucideIcons.arrowUpDown,
+                                tooltip: context.l10n.changeOrder,
+                                onPressed: () => _changeOrder(context),
+                              ),
                             (
-                              icon: LucideIcons.arrowUpDown,
-                              tooltip: context.l10n.changeOrder,
-                              onPressed: () => _changeOrder(context),
+                              icon: LucideIcons.pencil,
+                              tooltip: context.l10n.editCategory,
+                              onPressed: () => Navigator.pushNamed(
+                                context,
+                                CategoryFormPage.route,
+                                arguments: category,
+                              ),
                             ),
-                          (
-                            icon: LucideIcons.pencil,
-                            tooltip: context.l10n.editCategory,
-                            onPressed: () => Navigator.pushNamed(
-                              context,
-                              CategoryFormPage.route,
-                              arguments: category,
+                            (
+                              icon: LucideIcons.trash2,
+                              tooltip: context.l10n.deleteCategory,
+                              onPressed: () => _delete(context, current),
                             ),
-                          ),
-                          (
-                            icon: LucideIcons.trash2,
-                            tooltip: context.l10n.deleteCategory,
-                            onPressed: () => _delete(context, current),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       if (current.items.isEmpty)
                         _empty(context, color)

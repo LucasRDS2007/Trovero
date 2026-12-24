@@ -9,6 +9,7 @@ import 'package:trovero/features/home/views/widgets/home_tab_motion.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
+import 'package:trovero/shared/widgets/app_band_hero.dart';
 
 /// Barra de baixo com as três áreas do app. Uma faceta desliza até a área
 /// escolhida.
@@ -29,7 +30,10 @@ class HomeBottomBar extends StatelessWidget {
 
   void _open(BuildContext context, HomeTab tab) {
     context.read<HomeController>().select(tab);
-    Navigator.popUntil(context, ModalRoute.withName(HomePage.route));
+    // Nem sempre a faixa que abriu esta tela está na área escolhida.
+    AppBandHero.skip(
+      () => Navigator.popUntil(context, ModalRoute.withName(HomePage.route)),
+    );
   }
 
   @override

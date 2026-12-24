@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
+import 'app_page_transitions.dart';
 import 'app_typography.dart';
 
 /// Monta o [ThemeData] do app a partir de uma [AppColors].
@@ -60,6 +61,9 @@ class AppTheme {
         headerHeadlineStyle: AppTypography.textTheme(
           c,
         ).headlineSmall!.copyWith(fontSize: 21),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {TargetPlatform.android: AppPageTransitions()},
       ),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

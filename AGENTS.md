@@ -69,8 +69,9 @@ Regras dos itens:
 - As duas exclusões pedem confirmação antes.
 - O item pode ter um link (`ItemLink`), que abre pelos detalhes. Ao compartilhar um
   texto ou link de outro app, o `ShareReceiver` abre um item novo já preenchido; sem
-  conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`:
-  duas cópias do app abertas estragariam os dados.
+  conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`, e
+  quem recebe o compartilhar é a `ShareActivity`, que só repassa: alguns apps, como a
+  Netflix, abririam uma segunda cópia do Trovero, e duas estragariam os dados.
 - Com um link compartilhado, o `LinkPreviewRepository` busca o título e a imagem que a
   página publica (`og:title` e `og:image`) e completa o item, sem mexer no que a
   pessoa já mudou. Nem todo site deixa; aí, ou se o título não tiver nada a ver com o
@@ -187,6 +188,9 @@ lib/
 ### Movimento
 - Rápido: até uns 300 ms. Quem desligou as animações no celular vê a troca direta
   (`MediaQuery.disableAnimationsOf`).
+- Toda tela entra pelo `AppPageTransitions`. A faixa tocada cresce até virar o topo da
+  tela e volta ao lugar dela (`AppBandHero`). Ao excluir ou fechar várias telas de uma
+  vez, navegue dentro de `AppBandHero.skip`.
 - Para o dono julgar uma animação, instale a versão otimizada
   (`flutter build apk --profile`): a de debug é mais lenta que o app real.
 - Listas puxadas além do fim acompanham o dedo e voltam (`AppScrollBehavior`). Não use o
@@ -289,9 +293,10 @@ Para criar um novo:
 - `AppPageTitle`: título das áreas da barra de baixo, com ações.
 - `AppFittedTitle`: título que diminui até caber, sem quebrar palavras.
 - `AppBand`: faixa inclinada, a forma base das listas; com `photo` ou `coverColors`, a foto ou as cores viram uma faceta à direita.
+- `AppBandHero`: liga uma faixa ao topo da tela que ela abre, pelo id do registro. O meio do caminho é desenhado pelo `AppBandFlight`.
 - `AppBandContent`: ícone, nome e resumo dentro de uma faixa.
 - `AppFacets`: cores lado a lado, com cortes inclinados.
-- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo. Uma linha sutil separa as faixas. Com `id`, a faixa desliza ao mudar de lugar.
+- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo. Uma linha sutil separa as faixas. Com `id`, a faixa desliza ao mudar de lugar e vira o topo da tela que abre.
 - `AppGhostBands`: faixas apagadas para telas vazias.
 - `AppInviteBand`: convite para uma ação em uma área vazia, como criar o primeiro registro.
 - `AppLoadingBands`: esqueleto de uma lista enquanto ela carrega, com um brilho que passa (`skeletonizer`).

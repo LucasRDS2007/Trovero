@@ -11,6 +11,7 @@ import 'package:trovero/features/collections/views/collection_page.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/shared/widgets/app_band_hero.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
@@ -41,11 +42,13 @@ class ItemCollectionsSection extends StatelessWidget {
   /// itens, e eles, de volta às coleções.
   void _open(BuildContext context, CollectionSummary summary) {
     context.read<HomeController>().select(HomeTab.collections);
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      CollectionPage.route,
-      ModalRoute.withName(HomePage.route),
-      arguments: summary,
+    AppBandHero.skip(
+      () => Navigator.pushNamedAndRemoveUntil(
+        context,
+        CollectionPage.route,
+        ModalRoute.withName(HomePage.route),
+        arguments: summary,
+      ),
     );
   }
 

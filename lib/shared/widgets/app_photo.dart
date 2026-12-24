@@ -10,9 +10,13 @@ import 'package:trovero/shared/storage/image_storage.dart';
 /// Se o arquivo não abrir ou ainda estiver vindo da nuvem, fica transparente e a
 /// cor de trás aparece.
 class AppPhoto extends StatelessWidget {
-  const AppPhoto(this.photo, {super.key});
+  const AppPhoto(this.photo, {super.key, this.loadSize});
 
   final Photo photo;
+
+  /// Para um espaço que muda de tamanho em uma animação: carrega sempre como se ele
+  /// fosse este, em vez de recarregar a cada quadro.
+  final Size? loadSize;
 
   /// Folga para fotos deitadas em um espaço em pé, e vice-versa.
   static const double _cropMargin = 1.5;
@@ -27,6 +31,12 @@ class AppPhoto extends StatelessWidget {
     );
   }
 
+  /// Largura da foto inteira para o recorte cobrir todo o espaço.
+  static double _fullWidth(PhotoCrop crop, Size size) => math.max(
+    size.width / crop.width,
+    size.height * crop.imageRatio / crop.height,
+  );
+
   Widget _cropped() {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -37,15 +47,11 @@ class AppPhoto extends StatelessWidget {
             context,
             size,
             fit: BoxFit.cover,
-            loadWidth: size.longestSide * _cropMargin,
+            loadWidth: (loadSize ?? size).longestSide * _cropMargin,
           );
         }
 
-        // Tamanho da foto inteira para o recorte cobrir todo o espaço.
-        final width = math.max(
-          size.width / crop.width,
-          size.height * crop.imageRatio / crop.height,
-        );
+        final width = _fullWidth(crop, size);
         final height = width / crop.imageRatio;
         return ClipRect(
           child: Stack(
@@ -57,7 +63,7 @@ class AppPhoto extends StatelessWidget {
                   context,
                   Size(width, height),
                   fit: BoxFit.fill,
-                  loadWidth: width,
+                  loadWidth: _fullWidth(crop, loadSize ?? size),
                 ),
               ),
             ],

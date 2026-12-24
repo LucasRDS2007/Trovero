@@ -147,6 +147,7 @@ class CollectionsView extends StatelessWidget {
 
       bands.add(
         AppBandData(
+          id: summary.collection.id,
           color: colors.base,
           facetColor: colors.facet,
           photo: summary.collection.photo,

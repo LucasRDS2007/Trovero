@@ -18,6 +18,7 @@ import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
+import 'package:trovero/shared/widgets/app_band_hero.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
 
 /// Detalhes de um item.
@@ -61,7 +62,7 @@ class ItemPage extends StatelessWidget {
       confirmLabel: context.l10n.deleteItem,
     );
     if (!confirmed || !context.mounted) return;
-    Navigator.pop(context);
+    AppBandHero.skip(() => Navigator.pop(context));
     await controller.delete(item);
   }
 
@@ -111,34 +112,37 @@ class ItemPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppHeader(
-                  title: current.name,
-                  subtitle:
-                      category?.name ??
-                      current.withoutCategoryLabelIn(context.l10n),
-                  isLoose: category == null,
-                  color: color,
-                  style: AppHeaderStyle.hero,
-                  photo: current.photo,
-                  actions: [
-                    (
-                      icon: LucideIcons.image,
-                      tooltip: current.photo == null
-                          ? context.l10n.usePhoto
-                          : context.l10n.changePhoto,
-                      onPressed: () => _changePhoto(context, current, color),
-                    ),
-                    (
-                      icon: LucideIcons.pencil,
-                      tooltip: context.l10n.editItem,
-                      onPressed: () => ItemFormPage.edit(context, current),
-                    ),
-                    (
-                      icon: LucideIcons.trash2,
-                      tooltip: context.l10n.deleteItem,
-                      onPressed: () => _delete(context, current),
-                    ),
-                  ],
+                AppBandHero.header(
+                  id: current.id,
+                  child: AppHeader(
+                    title: current.name,
+                    subtitle:
+                        category?.name ??
+                        current.withoutCategoryLabelIn(context.l10n),
+                    isLoose: category == null,
+                    color: color,
+                    style: AppHeaderStyle.hero,
+                    photo: current.photo,
+                    actions: [
+                      (
+                        icon: LucideIcons.image,
+                        tooltip: current.photo == null
+                            ? context.l10n.usePhoto
+                            : context.l10n.changePhoto,
+                        onPressed: () => _changePhoto(context, current, color),
+                      ),
+                      (
+                        icon: LucideIcons.pencil,
+                        tooltip: context.l10n.editItem,
+                        onPressed: () => ItemFormPage.edit(context, current),
+                      ),
+                      (
+                        icon: LucideIcons.trash2,
+                        tooltip: context.l10n.deleteItem,
+                        onPressed: () => _delete(context, current),
+                      ),
+                    ],
+                  ),
                 ),
                 Container(
                   constraints: const BoxConstraints(

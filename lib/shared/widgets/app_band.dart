@@ -84,15 +84,15 @@ class AppBand extends StatelessWidget {
   /// Largura da foto em uma faixa de largura [width], no lado maior.
   static double photoWidth(double width) => math.min(width * .4, 260);
 
-  /// Contorno da foto, que também alterna o lado da inclinação.
-  static Path _photoOutline(Size size, int index) {
+  /// Cantos da foto, que também alterna o lado da inclinação.
+  static List<Offset> _photoPoints(Size size, int index) {
     final (top, bottom) = index.isEven ? (_photoLean, 0.0) : (0.0, _photoLean);
-    return Path()..addPolygon([
+    return [
       Offset(top, 0),
       Offset(size.width, 0),
       Offset(size.width, size.height),
       Offset(bottom, size.height),
-    ], true);
+    ];
   }
 
   /// Altura da borda de cima, à esquerda e à direita.
@@ -112,17 +112,58 @@ class AppBand extends StatelessWidget {
   }
 
   /// Área da faceta, a ser recortada pelo contorno.
-  static Path facet(Size size, int index) {
+  static Path facet(Size size, int index) =>
+      Path()..addPolygon(_facetPoints(size, index), true);
+
+  static List<Offset> _facetPoints(Size size, int index) {
     final (top, bottom) = _facets[index % _facets.length];
-    return Path()..addPolygon([
+    return [
       Offset(size.width * top, 0),
       Offset(size.width, 0),
       Offset(size.width, size.height),
       Offset(size.width * bottom, size.height),
-    ], true);
+    ];
   }
 
+  bool get hasCover => photo != null || coverColors.isNotEmpty;
   bool get _hasPhotoFacet => photo != null && coverColors.isNotEmpty;
+  Color? get visibleFacetColor => _hasPhotoFacet ? null : facetColor;
+
+  /// Largura da capa, com a face encostada na foto.
+  double _coverWidth(double width) =>
+      photoWidth(width) + (_hasPhotoFacet ? _photoFacet : 0);
+
+  EdgeInsets contentPadding(double width) => hasCover
+      ? padding.copyWith(right: _coverWidth(width) + AppSizes.xs)
+      : padding;
+
+  // Os cantos de cada parte, para o `AppBandFlight`. Sempre quatro: começam em cima,
+  // à esquerda, e seguem o relógio.
+
+  /// O que aparece da faixa na lista: a seguinte cobre a base dela.
+  List<Offset> visibleOutline(Size size) {
+    final (left, right) = _topOf(index);
+    final (baseLeft, baseRight) = _topOf(closed ? index : index + 1);
+    final base = size.height - slant;
+    return [
+      Offset(0, left),
+      Offset(size.width, right),
+      Offset(size.width, base + baseRight),
+      Offset(0, base + baseLeft),
+    ];
+  }
+
+  List<Offset> facetPoints(Size size) => _facetPoints(size, index);
+
+  List<Offset> photoPoints(Size size) => _onRight(photoWidth(size.width), size);
+
+  List<Offset> coverPoints(Size size) =>
+      _onRight(_coverWidth(size.width), size);
+
+  List<Offset> _onRight(double width, Size size) => [
+    for (final point in _photoPoints(Size(width, size.height), index))
+      point.translate(size.width - width, 0),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -132,28 +173,22 @@ class AppBand extends StatelessWidget {
       child: ClipPath(
         clipper: _BandClipper(index, closed),
         child: CustomPaint(
-          painter: _BandPainter(
-            color,
-            _hasPhotoFacet ? null : facetColor,
-            index,
-          ),
+          painter: _BandPainter(color, visibleFacetColor, index),
           foregroundPainter: hasDivider
               ? _DividerPainter(AppColors.of(context).background, index)
               : null,
-          child: photo == null && coverColors.isEmpty
-              ? _content(padding)
-              : LayoutBuilder(
+          child: hasCover
+              ? LayoutBuilder(
                   builder: (context, constraints) =>
-                      _withCover(photoWidth(constraints.maxWidth)),
-                ),
+                      _withCover(constraints.maxWidth),
+                )
+              : _content(padding),
         ),
       ),
     );
   }
 
-  Widget _withCover(double width) {
-    final fullWidth = width + (_hasPhotoFacet ? _photoFacet : 0);
-
+  Widget _withCover(double bandWidth) {
     return Stack(
       // Repassa a altura da faixa, para o conteúdo ficar no meio.
       fit: StackFit.passthrough,
@@ -163,7 +198,7 @@ class AppBand extends StatelessWidget {
             top: 0,
             right: 0,
             bottom: 0,
-            width: fullWidth,
+            width: _coverWidth(bandWidth),
             child: ClipPath(
               clipper: _PhotoClipper(index),
               child: ColoredBox(color: coverColors.first),
@@ -173,13 +208,13 @@ class AppBand extends StatelessWidget {
           top: 0,
           right: 0,
           bottom: 0,
-          width: width,
+          width: photoWidth(bandWidth),
           child: ClipPath(
             clipper: _PhotoClipper(index),
             child: photo == null ? AppFacets(coverColors) : AppPhoto(photo!),
           ),
         ),
-        _content(padding.copyWith(right: fullWidth + AppSizes.xs)),
+        _content(contentPadding(bandWidth)),
       ],
     );
   }
@@ -223,7 +258,8 @@ class _PhotoClipper extends CustomClipper<Path> {
   final int index;
 
   @override
-  Path getClip(Size size) => AppBand._photoOutline(size, index);
+  Path getClip(Size size) =>
+      Path()..addPolygon(AppBand._photoPoints(size, index), true);
 
   @override
   bool shouldReclip(_PhotoClipper old) => old.index != index;

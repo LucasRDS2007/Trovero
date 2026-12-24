@@ -27,8 +27,15 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Compartilhar de outros apps. Com singleTask, o app aberto recebe,
-                 em vez de abrir uma segunda cópia sobre os mesmos dados. -->
+        </activity>
+        <!-- Compartilhar de outros apps. Separada da MainActivity, para nunca abrir uma
+             segunda cópia do app sobre os mesmos dados (ver ShareActivity). -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>

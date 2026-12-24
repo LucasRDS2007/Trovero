@@ -15,6 +15,7 @@ import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
+import 'package:trovero/shared/widgets/app_band_hero.dart';
 import 'package:trovero/shared/widgets/app_band_list.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_floating_button.dart';
@@ -38,7 +39,7 @@ class CollectionPage extends StatelessWidget {
       confirmLabel: context.l10n.deleteCollection,
     );
     if (!confirmed || !context.mounted) return;
-    Navigator.pop(context);
+    AppBandHero.skip(() => Navigator.pop(context));
     await controller.delete(summary);
   }
 
@@ -69,46 +70,49 @@ class CollectionPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AppHeader(
-                        title: collection.name,
-                        subtitle: [
-                          ?collection.description,
-                          context.l10n.itemCount(current.items.length),
-                        ].join('\n'),
-                        isLargeTitle: true,
-                        color: colors.firstOrNull,
-                        isLoose: !isEmpty && colors.first == null,
-                        // Uma cor só já é a do próprio cabeçalho. Com foto, a
-                        // principal também.
-                        coverColors: colors.length < 2
-                            ? const []
-                            : collection.photo == null
-                            ? CategoryColor.basesOf(context, colors)
-                            : CategoryColor.coverOf(
+                      AppBandHero.header(
+                        id: collection.id,
+                        child: AppHeader(
+                          title: collection.name,
+                          subtitle: [
+                            ?collection.description,
+                            context.l10n.itemCount(current.items.length),
+                          ].join('\n'),
+                          isLargeTitle: true,
+                          color: colors.firstOrNull,
+                          isLoose: !isEmpty && colors.first == null,
+                          // Uma cor só já é a do próprio cabeçalho. Com foto, a
+                          // principal também.
+                          coverColors: colors.length < 2
+                              ? const []
+                              : collection.photo == null
+                              ? CategoryColor.basesOf(context, colors)
+                              : CategoryColor.coverOf(
+                                  context,
+                                  colors,
+                                  hasPhoto: true,
+                                ),
+                          photo: collection.photo,
+                          style: isEmpty
+                              ? AppHeaderStyle.slanted
+                              : AppHeaderStyle.flat,
+                          actions: [
+                            (
+                              icon: LucideIcons.pencil,
+                              tooltip: context.l10n.editCollection,
+                              onPressed: () => Navigator.pushNamed(
                                 context,
-                                colors,
-                                hasPhoto: true,
+                                CollectionFormPage.route,
+                                arguments: current,
                               ),
-                        photo: collection.photo,
-                        style: isEmpty
-                            ? AppHeaderStyle.slanted
-                            : AppHeaderStyle.flat,
-                        actions: [
-                          (
-                            icon: LucideIcons.pencil,
-                            tooltip: context.l10n.editCollection,
-                            onPressed: () => Navigator.pushNamed(
-                              context,
-                              CollectionFormPage.route,
-                              arguments: current,
                             ),
-                          ),
-                          (
-                            icon: LucideIcons.trash2,
-                            tooltip: context.l10n.deleteCollection,
-                            onPressed: () => _delete(context, current),
-                          ),
-                        ],
+                            (
+                              icon: LucideIcons.trash2,
+                              tooltip: context.l10n.deleteCollection,
+                              onPressed: () => _delete(context, current),
+                            ),
+                          ],
+                        ),
                       ),
                       if (isEmpty)
                         _empty(context)

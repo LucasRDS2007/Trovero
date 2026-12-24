@@ -119,6 +119,7 @@ class CategoriesView extends StatelessWidget {
   AppBandData _band(BuildContext context, CategorySummary summary) {
     final color = CategoryColor.fromKey(summary.category.colorKey);
     return AppBandData(
+      id: summary.category.id,
       color: color.base,
       facetColor: color.facet,
       onTap: () => _open(context, summary),

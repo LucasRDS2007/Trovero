@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
+import 'package:trovero/shared/widgets/app_band_hero.dart';
 
 /// Conteúdo de uma faixa da [AppBandList].
 class AppBandData {
@@ -28,7 +29,8 @@ class AppBandData {
   final double? height;
   final VoidCallback? onTap;
 
-  /// Identifica a faixa. Com ele, ela desliza quando muda de lugar na lista.
+  /// Id do registro. Com ele, a faixa desliza quando muda de lugar na lista e vira o
+  /// topo da tela que abre (ver `AppBandHero`).
   final String? id;
 
   /// Envolve a faixa inteira, para gestos além do toque.
@@ -107,6 +109,8 @@ class AppBandList extends StatelessWidget {
       onTap: data.onTap,
       child: data.child,
     );
-    return data.wrap?.call(band) ?? band;
+    final id = data.id;
+    final result = id == null ? band : AppBandHero.band(id: id, child: band);
+    return data.wrap?.call(result) ?? result;
   }
 }
