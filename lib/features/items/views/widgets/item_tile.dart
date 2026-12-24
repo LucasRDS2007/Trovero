@@ -83,7 +83,9 @@ class ItemTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      isSelected == null ? '$origin · $status' : origin,
+                      isSelected != null
+                          ? origin
+                          : [origin, status, ?item.reaction?.label].join(' · '),
                       style: texts.titleSmall!.copyWith(
                         fontWeight: FontWeight.w400,
                         color: colors.textSecondary,
@@ -101,6 +103,7 @@ class ItemTile extends StatelessWidget {
                   status: item.status,
                   names: category?.statusNames,
                   color: colors.textSecondary,
+                  reaction: item.reaction,
                 ),
             ],
           ),

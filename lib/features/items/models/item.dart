@@ -1,3 +1,5 @@
+import 'package:trovero/features/items/models/item_reaction.dart';
+import 'package:trovero/features/items/models/item_review.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/shared/models/image_ref.dart';
 import 'package:trovero/shared/models/photo.dart';
@@ -18,6 +20,7 @@ class Item extends SyncRecord<Item> {
     this.notes,
     this.link,
     this.image,
+    this.review,
     this.collectionIds = const [],
   }) : assert(
          categoryId != null || collectionIds.length > 0,
@@ -44,11 +47,13 @@ class Item extends SyncRecord<Item> {
     notes: _clean(notes),
     link: link,
     image: image,
+    review: _reviewWhen(statusId),
     collectionIds: collectionIds,
   );
 
   factory Item.fromMap(Map<dynamic, dynamic> map) {
     final image = map['image'] as Map?;
+    final review = map['review'] as Map?;
     return Item(
       id: map['id'] as String,
       sync: SyncInfo.fromMap(map['sync'] as Map),
@@ -58,6 +63,7 @@ class Item extends SyncRecord<Item> {
       description: map['description'] as String?,
       notes: map['notes'] as String?,
       link: map['link'] as String?,
+      review: review == null ? null : ItemReview.fromMap(review),
       image: image == null ? null : ImageRef.fromMap(image),
       collectionIds: (map['collectionIds'] as List).cast<String>(),
     );
@@ -78,9 +84,17 @@ class Item extends SyncRecord<Item> {
   /// Endereço completo na internet (ver `ItemLink`).
   final String? link;
   final ImageRef? image;
+
+  /// Continua guardado se o item sair de Concluído.
+  final ItemReview? review;
   final List<String> collectionIds;
 
   ItemStatus get status => ItemStatus.fromId(statusId);
+
+  /// Só aparece enquanto o item está concluído.
+  ItemReaction? get reaction => status == ItemStatus.done
+      ? ItemReaction.fromRating(review?.rating)
+      : null;
 
   /// Sem categoria e em uma coleção só: deixa de existir se sair dela.
   bool get isOnlyInOneCollection =>
@@ -115,6 +129,7 @@ class Item extends SyncRecord<Item> {
     notes: _clean(notes),
     link: link,
     image: image,
+    review: _reviewWhen(statusId, before: this.statusId, review: review),
     collectionIds: collectionIds,
   );
 
@@ -128,6 +143,7 @@ class Item extends SyncRecord<Item> {
     notes: notes,
     link: link,
     image: image,
+    review: review,
     collectionIds: collectionIds,
   );
 
@@ -159,11 +175,37 @@ class Item extends SyncRecord<Item> {
     notes: notes,
     link: link,
     image: image,
+    review: review,
     collectionIds: collectionIds.toList(),
   );
 
   Item withoutCollection(String collectionId) =>
       withCollections(collectionIds.where((id) => id != collectionId));
+
+  Item withReview(ItemReview review) => Item(
+    id: id,
+    sync: sync,
+    name: name,
+    categoryId: categoryId,
+    statusId: statusId,
+    description: description,
+    notes: notes,
+    link: link,
+    image: image,
+    review: review,
+    collectionIds: collectionIds,
+  );
+
+  /// Ao virar Concluído, guarda o dia, se ainda não houver um.
+  static ItemReview? _reviewWhen(
+    String? statusId, {
+    String? before,
+    ItemReview? review,
+  }) {
+    final isNowDone = statusId == ItemStatus.done.id && before != statusId;
+    if (!isNowDone || review?.doneOn != null) return review;
+    return (review ?? const ItemReview()).withDoneOn(ItemReview.today);
+  }
 
   /// Texto em branco vale como não preenchido.
   static String? _clean(String? text) {
@@ -182,6 +224,7 @@ class Item extends SyncRecord<Item> {
     notes: notes,
     link: link,
     image: image,
+    review: review,
     collectionIds: collectionIds,
   );
 
@@ -196,6 +239,7 @@ class Item extends SyncRecord<Item> {
     'notes': notes,
     'link': link,
     'image': image?.toMap(),
+    'review': review?.toMap(),
     'collectionIds': collectionIds,
   };
 }

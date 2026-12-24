@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_order.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/items/models/item_review.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
@@ -54,6 +55,10 @@ class ItemsController extends ChangeNotifier {
   }
 
   static const int _changesBeforeHint = 3;
+
+  /// Salva como foi um item concluído, sem perder o que mudou nele enquanto isso.
+  Future<void> setReview(Item item, ItemReview review) =>
+      save((byId(item.id) ?? item).withReview(review));
 
   /// Troca a foto do item e salva. Com `null`, remove.
   Future<void> setPhoto(Item item, Photo? photo) => save(

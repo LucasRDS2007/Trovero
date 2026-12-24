@@ -95,6 +95,21 @@ enum CategoryColor {
         : (base: color.base, facet: color.facet, ink: color.ink);
   }
 
+  /// Cores de um painel com um leve tom da categoria, como a faixa de um item.
+  static BandColors panelOf(BuildContext context, CategoryColor? color) {
+    if (color == null) return bandOf(context, null);
+    final tint = color.tint(context, 0);
+    return (base: tint.base, facet: tint.facet, ink: color.inkOnPage(context));
+  }
+
+  /// Cor viva para desenhar uma joia desta categoria.
+  static Color gemOf(BuildContext context, CategoryColor? color) {
+    final hsl = HSLColor.fromColor(
+      color?.base ?? AppColors.of(context).logoTable,
+    );
+    return hsl.withSaturation((hsl.saturation + .15).clamp(0, .85)).toColor();
+  }
+
   /// Outro tom das mesmas cores, sempre para longe do texto.
   static BandColors _shifted(BandColors band) {
     final hasLightInk =

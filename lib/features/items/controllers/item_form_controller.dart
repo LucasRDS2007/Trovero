@@ -150,6 +150,10 @@ class ItemFormController extends ChangeNotifier {
         : 'Confira o link. Exemplo: youtube.com';
   }
 
+  /// O item salvo, se ele virou Concluído agora.
+  Item? get newlyDone => _newlyDone;
+  Item? _newlyDone;
+
   /// Salva o item. Retorna `true` se deu certo.
   Future<bool> save() async {
     if (_isSaving) return false;
@@ -178,6 +182,9 @@ class ItemFormController extends ChangeNotifier {
         );
     try {
       await (_photoChanged ? _items.setPhoto(item, _photo) : _items.save(item));
+      if (_status == ItemStatus.done && _item?.status != ItemStatus.done) {
+        _newlyDone = _items.byId(item.id);
+      }
       return true;
     } finally {
       _isSaving = false;

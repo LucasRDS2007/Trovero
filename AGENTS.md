@@ -49,6 +49,14 @@ Regras dos itens:
   pedra ou segurar o item abre a meia-lua. A pedra tem um fundo redondo para parecer
   tocável, pois ninguém adivinha o gesto. Uma dica aparece uma única vez, na terceira
   mudança pela tela do item, só para quem ainda não usou o atalho.
+- Ao virar Concluído, o item guarda o dia e abre o painel "Como foi?", com
+  reação, comentário e data. Tudo é opcional, e fechar não desfaz o status. Fica em
+  `Item.review`, separado das observações, e continua guardado se o item sair de
+  Concluído; a reação só aparece enquanto ele está concluído (`Item.reaction`).
+- As reações (`ItemReaction`) contam uma pedra sendo lapidada: Detestei, Não curti, Ok,
+  Gostei e Joia rara, salvas de 1 a 5. Na lista, a pedra da reação entra no lugar da do
+  status, e o nome do status continua. Os desenhos têm poucas faces grandes, como o
+  símbolo do app, e se distinguem só pela silhueta.
 - Em uma categoria, a ordem padrão é: Curtindo, Na lista e Concluído. O usuário pode
   trocar para mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
   categoria e fica no aparelho.
@@ -267,6 +275,9 @@ Para criar um novo:
 - `ItemStatusArea` (em `features/items`): em volta de um item da lista, abre a meia-lua ao segurar.
 - `ItemStatusButton` (em `features/items`): pedra do status que abre a meia-lua com um toque, dentro da `ItemStatusArea`.
 - `ItemStatusWheel` (em `features/items`): a meia-lua com os três status.
+- `ItemReactionIcon` (em `features/items`): desenho das cinco pedras; com `isVivid`, colorido, para tamanhos grandes.
+- `ItemReactionStone` e `ItemReactionPicker` (em `features/items`): pedra grande que muda de forma e faixa de facetas para arrastar.
+- `ItemReviewSheet` e `ItemReviewSection` (em `features/items`): painel "Como foi?" e o resumo dele nos detalhes.
 - `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
 - `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.

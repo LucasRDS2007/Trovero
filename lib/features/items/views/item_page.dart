@@ -9,6 +9,8 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_link.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
+import 'package:trovero/features/items/views/widgets/item_review_section.dart';
+import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -31,10 +33,13 @@ class ItemPage extends StatelessWidget {
     Item item,
     ItemStatus status,
   ) async {
-    final showHint = await context.read<ItemsController>().setStatusFromDetails(
-      item,
-      status,
-    );
+    final items = context.read<ItemsController>();
+    final showHint = await items.setStatusFromDetails(item, status);
+    if (!context.mounted) return;
+
+    if (status == ItemStatus.done && item.status != status) {
+      await ItemReviewSheet.show(context, items.byId(item.id) ?? item);
+    }
     if (!showHint || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -177,6 +182,13 @@ class ItemPage extends StatelessWidget {
           color: ink,
           onColor: AppColors.of(context).surface,
         ),
+        if (item.status == ItemStatus.done)
+          ItemReviewSection(
+            item: item,
+            ink: ink,
+            color: color,
+            statusNames: statusNames,
+          ),
         if (item.description case final description?)
           _section(context, 'Descrição', description, ink),
         if (item.link case final link?)

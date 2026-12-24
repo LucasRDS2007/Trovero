@@ -49,6 +49,8 @@ create table public.items (
   notes text,
   link text,
   image jsonb,
+  -- Nota, comentário e dia em que foi concluído.
+  review jsonb,
   collection_ids uuid[] not null default '{}',
   created_at timestamptz not null,
   updated_at timestamptz not null,

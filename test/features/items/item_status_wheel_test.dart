@@ -65,6 +65,13 @@ void main() {
     return gesture;
   }
 
+  /// Fecha o painel "Como foi?", se ele abriu.
+  Future<void> closeReview(WidgetTester tester) async {
+    if (find.text('Como foi?').evaluate().isEmpty) return;
+    await tester.tapAt(const Offset(200, 10));
+    await tester.pumpAndSettle();
+  }
+
   /// Uma pedra da meia-lua.
   Finder stone(String name) => find.descendant(
     of: wheel,
@@ -186,6 +193,7 @@ void main() {
     for (final name in ['Lendo', 'Lido']) {
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
+      await closeReview(tester);
       expect(find.text(hint), findsNothing);
     }
     await tester.tap(find.text('Lendo'));
@@ -196,6 +204,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lido'));
     await tester.pumpAndSettle();
+    await closeReview(tester);
     expect(find.text(hint), findsNothing);
   });
 
@@ -205,11 +214,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(stone('Lido'));
     await tester.pumpAndSettle();
+    await closeReview(tester);
     await tester.tap(find.text('Duna'));
     await tester.pumpAndSettle();
     for (final name in ['Lendo', 'Lido', 'Lendo', 'Lido']) {
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
+      await closeReview(tester);
       expect(find.text(hint), findsNothing);
     }
   });

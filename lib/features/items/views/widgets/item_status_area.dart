@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_wheel.dart';
 
 /// Deixa mudar o status do [item] direto na lista: segurar abre a meia-lua
@@ -73,8 +74,18 @@ class ItemStatusAreaState extends State<ItemStatusArea> {
     HapticFeedback.mediumImpact();
   }
 
-  void _select(ItemStatus status) =>
-      context.read<ItemsController>().setStatusFromList(widget.item, status);
+  Future<void> _select(ItemStatus status) async {
+    final items = context.read<ItemsController>();
+    final item = widget.item;
+    // Com um filtro na busca, o item pode sair da lista ao mudar.
+    final navigator = Navigator.of(context);
+    await items.setStatusFromList(item, status);
+
+    final isNowDone = status == ItemStatus.done && item.status != status;
+    final saved = items.byId(item.id);
+    if (!isNowDone || saved == null || !navigator.mounted) return;
+    await ItemReviewSheet.show(navigator.context, saved);
+  }
 
   void _remove() {
     _entry

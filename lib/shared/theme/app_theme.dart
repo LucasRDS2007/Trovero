@@ -55,6 +55,12 @@ class AppTheme {
       dividerColor: c.border,
       fontFamily: AppTypography.textFamily,
       textTheme: AppTypography.textTheme(c),
+      // No tamanho padrão, a data por extenso não cabe.
+      datePickerTheme: DatePickerThemeData(
+        headerHeadlineStyle: AppTypography.textTheme(
+          c,
+        ).headlineSmall!.copyWith(fontSize: 21),
+      ),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
       ),

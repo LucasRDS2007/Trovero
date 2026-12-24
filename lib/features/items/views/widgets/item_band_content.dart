@@ -129,6 +129,7 @@ class ItemBandContent extends StatelessWidget {
     return ItemStatusButton(
       status: item.status,
       names: statusNames,
+      reaction: item.reaction,
       color: ink,
       nameStyle: showName ? style.copyWith(fontWeight: FontWeight.w600) : null,
     );

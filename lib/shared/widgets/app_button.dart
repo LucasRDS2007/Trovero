@@ -14,6 +14,8 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.outlined = false,
     this.destructive = false,
+    this.color,
+    this.onColor,
   });
 
   final String label;
@@ -25,6 +27,10 @@ class AppButton extends StatelessWidget {
 
   /// Vermelho, para ações que apagam algo.
   final bool destructive;
+
+  /// Fundo e texto, sobre um fundo colorido. Sem eles, são os do tema.
+  final Color? color;
+  final Color? onColor;
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +45,8 @@ class AppButton extends StatelessWidget {
     return FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: background,
-        foregroundColor: foreground,
+        backgroundColor: color ?? background,
+        foregroundColor: onColor ?? foreground,
         textStyle: Theme.of(context).textTheme.labelLarge,
         padding: const EdgeInsets.symmetric(horizontal: AppSizes.page),
         minimumSize: Size.fromHeight(

@@ -8,6 +8,7 @@ import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/controllers/item_form_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/widgets/item_category_picker.dart';
+import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/features/share/models/shared_content.dart';
@@ -54,8 +55,15 @@ class ItemFormPage extends StatelessWidget {
   );
 
   Future<void> _save(BuildContext context) async {
-    final saved = await context.read<ItemFormController>().save();
-    if (saved && context.mounted) Navigator.pop(context, true);
+    final controller = context.read<ItemFormController>();
+    final navigator = Navigator.of(context);
+    if (!await controller.save() || !context.mounted) return;
+
+    final newlyDone = controller.newlyDone;
+    navigator.pop(true);
+    if (newlyDone != null && navigator.mounted) {
+      await ItemReviewSheet.show(navigator.context, newlyDone);
+    }
   }
 
   /// Cria uma categoria sem perder o que já foi preenchido.

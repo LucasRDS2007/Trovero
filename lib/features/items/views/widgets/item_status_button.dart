@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:trovero/features/items/models/item_reaction.dart';
 import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/items/views/widgets/item_reaction_icon.dart';
 import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
+import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 
 /// Pedra do status que abre a meia-lua com um toque. Fica dentro de uma
@@ -13,6 +16,7 @@ class ItemStatusButton extends StatelessWidget {
     required this.color,
     this.names,
     this.nameStyle,
+    this.reaction,
   });
 
   final ItemStatus status;
@@ -23,6 +27,9 @@ class ItemStatusButton extends StatelessWidget {
 
   /// Mostra o nome ao lado da pedra. Sem ele, só a pedra.
   final TextStyle? nameStyle;
+
+  /// Em item concluído, a pedra dela entra no lugar da pedra do status.
+  final ItemReaction? reaction;
 
   /// Altura do botão, já com a folga para o toque.
   static const double height = AppSizes.touchTarget;
@@ -42,11 +49,15 @@ class ItemStatusButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = status.nameIn(names);
+    // Em faixa clara, a pedra da reação só se destaca sobre um fundo cheio.
+    final isFilled =
+        reaction != null &&
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark;
 
     return Semantics(
       container: true,
       button: true,
-      label: 'Status: $name',
+      label: ['Status: $name', ?reaction?.label].join(', '),
       onTapHint: 'mudar o status',
       onTap: () => _open(context),
       excludeSemantics: true,
@@ -70,10 +81,16 @@ class ItemStatusButton extends StatelessWidget {
                 height: _circle,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: .12),
+                  color: isFilled ? color : color.withValues(alpha: .12),
                   shape: BoxShape.circle,
                 ),
-                child: ItemStatusIcon(status: status, color: color),
+                child: reaction == null
+                    ? ItemStatusIcon(status: status, color: color)
+                    : ItemReactionIcon(
+                        reaction: reaction!,
+                        color: isFilled ? AppColors.light.surface : color,
+                        size: 24,
+                      ),
               ),
               if (nameStyle != null)
                 Flexible(

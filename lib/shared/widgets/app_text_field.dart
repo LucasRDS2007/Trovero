@@ -22,6 +22,7 @@ class AppTextField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.none,
     this.textInputAction = TextInputAction.next,
     this.onSubmitted,
+    this.ink,
   });
 
   final String label;
@@ -46,13 +47,17 @@ class AppTextField extends StatelessWidget {
   final TextInputAction textInputAction;
   final ValueChanged<String>? onSubmitted;
 
+  /// Cor do texto e do contorno sobre um fundo colorido, que aparece por trás.
+  final Color? ink;
+
   static const double _labelTop = 11;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final texts = Theme.of(context).textTheme;
-    final labelStyle = texts.labelSmall!;
+    final labelStyle = texts.labelSmall!.copyWith(color: ink);
+    final border = ink?.withValues(alpha: .4) ?? colors.border;
 
     // Acompanha o tamanho de fonte do celular, para o rótulo não cobrir o texto.
     final labelHeight =
@@ -80,17 +85,19 @@ class AppTextField extends StatelessWidget {
               if (maxLength != null)
                 LengthLimitingTextInputFormatter(maxLength),
             ],
-            style: texts.bodyLarge,
+            style: texts.bodyLarge!.copyWith(color: ink),
             // Em campos com contorno, o padrão centraliza e ignora o espaço do rótulo.
             textAlignVertical: TextAlignVertical.bottom,
-            cursorColor: colors.primary,
+            cursorColor: ink ?? colors.primary,
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: texts.bodyLarge!.copyWith(color: colors.textHint),
+              hintStyle: texts.bodyLarge!.copyWith(
+                color: ink?.withValues(alpha: .7) ?? colors.textHint,
+              ),
               errorStyle: texts.bodySmall!.copyWith(color: colors.error),
               errorMaxLines: 3,
               filled: true,
-              fillColor: colors.surface,
+              fillColor: ink?.withValues(alpha: .06) ?? colors.surface,
               isDense: true,
               contentPadding: EdgeInsets.fromLTRB(
                 AppSizes.xl,
@@ -98,9 +105,9 @@ class AppTextField extends StatelessWidget {
                 AppSizes.xl,
                 _labelTop,
               ),
-              border: _border(colors.border),
-              enabledBorder: _border(colors.border),
-              focusedBorder: _border(colors.focus, focused: true),
+              border: _border(border),
+              enabledBorder: _border(border),
+              focusedBorder: _border(ink ?? colors.focus, focused: true),
               errorBorder: _border(colors.error),
               focusedErrorBorder: _border(colors.error, focused: true),
             ),

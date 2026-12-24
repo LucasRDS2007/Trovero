@@ -184,7 +184,7 @@ void main() {
     expect(replaced.existsSync(), isTrue);
 
     // Mudar outra coisa não mexe na foto.
-    await tap(tester, find.text('Concluído'));
+    await tap(tester, find.text('Curtindo'));
     expect(replaced.existsSync(), isTrue);
 
     await tap(tester, find.byTooltip('Mudar foto'));
