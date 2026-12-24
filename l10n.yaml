@@ -4,3 +4,5 @@ template-arb-file: app_pt.arb
 output-dir: lib/l10n/generated
 output-localization-file: app_localizations.dart
 nullable-getter: false
+# O primeiro é o de quem usa o celular em outro idioma.
+preferred-supported-locales: [en]

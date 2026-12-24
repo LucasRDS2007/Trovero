@@ -1,4 +1,5 @@
 import 'package:trovero/l10n/l10n.dart';
+import 'package:trovero/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -14,7 +15,7 @@ import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
 import 'package:trovero/shared/widgets/app_segmented_picker.dart';
 
-/// Área Perfil da `HomePage`: a conta e a aparência do app.
+/// Área Perfil da `HomePage`: a conta, a aparência e o idioma do app.
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
@@ -43,7 +44,11 @@ class ProfileView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSizes.page,
-              children: [_account(context), _appearance(context)],
+              children: [
+                _account(context),
+                _appearance(context),
+                _language(context),
+              ],
             ),
           ),
         ],
@@ -127,6 +132,38 @@ class ProfileView extends StatelessWidget {
                 value: mode,
                 label: label,
                 icon: (color, size) => Icon(icon, color: color, size: size),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _language(BuildContext context) {
+    final controller = context.watch<LocaleController>();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSizes.sm,
+      children: [
+        _sectionTitle(context, context.l10n.language),
+        AppSegmentedPicker<Locale?>(
+          selected: controller.locale,
+          onSelected: controller.setLocale,
+          options: [
+            (
+              value: null,
+              label: context.l10n.languageSystem,
+              icon: (color, size) =>
+                  Icon(LucideIcons.smartphone, color: color, size: size),
+            ),
+            // Cada idioma aparece escrito nele mesmo.
+            for (final locale in AppLocalizations.supportedLocales)
+              (
+                value: locale,
+                label: lookupAppLocalizations(locale).languageName,
+                icon: (color, size) =>
+                    Icon(LucideIcons.languages, color: color, size: size),
               ),
           ],
         ),

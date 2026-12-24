@@ -4,6 +4,7 @@ import 'package:trovero/shared/storage/local_storage.dart';
 /// Preferências deste aparelho. Não vão para a nuvem.
 class SettingsRepository {
   static const String _themeModeKey = 'themeMode';
+  static const String _localeKey = 'locale';
   static const String _itemOrderKey = 'itemOrder';
   static const String _statusChangesKey = 'statusChangesInDetails';
 
@@ -18,6 +19,15 @@ class SettingsRepository {
 
   Future<void> saveThemeMode(ThemeMode mode) =>
       LocalStorage.instance.settings.put(_themeModeKey, mode.name);
+
+  /// O idioma escolhido, ou `null` para seguir o celular.
+  Locale? get locale {
+    final saved = LocalStorage.instance.settings.get(_localeKey) as String?;
+    return saved == null ? null : Locale(saved);
+  }
+
+  Future<void> saveLocale(Locale? locale) =>
+      LocalStorage.instance.settings.put(_localeKey, locale?.languageCode);
 
   /// Nome da ordem dos itens de uma categoria, se a pessoa já mudou.
   String? itemOrderOf(String categoryId) =>
@@ -36,7 +46,7 @@ class SettingsRepository {
   Future<void> saveStatusChangesInDetails(int count) =>
       LocalStorage.instance.settings.put(_statusChangesKey, count);
 
-  /// Apaga o que é de quem usa a conta. O tema fica.
+  /// Apaga o que é de quem usa a conta. O tema e o idioma ficam.
   Future<void> clearAccountSettings() {
     final settings = LocalStorage.instance.settings;
     final orders = settings.keys.where(

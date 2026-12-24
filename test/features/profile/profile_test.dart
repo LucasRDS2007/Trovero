@@ -37,7 +37,7 @@ void main() {
     expect(SettingsRepository().themeMode, ThemeMode.dark);
 
     // Em Sistema, volta a acompanhar o aparelho.
-    await tester.tap(find.text('Sistema'));
+    await tester.tap(find.text('Sistema').first);
     await tester.pumpAndSettle();
     expect(brightness(tester), Brightness.light);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;

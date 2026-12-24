@@ -1,5 +1,7 @@
 {
   "@@locale": "pt",
+  "languageName": "Português",
+  "@languageName": {"description": "O nome deste idioma, escrito nele mesmo."},
 
   "@_GERAL": {},
   "cancel": "Cancelar",
@@ -307,6 +309,9 @@
   "@themeSystem": {"description": "O app segue o tema do celular."},
   "themeLight": "Claro",
   "themeDark": "Escuro",
+  "language": "Idioma",
+  "languageSystem": "Sistema",
+  "@languageSystem": {"description": "O app segue o idioma do celular."},
   "signOut": "Sair da conta",
   "signOutTitle": "Sair da conta?",
   "signOutMessage": "Seus dados saem deste celular e voltam quando você entrar de novo.",

@@ -1,4 +1,5 @@
 import 'package:trovero/l10n/l10n.dart';
+import 'package:trovero/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -72,6 +73,9 @@ class MainApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (context) => ThemeController(context.read()),
         ),
+        ChangeNotifierProvider(
+          create: (context) => LocaleController(context.read()),
+        ),
         ChangeNotifierProvider(create: (_) => HomeController()),
         ChangeNotifierProvider(create: (_) => SyncNoticeController()),
         ChangeNotifierProvider(
@@ -91,6 +95,7 @@ class MainApp extends StatelessWidget {
           title: 'Trovero',
           debugShowCheckedModeBanner: false,
           // Os textos do app e os do próprio Flutter, como o calendário.
+          locale: context.watch<LocaleController>().locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: AppTheme.light,

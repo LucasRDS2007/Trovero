@@ -164,8 +164,12 @@ lib/
 - A chave diz o papel do texto, não as palavras. Textos iguais com sentidos diferentes
   têm chaves separadas ("Na lista" do status e "Na lista" da prévia da foto).
 - Texto temático ou ambíguo leva uma `description`, para quem for traduzir.
-- Idiomas previstos: português, inglês e espanhol. As traduções são adaptadas, não
+- Idiomas: português, inglês e espanhol (neutro, da América Latina), um `.arb` para
+  cada. Texto novo entra nos três; um teste confere. As traduções são adaptadas, não
   literais, e o dono aprova as frases com personalidade.
+- O idioma é escolhido no Perfil (`LocaleController`) e fica salvo no aparelho. O padrão
+  é seguir o celular; em um idioma que o app não tem, vale o inglês.
+- Idioma novo entra também em `android/app/src/main/res/xml/locales_config.xml`.
 - O que a pessoa escreveu nunca é traduzido. Mensagens de registro (log) ficam no
   código.
 
@@ -242,7 +246,7 @@ Para criar um novo:
 - Campo novo em um registro precisa da coluna de mesmo nome no banco (`iconKey` vira
   `icon_key`): o `CloudRow` converte sozinho.
 - Os dados do aparelho são de uma conta só (`AccountStorage`). Ao sair dela, tudo é
-  apagado do aparelho, menos o tema. Antes, o app tenta enviar o que falta e avisa se
+  apagado do aparelho, menos o tema e o idioma. Antes, o app tenta enviar o que falta e avisa se
   algo vai se perder.
 - O banco está em `supabase/schema.sql`. Toda mudança nele vira um arquivo SQL na
   pasta `supabase/`, para o dono rodar no SQL Editor **antes** de instalar a versão

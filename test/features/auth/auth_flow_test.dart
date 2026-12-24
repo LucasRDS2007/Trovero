@@ -38,6 +38,7 @@ void main() {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    usePortuguese();
     await tester.pumpWidget(
       MainApp(
         authRepository: FakeAuthRepository(),

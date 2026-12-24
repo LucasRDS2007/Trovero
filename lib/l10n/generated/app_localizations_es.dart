@@ -1,0 +1,874 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get languageName => 'Español';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get close => 'Cerrar';
+
+  @override
+  String get back => 'Volver';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get loading => 'Cargando';
+
+  @override
+  String get comingSoon => 'Disponible pronto.';
+
+  @override
+  String get logoLabel => 'Símbolo de Trovero';
+
+  @override
+  String get clearSearch => 'Borrar búsqueda';
+
+  @override
+  String get searchYourItems => 'Buscar en tus ítems';
+
+  @override
+  String get nameLabel => 'Nombre';
+
+  @override
+  String get descriptionOptional => 'Descripción (opcional)';
+
+  @override
+  String deleteTitle(String name) {
+    return '¿Eliminar $name?';
+  }
+
+  @override
+  String get cannotUndo => 'No se puede deshacer.';
+
+  @override
+  String itemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems',
+      one: '1 ítem',
+      zero: 'Ningún ítem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loginTagline => 'Dale brillo a lo que te interesa.';
+
+  @override
+  String get emailLabel => 'Correo electrónico';
+
+  @override
+  String get emailHint => 'tu@correo.com';
+
+  @override
+  String get passwordLabel => 'Contraseña';
+
+  @override
+  String get passwordHint => 'Tu contraseña';
+
+  @override
+  String newPasswordHint(int count) {
+    return 'Al menos $count caracteres';
+  }
+
+  @override
+  String get signIn => 'Iniciar sesión';
+
+  @override
+  String get signingIn => 'Iniciando sesión...';
+
+  @override
+  String get continueWithGoogle => 'Continuar con Google';
+
+  @override
+  String get signUp => 'Crear cuenta';
+
+  @override
+  String get signingUp => 'Creando cuenta...';
+
+  @override
+  String get forgotPassword => 'Olvidé mi contraseña';
+
+  @override
+  String get signUpTagline => 'Todo lo que te gusta, en un solo lugar';
+
+  @override
+  String get personNameHint => 'Cómo quieres que te llamemos';
+
+  @override
+  String get signUpCloudNote =>
+      'Tus joyas se guardan en la nube y también se abren sin internet.';
+
+  @override
+  String get personNameRequired => 'Escribe tu nombre.';
+
+  @override
+  String get emailRequired => 'Escribe tu correo.';
+
+  @override
+  String get emailInvalid => 'Revisa el correo que escribiste.';
+
+  @override
+  String get passwordRequired => 'Escribe tu contraseña.';
+
+  @override
+  String passwordTooShort(int count) {
+    return 'Usa al menos $count caracteres.';
+  }
+
+  @override
+  String get authInvalidCredentials => 'Correo o contraseña incorrectos.';
+
+  @override
+  String get authEmailInUse => 'Ya existe una cuenta con este correo.';
+
+  @override
+  String get authWeakPassword =>
+      'Esta contraseña es fácil de adivinar. Elige otra.';
+
+  @override
+  String get authEmailNotAccepted => 'No se pudo usar este correo.';
+
+  @override
+  String get authEmailDisabled =>
+      'El acceso por correo está desactivado por ahora.';
+
+  @override
+  String get authEmailNotConfirmed =>
+      'Confirma tu correo antes de iniciar sesión.';
+
+  @override
+  String get authTooManyAttempts =>
+      'Demasiados intentos seguidos. Espera un poco y vuelve a intentarlo.';
+
+  @override
+  String get authUnknown => 'Algo salió mal. Vuelve a intentarlo.';
+
+  @override
+  String get authOffline =>
+      'Sin conexión. Revisa tu internet y vuelve a intentarlo.';
+
+  @override
+  String get authNeedsConfirmation =>
+      'Te enviamos un enlace a tu correo. Confírmalo y luego inicia sesión.';
+
+  @override
+  String get categories => 'Categorías';
+
+  @override
+  String get newCategory => 'Nueva categoría';
+
+  @override
+  String get editCategory => 'Editar categoría';
+
+  @override
+  String get createCategory => 'Crear categoría';
+
+  @override
+  String get deleteCategory => 'Eliminar categoría';
+
+  @override
+  String get searchEverything => 'Buscar en todo';
+
+  @override
+  String get categoriesEmptyTitle => 'Crea tu primera categoría';
+
+  @override
+  String get categoriesEmptyMessage =>
+      'Libros, películas, lugares. Tú eliges el tema y lo pules a tu manera.';
+
+  @override
+  String get categoryEmpty =>
+      'Todavía no hay nada. Toca Nuevo ítem para empezar a pulir.';
+
+  @override
+  String get categoryNameHint => 'Ponle un nombre';
+
+  @override
+  String get categoryNameRequired => 'Ponle un nombre a la categoría.';
+
+  @override
+  String get categoryNamePreview => 'Nombre';
+
+  @override
+  String get categoryIcon => 'Ícono';
+
+  @override
+  String get categoryColor => 'Color';
+
+  @override
+  String deleteCategoryMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Los $count ítems de esta categoría también se eliminarán y saldrán de tus colecciones. No se puede deshacer.',
+      one:
+          'El ítem de esta categoría también se eliminará y saldrá de tus colecciones. No se puede deshacer.',
+      zero: 'No tiene ítems. No se puede deshacer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteCategoryConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminar categoría e ítems',
+      one: 'Eliminar categoría e ítem',
+      zero: 'Eliminar categoría',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changeOrder => 'Cambiar orden';
+
+  @override
+  String get orderBy => 'Ordenar por';
+
+  @override
+  String get orderByStatus => 'Estado';
+
+  @override
+  String get orderByRecent => 'Más recientes';
+
+  @override
+  String get orderByName => 'Nombre';
+
+  @override
+  String summaryEnjoying(int count, String item) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, disfrutando $item',
+      one: '1 ítem, disfrutando $item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryAllOnList(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, todos en mi lista',
+      one: '1 ítem, en mi lista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryAllDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, todo terminado',
+      one: '1 ítem, terminado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summarySomeOnList(int count, int onList) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, $onList en mi lista',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryCustomEnjoying(int count, String status, String item) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, $status $item',
+      one: '1 ítem, $status $item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryCustomSingle(String status) {
+    return '1 ítem, $status';
+  }
+
+  @override
+  String summaryCustomAllOnList(int count, String status) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, todos en \"$status\"',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryCustomAllDone(int count, String status) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, todo en \"$status\"',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryCustomSomeOnList(int count, int onList, String status) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems, $onList en \"$status\"',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get colorAqua => 'Aguamarina';
+
+  @override
+  String get colorBlue => 'Zafiro';
+
+  @override
+  String get colorIndigo => 'Tanzanita';
+
+  @override
+  String get colorPurple => 'Amatista';
+
+  @override
+  String get colorPink => 'Cuarzo rosa';
+
+  @override
+  String get colorRed => 'Rubí';
+
+  @override
+  String get colorOrange => 'Coral';
+
+  @override
+  String get colorYellow => 'Ámbar';
+
+  @override
+  String get colorLime => 'Peridoto';
+
+  @override
+  String get colorGreen => 'Esmeralda';
+
+  @override
+  String get iconBook => 'Libro';
+
+  @override
+  String get iconMovie => 'Película';
+
+  @override
+  String get iconTv => 'Serie';
+
+  @override
+  String get iconMusic => 'Música';
+
+  @override
+  String get iconGame => 'Juego';
+
+  @override
+  String get iconRestaurant => 'Restaurante';
+
+  @override
+  String get iconCoffee => 'Café';
+
+  @override
+  String get iconTravel => 'Viaje';
+
+  @override
+  String get iconPhoto => 'Foto';
+
+  @override
+  String get iconCourse => 'Curso';
+
+  @override
+  String get iconWorkout => 'Entrenamiento';
+
+  @override
+  String get iconShopping => 'Compras';
+
+  @override
+  String get statusOnList => 'En mi lista';
+
+  @override
+  String get statusEnjoying => 'Disfrutando';
+
+  @override
+  String get statusDone => 'Terminado';
+
+  @override
+  String get statusTitle => 'Estado';
+
+  @override
+  String statusSemantics(String status) {
+    return 'Estado: $status';
+  }
+
+  @override
+  String get changeStatusHint => 'cambiar el estado';
+
+  @override
+  String get statusNamesTitle => 'Estados (opcional)';
+
+  @override
+  String get statusNamesHelp =>
+      'Ponles otros nombres a los estados de esta categoría. Por ejemplo: Quiero leer, Leyendo y Leído.';
+
+  @override
+  String get statusNameBefore => 'Antes de empezar';
+
+  @override
+  String get statusNameDuring => 'Durante';
+
+  @override
+  String get statusNameAfter => 'Después de terminar';
+
+  @override
+  String get statusNamesRepeated => 'Usa un nombre diferente para cada estado.';
+
+  @override
+  String get newItem => 'Nuevo ítem';
+
+  @override
+  String newItemIn(String collection) {
+    return 'Nuevo ítem en $collection';
+  }
+
+  @override
+  String get editItem => 'Editar ítem';
+
+  @override
+  String get saveItem => 'Guardar ítem';
+
+  @override
+  String get deleteItem => 'Eliminar ítem';
+
+  @override
+  String get deleteItemInCollections =>
+      'También saldrá de tus colecciones. No se puede deshacer.';
+
+  @override
+  String get itemNameHint => '¿Qué quieres descubrir?';
+
+  @override
+  String get itemNameRequired => 'Ponle un nombre al ítem.';
+
+  @override
+  String get itemNamePreview => 'Nombre del ítem';
+
+  @override
+  String get itemDescriptionHint => 'Quién lo recomendó, por qué te interesa';
+
+  @override
+  String get linkOptional => 'Enlace (opcional)';
+
+  @override
+  String get linkHint => 'Tráiler, tienda, receta';
+
+  @override
+  String get linkInvalid => 'Revisa el enlace. Ejemplo: youtube.com';
+
+  @override
+  String get fetchingLink => 'Buscando título y foto...';
+
+  @override
+  String openLink(String site) {
+    return 'Abrir $site';
+  }
+
+  @override
+  String get openLinkFailed => 'No se pudo abrir este enlace.';
+
+  @override
+  String get notesOptional => 'Notas (opcional)';
+
+  @override
+  String get notesHint => 'Lo que no quieres olvidar';
+
+  @override
+  String get notes => 'Notas';
+
+  @override
+  String get addNotes => 'Agregar notas';
+
+  @override
+  String get description => 'Descripción';
+
+  @override
+  String get category => 'Categoría';
+
+  @override
+  String get newCategoryShort => 'Nueva';
+
+  @override
+  String get categoryRequired => 'Elige una categoría.';
+
+  @override
+  String get withoutCategory => 'Sin categoría';
+
+  @override
+  String get onlyInCollection => 'Solo en una colección';
+
+  @override
+  String get onlyInCollections => 'Solo en colecciones';
+
+  @override
+  String get onlyInThisCollection => 'Solo en esta colección';
+
+  @override
+  String onlyInNamedCollection(String collection) {
+    return 'Solo en $collection';
+  }
+
+  @override
+  String get statusShortcutTip =>
+      'Consejo: mantén presionado un ítem en la lista para cambiar su estado más rápido.';
+
+  @override
+  String get reviewTitle => '¿Qué tal estuvo?';
+
+  @override
+  String get reviewPrompt => 'Desliza para pulir';
+
+  @override
+  String get reactionHated => 'Lo odié';
+
+  @override
+  String get reactionDisliked => 'No me gustó';
+
+  @override
+  String get reactionOk => 'Está bien';
+
+  @override
+  String get reactionLiked => 'Me gustó';
+
+  @override
+  String get reactionLoved => 'Una joya';
+
+  @override
+  String get commentOptional => 'Comentario (opcional)';
+
+  @override
+  String get commentHint => 'Qué te pareció';
+
+  @override
+  String doneOn(String status, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$status el $dateString';
+  }
+
+  @override
+  String get doneOnQuestion => '¿Cuándo fue?';
+
+  @override
+  String get addDate => 'Agregar fecha';
+
+  @override
+  String get removeDate => 'Quitar fecha';
+
+  @override
+  String get usePhoto => 'Usar foto';
+
+  @override
+  String get changePhoto => 'Cambiar foto';
+
+  @override
+  String get adjustPhoto => 'Ajustar foto';
+
+  @override
+  String get replacePhoto => 'Reemplazar foto';
+
+  @override
+  String get removePhoto => 'Quitar foto';
+
+  @override
+  String get photo => 'Foto';
+
+  @override
+  String get photoFailed => 'No se pudo abrir esta foto.';
+
+  @override
+  String get photoCropHelp =>
+      'Arrastra la foto y usa dos dedos para acercarla.';
+
+  @override
+  String get photoInList => 'En la lista';
+
+  @override
+  String zoomPercent(int percent) {
+    return 'Zoom del $percent%';
+  }
+
+  @override
+  String get collections => 'Colecciones';
+
+  @override
+  String get newCollection => 'Nueva colección';
+
+  @override
+  String get editCollection => 'Editar colección';
+
+  @override
+  String get createCollection => 'Crear colección';
+
+  @override
+  String get deleteCollection => 'Eliminar colección';
+
+  @override
+  String get collectionsEmptyTitle => 'Crea tu primera colección';
+
+  @override
+  String get collectionsEmptyMessage =>
+      'Vacaciones, noche con amigos. Ítems de categorías diferentes también brillan juntos.';
+
+  @override
+  String get collectionEmpty =>
+      'Todavía no hay nada. Toca Agregar ítems para elegir los primeros.';
+
+  @override
+  String get searchCollections => 'Buscar colección';
+
+  @override
+  String get closeSearch => 'Cerrar búsqueda';
+
+  @override
+  String get searchCollectionsHint => 'Buscar en tus colecciones';
+
+  @override
+  String get noCollectionFound =>
+      'No se encontró ninguna colección. Prueba con otra palabra.';
+
+  @override
+  String get collectionNameHint => 'Vacaciones, noche con amigos';
+
+  @override
+  String get collectionNameRequired => 'Ponle un nombre a la colección.';
+
+  @override
+  String get collectionNamePreview => 'Nombre de la colección';
+
+  @override
+  String get collectionDescriptionHint => 'Para qué sirve esta colección';
+
+  @override
+  String get useCover => 'Usar foto de portada';
+
+  @override
+  String get changeCover => 'Cambiar portada';
+
+  @override
+  String get addItems => 'Agregar ítems';
+
+  @override
+  String addTo(String collection) {
+    return 'Agregar a $collection';
+  }
+
+  @override
+  String addItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Agregar $count ítems',
+      one: 'Agregar 1 ítem',
+      zero: 'Elige los ítems',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get createNewItem => 'Crear un ítem nuevo';
+
+  @override
+  String get nothingFound => 'No se encontró nada. Prueba con otra palabra.';
+
+  @override
+  String get noItemsToAdd => 'No hay otros ítems para agregar.';
+
+  @override
+  String get whichCollections => '¿En qué colecciones?';
+
+  @override
+  String get addToCollection => 'Agregar a una colección';
+
+  @override
+  String get changeCollections => 'Cambiar colecciones';
+
+  @override
+  String onlyExistsIn(String collection) {
+    return 'Solo existe en $collection';
+  }
+
+  @override
+  String get whichCategory => '¿A qué categoría va?';
+
+  @override
+  String collectionDeletesOne(String item) {
+    return '“$item” solo existe aquí y también se eliminará.';
+  }
+
+  @override
+  String collectionDeletesMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ítems solo existen aquí y también se eliminarán.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionKeepsInApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sus $count ítems siguen en la app.',
+      one: 'Su ítem sigue en la app.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionKeepsInCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sus $count ítems siguen en sus categorías.',
+      one: 'Su ítem sigue en su categoría.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionKeepsOthersInApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Los otros $count ítems siguen en la app.',
+      one: 'El otro ítem sigue en la app.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collectionKeepsOthersInCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Los otros $count ítems siguen en sus categorías.',
+      one: 'El otro ítem sigue en su categoría.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchNothingFound =>
+      'No se encontró nada. Prueba con otra palabra o quita un filtro.';
+
+  @override
+  String get searchNoItems => 'Todavía no tienes ítems para buscar.';
+
+  @override
+  String get profile => 'Perfil';
+
+  @override
+  String get account => 'Cuenta';
+
+  @override
+  String get appearance => 'Apariencia';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get languageSystem => 'Sistema';
+
+  @override
+  String get signOut => 'Cerrar sesión';
+
+  @override
+  String get signOutTitle => '¿Cerrar sesión?';
+
+  @override
+  String get signOutMessage =>
+      'Tus datos salen de este celular y vuelven cuando inicies sesión de nuevo.';
+
+  @override
+  String get signOutPendingMessage =>
+      'Tus últimos cambios todavía no llegaron a la nube y se perderán. Para no perderlos, revisa tu internet antes de cerrar sesión.';
+
+  @override
+  String get signOutConfirm => 'Cerrar sesión';
+
+  @override
+  String get signOutAnyway => 'Cerrar de todos modos';
+
+  @override
+  String get syncing => 'Sincronizando...';
+
+  @override
+  String get allSynced => 'Todo guardado en la nube';
+
+  @override
+  String get savedToCloud => 'Guardado en la nube';
+
+  @override
+  String get syncRetry => 'Intentar ahora';
+
+  @override
+  String get cloudOffline => 'Sin conexión con la nube';
+
+  @override
+  String pendingChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios todavía no llegaron a la nube',
+      one: '1 cambio todavía no llegó a la nube',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineNotice => 'Sin conexión. Reconéctate para sincronizar.';
+
+  @override
+  String get cloudUnreachableNotice =>
+      'La nube no respondió. Vamos a intentarlo de nuevo.';
+
+  @override
+  String get firstLoadFailedTitle => 'No pudimos traer tus cosas';
+
+  @override
+  String get firstLoadFailedMessage =>
+      'Revisa tu internet y toca para volver a intentarlo.';
+}

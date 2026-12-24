@@ -9,6 +9,9 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get languageName => 'Português';
+
+  @override
   String get cancel => 'Cancelar';
 
   @override
@@ -800,6 +803,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get themeDark => 'Escuro';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get languageSystem => 'Sistema';
 
   @override
   String get signOut => 'Sair da conta';
