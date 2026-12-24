@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Endereço e chave do Supabase. O modelo é o .env.example
+.env

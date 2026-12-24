@@ -47,6 +47,7 @@ class Initializer {
     // await RemoteConfigService.instance.init();
     await LocalStorage.instance.load();
     await ImageStorage.instance.load();
+    SupabaseConfig.check();
     await Supabase.initialize(
       url: SupabaseConfig.url,
       publishableKey: SupabaseConfig.publishableKey,

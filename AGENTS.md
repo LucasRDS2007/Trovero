@@ -101,6 +101,8 @@ Regras dos itens:
 - Reutilize o que já existe em `lib/shared` antes de criar algo novo.
 - Nada de cores, tamanhos ou espaçamentos "mágicos" espalhados: use o tema.
 - Antes de adicionar um package, confirme que vale o custo e avise o dono.
+- Testes: um por regra ou erro que valha a pena evitar, sem repetir o que outro já cobre.
+  Ao tirar ou trocar uma função, tire também os testes dela.
 - Textos: o tema de joias (lapidar, brilhar) aparece com leveza, só em boas-vindas e
   telas vazias, e sem perder a informação. Botões, nomes (item, categoria), erros e
   avisos de exclusão ficam literais.
@@ -269,11 +271,15 @@ Para criar um novo:
 - Os dados do aparelho são de uma conta só (`AccountStorage`). Ao sair dela, tudo é
   apagado do aparelho, menos o tema e o idioma. Antes, o app tenta enviar o que falta e avisa se
   algo vai se perder.
-- O banco está em `supabase/schema.sql`. Toda mudança nele vira um arquivo SQL na
-  pasta `supabase/`, para o dono rodar no SQL Editor **antes** de instalar a versão
-  que a usa: sem a coluna, a sincronização falha.
-- No app só entram a URL e a chave pública (`SupabaseConfig`). Nunca use a chave
-  secreta nem a `service_role`.
+- O banco está em `supabase/schema.sql`. Toda mudança nele vira também um arquivo
+  SQL na pasta `supabase/`, para o dono rodar no SQL Editor **antes** de instalar a versão
+  que a usa: sem a coluna, a sincronização falha. Depois de rodado, o arquivo sai, porque o
+  `schema.sql` já tem tudo.
+- A URL e a chave pública ficam no `.env`, fora do Git, e entram no app ao compilar
+  (`SupabaseConfig`). Todo `flutter run` e `flutter build` precisa de
+  `--dart-define-from-file=.env`; o botão do VS Code já usa. O modelo é o `.env.example`.
+- Nunca use a chave secreta nem a `service_role`, nem no `.env`: tudo o que está nele vai
+  dentro do app.
 - Os testes usam conta e nuvem falsas (`test/fake_auth_repository.dart` e
   `test/fake_cloud_repository.dart`).
 
