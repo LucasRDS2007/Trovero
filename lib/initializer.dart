@@ -52,8 +52,8 @@ class Initializer {
       publishableKey: SupabaseConfig.publishableKey,
     );
 
-    // Em debug, a tela não apaga, para facilitar os testes no celular.
-    if (kDebugMode) await WakelockPlus.enable();
+    // Nas versões de teste, a tela não apaga, para facilitar o uso no celular.
+    if (!kReleaseMode) await WakelockPlus.enable();
 
     // 2) Decide por onde o app começa.
     await _resolveInitialRoute();

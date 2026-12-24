@@ -11,6 +11,7 @@ import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/collections/controllers/collections_controller.dart';
 import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
+import 'package:trovero/features/home/views/widgets/home_tab_motion.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/share/models/link_preview_repository.dart';
@@ -23,6 +24,7 @@ import 'package:trovero/shared/network/network_monitor.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/shared/theme/app_theme.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
+import 'package:trovero/shared/widgets/app_scroll_behavior.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -101,9 +103,10 @@ class MainApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: context.watch<ThemeController>().mode,
+          scrollBehavior: const AppScrollBehavior(),
           builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
             value: AppTheme.systemOverlay(Theme.of(context).brightness),
-            child: SyncNotices(child: child!),
+            child: HomeTabMotion(child: SyncNotices(child: child!)),
           ),
           routes: AppRoutes.routes,
           initialRoute: Initializer.instance.initialRoute,

@@ -5,10 +5,11 @@ import 'package:trovero/features/collections/controllers/collection_search_contr
 import 'package:trovero/features/collections/views/collections_view.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
+import 'package:trovero/features/home/views/widgets/home_tab_pages.dart';
 import 'package:trovero/features/profile/controllers/profile_controller.dart';
 import 'package:trovero/features/profile/views/profile_view.dart';
 
-/// Tela principal: a área escolhida e a barra de baixo.
+/// Tela principal: as áreas do app e a barra de baixo.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -31,8 +32,7 @@ class HomePage extends StatelessWidget {
         bottomNavigationBar: const HomeBottomBar(),
         body: SafeArea(
           bottom: false,
-          child: IndexedStack(
-            index: tab.index,
+          child: HomeTabPages(
             children: [
               const CategoriesView(),
               ChangeNotifierProvider(

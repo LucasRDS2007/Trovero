@@ -184,6 +184,14 @@ lib/
 - O corpo de toda tela fica em um `SafeArea(bottom: false)`: nada passa por baixo da
   hora e da bateria. Embaixo, cada tela soma o espaço da barra de navegação.
 
+### Movimento
+- Rápido: até uns 300 ms. Quem desligou as animações no celular vê a troca direta
+  (`MediaQuery.disableAnimationsOf`).
+- Para o dono julgar uma animação, instale a versão otimizada
+  (`flutter build apk --profile`): a de debug é mais lenta que o app real.
+- Listas puxadas além do fim acompanham o dedo e voltam (`AppScrollBehavior`). Não use o
+  efeito de esticar do Android: os recortes das fotos vazam nele.
+
 ### Componentes (`lib/shared/widgets`)
 - Nome com prefixo `App` (ex.: `AppButton`, `AppCard`).
 - Um componente por arquivo, em `snake_case` (`app_button.dart`).
@@ -210,7 +218,8 @@ Para criar um novo:
 
 ### Inicialização
 - O que precisa rodar antes da UI entra em `Initializer.init()`, não na `main`.
-- Em debug, a tela do celular não apaga (`wakelock_plus`); no app publicado, sim.
+- Nas versões de teste (debug e profile), a tela do celular não apaga
+  (`wakelock_plus`); no app publicado, sim.
 
 ### Dados e offline
 - Tudo é gravado primeiro no celular, com Hive CE. Não use SQLite nem Drift.
@@ -296,7 +305,10 @@ Para criar um novo:
 - `SyncStatusTile` (em `features/sync`): diz se está tudo salvo na nuvem.
 - `SyncNotices` (em `features/sync`): em volta do app, a faixa fixa de problema de conexão e o selo rápido "Salvo na nuvem".
 - `showComingSoon`: aviso provisório de função que ainda não existe.
-- `HomeBottomBar` (em `features/home`): barra de baixo.
+- `HomeBottomBar` (em `features/home`): barra de baixo, com a faceta que desliza até a área escolhida. Fica parada entre as telas que a têm, por ser um `Hero`.
+- `HomeTabMotion` (em `features/home`): em volta do app, a posição dessa faceta, igual em todas as telas.
+- `HomeTabPages` (em `features/home`): as áreas lado a lado, que deslizam ao tocar na barra. Deslizar o dedo não troca de área: atrapalharia o gesto de voltar do Android.
+- `HomeTabIcon` (em `features/home`): ícone de uma área, em linha ou lapidado.
 - `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.
 - `ItemStatusArea` (em `features/items`): em volta de um item da lista, abre a meia-lua ao segurar.
 - `ItemStatusButton` (em `features/items`): pedra do status que abre a meia-lua com um toque, dentro da `ItemStatusArea`.

@@ -114,7 +114,8 @@ void main() {
     await addCategory('Livros');
     await addCategory('Filmes');
     await openHome(tester);
-    await tap(tester, find.text('Novo item'));
+    await tester.tap(find.text('Novo item'));
+    await tester.pumpAndSettle();
     await tester.enterText(field('Nome'), 'Kyoto');
     await tap(tester, find.text('Salvar item'));
     expect(find.text('Escolha uma categoria.'), findsOneWidget);
