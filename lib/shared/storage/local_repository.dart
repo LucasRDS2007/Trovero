@@ -90,6 +90,9 @@ abstract class LocalRepository<T extends SyncRecord<T>> {
   /// Marca como excluídos, sem apagar, para a sincronização avisar a nuvem.
   Future<void> deleteAll(Iterable<T> records) => _box.putAll({
     for (final record in records)
-      record.id: record.withSync(record.sync.deleted()).toMap(),
+      // Parte da versão salva: a exclusão precisa ser mais recente que ela.
+      record.id: record
+          .withSync((_saved(record.id) ?? record).sync.deleted())
+          .toMap(),
   });
 }
