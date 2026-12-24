@@ -17,8 +17,10 @@ import 'package:trovero/features/collections/views/add_items_page.dart';
 import 'package:trovero/features/collections/views/collection_form_page.dart';
 import 'package:trovero/features/collections/views/collection_page.dart';
 import 'package:trovero/features/home/views/home_page.dart';
+import 'package:trovero/features/items/controllers/item_draw_controller.dart';
 import 'package:trovero/features/items/controllers/item_form_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/photos/controllers/photo_crop_controller.dart';
@@ -62,6 +64,13 @@ class AppRoutes {
           SyncController(context.read(), context.read(), context.read()),
       child: const ShareReceiver(child: HomePage()),
     ),
+    ItemDrawPage.route: (context) {
+      final items = ModalRoute.of(context)!.settings.arguments as List<Item>;
+      return ChangeNotifierProvider(
+        create: (_) => ItemDrawController(items),
+        child: const ItemDrawPage(),
+      );
+    },
     CategoryPage.route: (context) {
       final summary =
           ModalRoute.of(context)!.settings.arguments as CategorySummary;

@@ -472,6 +472,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get undo => 'Desfazer';
 
   @override
+  String get draw => 'Sortear';
+
+  @override
+  String get drawTitle => 'O que eu curto agora?';
+
+  @override
+  String get drawEnjoyNow => 'Curtir agora';
+
+  @override
+  String drawMarkAs(String status) {
+    return 'Marcar como $status';
+  }
+
+  @override
+  String get drawAgain => 'Sortear outro';
+
+  @override
+  String drawEnjoying(String name, String status) {
+    return '“$name” agora está em $status.';
+  }
+
+  @override
   String get itemNameHint => 'O que você quer descobrir?';
 
   @override

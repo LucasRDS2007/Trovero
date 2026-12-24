@@ -8,6 +8,9 @@ import 'package:trovero/features/categories/controllers/categories_controller.da
 import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/categories/views/category_page.dart';
+import 'package:trovero/features/items/controllers/item_draw_controller.dart';
+import 'package:trovero/features/items/views/item_draw_page.dart';
+import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/search/views/search_page.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
@@ -72,6 +75,8 @@ class CategoriesView extends StatelessWidget {
   }
 
   Widget _list(BuildContext context, List<CategorySummary> summaries) {
+    final items = context.watch<ItemsController>().items;
+
     return AppFloatingButton(
       label: context.l10n.newItem,
       onPressed: () => ItemFormPage.create(
@@ -84,6 +89,12 @@ class CategoriesView extends StatelessWidget {
             AppPageTitle(
               title: context.l10n.categories,
               actions: [
+                if (ItemDrawController.canDraw(items))
+                  AppIconButton(
+                    icon: LucideIcons.dices,
+                    tooltip: context.l10n.draw,
+                    onPressed: () => ItemDrawPage.open(context, items),
+                  ),
                 AppIconButton(
                   icon: LucideIcons.search,
                   tooltip: context.l10n.searchEverything,

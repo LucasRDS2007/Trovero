@@ -802,6 +802,42 @@ abstract class AppLocalizations {
   /// **'Desfazer'**
   String get undo;
 
+  /// Botão que sorteia um item da lista para a pessoa curtir agora.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sortear'**
+  String get draw;
+
+  /// No description provided for @drawTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que eu curto agora?'**
+  String get drawTitle;
+
+  /// No description provided for @drawEnjoyNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curtir agora'**
+  String get drawEnjoyNow;
+
+  /// status é o nome que a pessoa deu, como Vendo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar como {status}'**
+  String drawMarkAs(String status);
+
+  /// No description provided for @drawAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sortear outro'**
+  String get drawAgain;
+
+  /// No description provided for @drawEnjoying.
+  ///
+  /// In pt, this message translates to:
+  /// **'“{name}” agora está em {status}.'**
+  String drawEnjoying(String name, String status);
+
   /// No description provided for @itemNameHint.
   ///
   /// In pt, this message translates to:

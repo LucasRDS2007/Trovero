@@ -8,6 +8,8 @@ import 'package:trovero/features/collections/models/collection_summary.dart';
 import 'package:trovero/features/collections/views/add_items_page.dart';
 import 'package:trovero/features/collections/views/collection_form_page.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
+import 'package:trovero/features/items/controllers/item_draw_controller.dart';
+import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
@@ -103,6 +105,13 @@ class CollectionPage extends StatelessWidget {
                           ? AppHeaderStyle.slanted
                           : AppHeaderStyle.flat,
                       actions: [
+                        if (ItemDrawController.canDraw(current.items))
+                          (
+                            icon: LucideIcons.dices,
+                            tooltip: context.l10n.draw,
+                            onPressed: () =>
+                                ItemDrawPage.open(context, current.items),
+                          ),
                         (
                           icon: LucideIcons.pencil,
                           tooltip: context.l10n.editCollection,

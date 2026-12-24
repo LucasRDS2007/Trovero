@@ -471,6 +471,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undo => 'Undo';
 
   @override
+  String get draw => 'Pick for me';
+
+  @override
+  String get drawTitle => 'What should I enjoy now?';
+
+  @override
+  String get drawEnjoyNow => 'Enjoy it now';
+
+  @override
+  String drawMarkAs(String status) {
+    return 'Mark as $status';
+  }
+
+  @override
+  String get drawAgain => 'Pick another';
+
+  @override
+  String drawEnjoying(String name, String status) {
+    return '“$name” is now in $status.';
+  }
+
+  @override
   String get itemNameHint => 'What do you want to discover?';
 
   @override

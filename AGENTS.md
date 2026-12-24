@@ -63,6 +63,9 @@ Regras dos itens:
   categoria e fica no aparelho.
 - A busca olha nome e descrição de todos os itens, sem diferenciar acentos nem
   maiúsculas, com filtros por status, categoria e coleção.
+- "O que eu curto agora?" (`ItemDrawPage`) sorteia um item Na lista, da categoria, da coleção
+  ou de tudo. O dado só aparece com dois ou mais. Todos têm a mesma chance, e nenhum repete
+  até passar por todos (`ItemDrawController`).
 - Excluir uma categoria exclui os itens dela.
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
@@ -327,6 +330,7 @@ Para criar um novo:
 - `ItemReactionIcon` (em `features/items`): desenho das cinco pedras; com `isVivid`, colorido, para tamanhos grandes.
 - `ItemReactionStone` e `ItemReactionPicker` (em `features/items`): pedra grande que muda de forma e faixa de facetas para arrastar.
 - `ItemReviewSheet` e `ItemReviewSection` (em `features/items`): painel "Como foi?" e o resumo dele nos detalhes.
+- `ItemDrawReel` (em `features/items`): roleta de faixas que para no item sorteado.
 - `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
 - `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.

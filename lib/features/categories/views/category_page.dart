@@ -6,6 +6,8 @@ import 'package:trovero/features/categories/controllers/categories_controller.da
 import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
+import 'package:trovero/features/items/controllers/item_draw_controller.dart';
+import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_order.dart';
@@ -114,6 +116,13 @@ class CategoryPage extends StatelessWidget {
                       color: color,
                       style: _headerStyle(current),
                       actions: [
+                        if (ItemDrawController.canDraw(current.items))
+                          (
+                            icon: LucideIcons.dices,
+                            tooltip: context.l10n.draw,
+                            onPressed: () =>
+                                ItemDrawPage.open(context, current.items),
+                          ),
                         if (current.items.length > 1)
                           (
                             icon: LucideIcons.arrowUpDown,
