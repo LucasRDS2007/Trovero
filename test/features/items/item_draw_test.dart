@@ -124,6 +124,49 @@ void main() {
     expect(status(), ItemStatus.onList);
   });
 
+  testWidgets('O botão Pular mostra logo o resultado e dá lugar aos outros', (
+    tester,
+  ) async {
+    await open(tester, [book('Duna'), book('Ubik')]);
+    await tester.tap(find.byTooltip('Sortear'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Sortear outro').hitTestable(), findsNothing);
+    await tester.tap(find.text('Pular'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('Sortear outro').hitTestable(), findsOneWidget);
+    expect(find.text('Pular').hitTestable(), findsNothing);
+
+    // O próximo sorteio também pode ser pulado.
+    await tester.tap(find.text('Sortear outro'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Pular').hitTestable(), findsOneWidget);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Com as animações desligadas, o resultado aparece direto', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    await open(tester, [book('Duna'), book('Ubik')]);
+    await tester.tap(find.byTooltip('Sortear'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('Sortear outro').hitTestable(), findsOneWidget);
+    final first = winner(tester);
+    await tester.tap(find.text('Sortear outro'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(winner(tester), isNot(first));
+    expect(find.text('Sortear outro').hitTestable(), findsOneWidget);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('Um toque pula para o fim, e tocar no sorteado abre o item', (
     tester,
   ) async {

@@ -479,6 +479,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get drawTitle => '¿Qué disfruto ahora?';
 
   @override
+  String get drawSkip => 'Saltar';
+
+  @override
   String get drawEnjoyNow => 'Disfrutarlo ahora';
 
   @override

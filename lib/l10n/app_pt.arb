@@ -178,6 +178,8 @@
   "draw": "Sortear",
   "@draw": {"description": "Botão que sorteia um item da lista para a pessoa curtir agora."},
   "drawTitle": "O que eu curto agora?",
+  "drawSkip": "Pular",
+  "@drawSkip": {"description": "Pula a animação do sorteio e mostra logo o resultado."},
   "drawEnjoyNow": "Curtir agora",
   "drawMarkAs": "Marcar como {status}",
   "@drawMarkAs": {"description": "status é o nome que a pessoa deu, como Vendo.", "placeholders": {"status": {"type": "String"}}},

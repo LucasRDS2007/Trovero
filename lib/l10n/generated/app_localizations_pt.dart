@@ -478,6 +478,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get drawTitle => 'O que eu curto agora?';
 
   @override
+  String get drawSkip => 'Pular';
+
+  @override
   String get drawEnjoyNow => 'Curtir agora';
 
   @override

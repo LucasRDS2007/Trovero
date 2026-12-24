@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
@@ -30,22 +31,83 @@ class ItemDrawPage extends StatefulWidget {
 }
 
 class _ItemDrawPageState extends State<ItemDrawPage>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  static const Duration _revealDuration = Duration(milliseconds: 1300);
+  static const Duration _skipDuration = Duration(milliseconds: 200);
+
+  /// A partir daqui os botões funcionam, com os raios ainda se apagando.
+  static const Interval _buttonsArrive = Interval(.5, .7);
+
+  /// Sai antes, para os textos dos botões não se misturarem.
+  static const Interval _skipLeaves = Interval(.4, .5);
+
+  /// A volta das faixas.
+  late final AnimationController _spin = AnimationController(vsync: this)
+    ..addStatusListener(_onSpinStatus);
+
   /// 0 enquanto as faixas passam; 1 com o sorteado aberto e os botões à mostra.
-  late final AnimationController _reveal = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 400),
-  );
+  late final AnimationController _reveal = AnimationController(vsync: this);
+
+  bool _hasStarted = false;
+  bool _isSkipping = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_hasStarted) return;
+    _hasStarted = true;
+    _play();
+  }
 
   @override
   void dispose() {
+    _spin.dispose();
     _reveal.dispose();
     super.dispose();
   }
 
+  void _play() {
+    _isSkipping = false;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _spin.value = 1;
+      _reveal.value = 1;
+      return;
+    }
+    final draw = context.read<ItemDrawController>();
+    _spin
+      ..duration = Duration(
+        milliseconds:
+            (draw.isFirst ? 2000 : 1300) + (draw.hasNearMiss ? 800 : 0),
+      )
+      ..forward(from: 0);
+  }
+
+  void _onSpinStatus(AnimationStatus status) {
+    if (!status.isCompleted || MediaQuery.disableAnimationsOf(context)) return;
+    HapticFeedback.heavyImpact();
+    _reveal.animateTo(
+      1,
+      duration: _isSkipping ? _skipDuration : _revealDuration,
+    );
+  }
+
+  /// Vai direto para o resultado.
+  void _skip() {
+    if (_spin.isAnimating) {
+      _isSkipping = true;
+      _spin.animateTo(1, duration: _skipDuration);
+    } else if (_reveal.isAnimating) {
+      _reveal.animateTo(1, duration: _skipDuration);
+    }
+  }
+
   Future<void> _drawAgain() async {
-    await _reveal.animateBack(0, duration: const Duration(milliseconds: 200));
-    if (mounted) context.read<ItemDrawController>().draw();
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      await _reveal.animateBack(0, duration: const Duration(milliseconds: 250));
+    }
+    if (!mounted) return;
+    context.read<ItemDrawController>().draw();
+    _play();
   }
 
   Future<void> _enjoy(Item item, List<String>? statusNames) async {
@@ -83,14 +145,19 @@ class _ItemDrawPageState extends State<ItemDrawPage>
           children: [
             _title(context),
             Expanded(
-              child: ItemDrawReel(
-                // Cada sorteio começa a volta de novo.
-                key: ObjectKey(draw.reel),
-                items: draw.reel,
-                winnerIndex: draw.winnerIndex,
-                duration: Duration(milliseconds: draw.isFirst ? 2000 : 1300),
-                reveal: _reveal,
-                onTap: () => _openItem(draw.winner),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _skip,
+                child: ItemDrawReel(
+                  // Cada sorteio começa a volta de novo.
+                  key: ObjectKey(draw.reel),
+                  items: draw.reel,
+                  winnerIndex: draw.winnerIndex,
+                  hasNearMiss: draw.hasNearMiss,
+                  spin: _spin,
+                  reveal: _reveal,
+                  onTap: () => _openItem(draw.winner),
+                ),
               ),
             ),
             _buttons(context, draw.winner),
@@ -138,41 +205,68 @@ class _ItemDrawPageState extends State<ItemDrawPage>
         .statusNames;
     final custom = ItemStatus.enjoying.customNameIn(names);
 
-    return AnimatedBuilder(
-      animation: _reveal,
-      builder: (context, child) => IgnorePointer(
-        ignoring: _reveal.value < 1,
-        child: Opacity(opacity: _reveal.value, child: child),
-      ),
-      child: Center(
-        heightFactor: 1,
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-          padding: EdgeInsets.fromLTRB(
-            AppSizes.xl,
-            AppSizes.lg,
-            AppSizes.xl,
-            MediaQuery.viewPaddingOf(context).bottom + AppSizes.xl,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: AppSizes.sm,
-            children: [
-              AppButton(
-                label: custom == null
-                    ? context.l10n.drawEnjoyNow
-                    : context.l10n.drawMarkAs(custom),
-                onPressed: () => _enjoy(winner, names),
+    return Center(
+      heightFactor: 1,
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
+        padding: EdgeInsets.fromLTRB(
+          AppSizes.xl,
+          AppSizes.lg,
+          AppSizes.xl,
+          MediaQuery.viewPaddingOf(context).bottom + AppSizes.xl,
+        ),
+        child: Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            _during(
+              _buttonsArrive.transform,
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSizes.sm,
+                children: [
+                  AppButton(
+                    label: custom == null
+                        ? context.l10n.drawEnjoyNow
+                        : context.l10n.drawMarkAs(custom),
+                    onPressed: () => _enjoy(winner, names),
+                  ),
+                  AppButton(
+                    label: context.l10n.drawAgain,
+                    outlined: true,
+                    onPressed: _drawAgain,
+                  ),
+                ],
               ),
+            ),
+            _during(
+              (reveal) => 1 - _skipLeaves.transform(reveal),
               AppButton(
-                label: context.l10n.drawAgain,
+                label: context.l10n.drawSkip,
                 outlined: true,
-                onPressed: _drawAgain,
+                onPressed: _skip,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  /// Só funciona, e só é lido em voz alta, quando está todo visível.
+  Widget _during(double Function(double reveal) opacityAt, Widget child) {
+    return AnimatedBuilder(
+      animation: _reveal,
+      builder: (context, child) {
+        final opacity = opacityAt(_reveal.value);
+        return IgnorePointer(
+          ignoring: opacity < 1,
+          child: ExcludeSemantics(
+            excluding: opacity < 1,
+            child: Opacity(opacity: opacity, child: child),
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

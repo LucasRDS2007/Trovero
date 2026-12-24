@@ -65,7 +65,8 @@ Regras dos itens:
   maiúsculas, com filtros por status, categoria e coleção.
 - "O que eu curto agora?" (`ItemDrawPage`) sorteia um item Na lista, da categoria, da coleção
   ou de tudo. O dado só aparece com dois ou mais. Todos têm a mesma chance, e nenhum repete
-  até passar por todos (`ItemDrawController`).
+  até passar por todos (`ItemDrawController`). A animação sempre pode ser pulada, pelo botão
+  Pular ou com um toque nas faixas.
 - Excluir uma categoria exclui os itens dela.
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
@@ -331,6 +332,8 @@ Para criar um novo:
 - `ItemReactionStone` e `ItemReactionPicker` (em `features/items`): pedra grande que muda de forma e faixa de facetas para arrastar.
 - `ItemReviewSheet` e `ItemReviewSection` (em `features/items`): painel "Como foi?" e o resumo dele nos detalhes.
 - `ItemDrawReel` (em `features/items`): roleta de faixas que para no item sorteado.
+- `ItemDrawWinner` (em `features/items`): o sorteado, uma faixa que se abre e mostra a foto grande, ou o ícone da categoria em uma pedra.
+- `GemBurstPainter` (em `features/items`): raios e brilhos dos momentos especiais, como a Joia rara e o sorteio.
 - `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
 - `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.

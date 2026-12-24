@@ -135,6 +135,7 @@
   "undo": "Undo",
   "draw": "Pick for me",
   "drawTitle": "What should I enjoy now?",
+  "drawSkip": "Skip",
   "drawEnjoyNow": "Enjoy it now",
   "drawMarkAs": "Mark as {status}",
   "drawAgain": "Pick another",

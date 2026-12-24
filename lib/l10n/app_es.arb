@@ -135,6 +135,7 @@
   "undo": "Deshacer",
   "draw": "Sortear",
   "drawTitle": "¿Qué disfruto ahora?",
+  "drawSkip": "Saltar",
   "drawEnjoyNow": "Disfrutarlo ahora",
   "drawMarkAs": "Marcar como {status}",
   "drawAgain": "Sortear otro",

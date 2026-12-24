@@ -43,6 +43,11 @@ class ItemDrawController extends ChangeNotifier {
   bool get isFirst => _isFirst;
   bool _isFirst = true;
 
+  /// A roleta quase para no anterior e escorrega para o sorteado. Nem sempre, para
+  /// continuar sendo surpresa.
+  bool get hasNearMiss => _hasNearMiss;
+  bool _hasNearMiss = true;
+
   void draw() {
     final previous = _reel.isEmpty ? null : winner;
     if (_bag.isEmpty) {
@@ -52,6 +57,7 @@ class ItemDrawController extends ChangeNotifier {
     }
     winner = _bag.removeLast();
     _isFirst = previous == null;
+    _hasNearMiss = _isFirst || _random.nextBool();
 
     // Do sorteado para trás, sem dois iguais seguidos.
     final passing = [winner];

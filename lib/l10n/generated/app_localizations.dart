@@ -814,6 +814,12 @@ abstract class AppLocalizations {
   /// **'O que eu curto agora?'**
   String get drawTitle;
 
+  /// Pula a animação do sorteio e mostra logo o resultado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get drawSkip;
+
   /// No description provided for @drawEnjoyNow.
   ///
   /// In pt, this message translates to:
