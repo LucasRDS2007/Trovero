@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -42,9 +43,9 @@ class ItemPage extends StatelessWidget {
     }
     if (!showHint || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        duration: Duration(seconds: 6),
-        content: Text('Dica: segure o item na lista para mudar mais rápido.'),
+      SnackBar(
+        duration: const Duration(seconds: 6),
+        content: Text(context.l10n.statusShortcutTip),
       ),
     );
   }
@@ -53,11 +54,11 @@ class ItemPage extends StatelessWidget {
     final controller = context.read<ItemsController>();
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: 'Excluir ${item.name}?',
+      title: context.l10n.deleteTitle(item.name),
       message: item.collectionIds.isEmpty
-          ? 'Não dá para desfazer.'
-          : 'Ele também vai sair das suas coleções. Não dá para desfazer.',
-      confirmLabel: 'Excluir item',
+          ? context.l10n.cannotUndo
+          : context.l10n.deleteItemInCollections,
+      confirmLabel: context.l10n.deleteItem,
     );
     if (!confirmed || !context.mounted) return;
     Navigator.pop(context);
@@ -77,10 +78,9 @@ class ItemPage extends StatelessWidget {
 
   Future<void> _openLink(BuildContext context, String link) async {
     final messenger = ScaffoldMessenger.of(context);
+    final failed = context.l10n.openLinkFailed;
     if (await ItemLink.open(link)) return;
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Não foi possível abrir esse link.')),
-    );
+    messenger.showSnackBar(SnackBar(content: Text(failed)));
   }
 
   @override
@@ -113,7 +113,9 @@ class ItemPage extends StatelessWidget {
               children: [
                 AppHeader(
                   title: current.name,
-                  subtitle: category?.name ?? current.withoutCategoryLabel,
+                  subtitle:
+                      category?.name ??
+                      current.withoutCategoryLabelIn(context.l10n),
                   isLoose: category == null,
                   color: color,
                   style: AppHeaderStyle.hero,
@@ -122,18 +124,18 @@ class ItemPage extends StatelessWidget {
                     (
                       icon: LucideIcons.image,
                       tooltip: current.photo == null
-                          ? 'Usar foto'
-                          : 'Mudar foto',
+                          ? context.l10n.usePhoto
+                          : context.l10n.changePhoto,
                       onPressed: () => _changePhoto(context, current, color),
                     ),
                     (
                       icon: LucideIcons.pencil,
-                      tooltip: 'Editar item',
+                      tooltip: context.l10n.editItem,
                       onPressed: () => ItemFormPage.edit(context, current),
                     ),
                     (
                       icon: LucideIcons.trash2,
-                      tooltip: 'Excluir item',
+                      tooltip: context.l10n.deleteItem,
                       onPressed: () => _delete(context, current),
                     ),
                   ],
@@ -190,22 +192,22 @@ class ItemPage extends StatelessWidget {
             statusNames: statusNames,
           ),
         if (item.description case final description?)
-          _section(context, 'Descrição', description, ink),
+          _section(context, context.l10n.description, description, ink),
         if (item.link case final link?)
           _action(
             context,
             icon: LucideIcons.externalLink,
-            label: 'Abrir ${ItemLink.siteOf(link)}',
+            label: context.l10n.openLink(ItemLink.siteOf(link)),
             ink: ink,
             onPressed: () => _openLink(context, link),
           ),
         if (item.notes case final notes?)
-          _section(context, 'Observações', notes, ink)
+          _section(context, context.l10n.notes, notes, ink)
         else
           _action(
             context,
             icon: LucideIcons.plus,
-            label: 'Adicionar observações',
+            label: context.l10n.addNotes,
             ink: ink,
             onPressed: () => ItemFormPage.edit(context, item),
           ),

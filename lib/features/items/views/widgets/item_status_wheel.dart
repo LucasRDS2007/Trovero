@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -214,7 +215,7 @@ class ItemStatusWheelState extends State<ItemStatusWheel>
     final scrim = AppColors.of(context).scrim;
     return Semantics(
       button: true,
-      label: 'Fechar',
+      label: context.l10n.close,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: close,
@@ -248,7 +249,7 @@ class ItemStatusWheelState extends State<ItemStatusWheel>
       container: true,
       button: true,
       selected: isCurrent,
-      label: status.nameIn(widget.names),
+      label: status.nameIn(context.l10n, widget.names),
       child: AnimatedScale(
         scale: isPointed ? _hoverScale : 1,
         duration: MediaQuery.disableAnimationsOf(context)
@@ -342,7 +343,7 @@ class ItemStatusWheelState extends State<ItemStatusWheel>
               child: Padding(
                 padding: padding,
                 child: Text(
-                  status.nameIn(widget.names),
+                  status.nameIn(context.l10n, widget.names),
                   // O espaço entre as pedras é fixo.
                   textScaler: MediaQuery.textScalerOf(
                     context,

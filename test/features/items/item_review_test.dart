@@ -18,6 +18,7 @@ import 'package:trovero/features/sync/models/cloud_row.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/utils.dart';
 
+import '../../l10n_pt.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -155,14 +156,16 @@ void main() {
         findsOneWidget,
       );
       for (final reaction in ItemReaction.values) {
-        if (find.text(reaction.label).evaluate().isNotEmpty) {
-          seen.add(reaction.label);
+        if (find.text(reaction.labelIn(l10nPt)).evaluate().isNotEmpty) {
+          seen.add(reaction.labelIn(l10nPt));
         }
       }
     }
     await gesture.up();
     await tester.pumpAndSettle();
-    expect(seen, [for (final reaction in ItemReaction.values) reaction.label]);
+    expect(seen, [
+      for (final reaction in ItemReaction.values) reaction.labelIn(l10nPt),
+    ]);
     await tap(tester, find.text('Salvar'));
     expect(duna().reaction, ItemReaction.loved);
   });

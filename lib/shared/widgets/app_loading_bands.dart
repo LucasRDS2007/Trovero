@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -22,7 +23,7 @@ class AppLoadingBands extends StatelessWidget {
     final colors = AppColors.of(context);
 
     return Semantics(
-      label: 'Carregando',
+      label: context.l10n.loading,
       liveRegion: true,
       child: Skeletonizer.zone(
         effect: _effect(context, colors),

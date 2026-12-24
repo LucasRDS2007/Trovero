@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/widgets.dart';
 import 'package:trovero/features/collections/controllers/collections_controller.dart';
 import 'package:trovero/features/collections/models/collection_summary.dart';
@@ -48,8 +49,8 @@ class CollectionFormController extends ChangeNotifier {
     notifyListeners();
   }
 
-  String? validateName(String? value) =>
-      (value ?? '').trim().isEmpty ? 'Dê um nome para a coleção.' : null;
+  String? validateName(AppLocalizations l10n, String? value) =>
+      (value ?? '').trim().isEmpty ? l10n.collectionNameRequired : null;
 
   /// Salva e devolve a coleção, ou `null` se falta algo.
   Future<ItemCollection?> save() async {

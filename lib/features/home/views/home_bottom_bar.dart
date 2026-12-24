@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -19,11 +20,12 @@ class HomeBottomBar extends StatelessWidget {
     top: Radius.circular(30),
   );
 
-  static (IconData, String) _describe(HomeTab tab) => switch (tab) {
-    HomeTab.categories => (LucideIcons.layoutGrid, 'Categorias'),
-    HomeTab.collections => (LucideIcons.layers, 'Coleções'),
-    HomeTab.profile => (LucideIcons.userRound, 'Perfil'),
-  };
+  static (IconData, String) _describe(AppLocalizations l10n, HomeTab tab) =>
+      switch (tab) {
+        HomeTab.categories => (LucideIcons.layoutGrid, l10n.categories),
+        HomeTab.collections => (LucideIcons.layers, l10n.collections),
+        HomeTab.profile => (LucideIcons.userRound, l10n.profile),
+      };
 
   void _open(BuildContext context, HomeTab tab) {
     context.read<HomeController>().select(tab);
@@ -72,7 +74,7 @@ class HomeBottomBar extends StatelessWidget {
 
   Widget _tab(BuildContext context, HomeTab tab, {required bool isSelected}) {
     final colors = AppColors.of(context);
-    final (icon, label) = _describe(tab);
+    final (icon, label) = _describe(context.l10n, tab);
 
     return Semantics(
       container: true,

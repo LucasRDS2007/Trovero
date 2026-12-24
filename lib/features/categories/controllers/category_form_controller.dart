@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' hide Category;
+import 'package:trovero/l10n/l10n.dart';
+
 import 'package:flutter/widgets.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category.dart';
@@ -17,7 +18,9 @@ class CategoryFormController extends ChangeNotifier {
           : CategoryColor.fromKey(_category.colorKey),
       statusNames = [
         for (final status in ItemStatus.defaults)
-          TextEditingController(text: _customName(_category, status)),
+          TextEditingController(
+            text: status.customNameIn(_category?.statusNames),
+          ),
       ] {
     // A prévia acompanha o nome digitado.
     name.addListener(notifyListeners);
@@ -52,43 +55,43 @@ class CategoryFormController extends ChangeNotifier {
     notifyListeners();
   }
 
-  String? validateName(String? value) =>
-      (value ?? '').trim().isEmpty ? 'Dê um nome para a categoria.' : null;
+  String? validateName(AppLocalizations l10n, String? value) =>
+      (value ?? '').trim().isEmpty ? l10n.categoryNameRequired : null;
 
   /// Os nomes que vão aparecer, com o padrão no lugar dos vazios.
-  List<String> get _effectiveStatusNames => [
+  List<String> _effectiveStatusNames(AppLocalizations l10n) => [
     for (final (index, status) in ItemStatus.defaults.indexed)
       switch (statusNames[index].text.trim()) {
-        '' => status.name,
+        '' => status.defaultNameIn(l10n),
         final custom => custom,
       },
   ];
 
-  String? validateStatusName(ItemStatus status) {
+  String? validateStatusName(AppLocalizations l10n, ItemStatus status) {
     final names = [
-      for (final name in _effectiveStatusNames) name.toLowerCase(),
+      for (final name in _effectiveStatusNames(l10n)) name.toLowerCase(),
     ];
     final name = names[ItemStatus.defaults.indexOf(status)];
     return names.where((other) => other == name).length > 1
-        ? 'Use um nome diferente para cada status.'
+        ? l10n.statusNamesRepeated
         : null;
   }
 
-  /// `null` se a pessoa não mudou nenhum nome.
-  List<String>? get _customStatusNames {
-    final names = _effectiveStatusNames;
-    final defaults = [for (final status in ItemStatus.defaults) status.name];
-    return listEquals(names, defaults) ? null : names;
-  }
-
-  /// O nome que a categoria dá a [status], se não for o padrão.
-  static String? _customName(Category? category, ItemStatus status) {
-    final name = status.nameIn(category?.statusNames);
-    return name == status.name ? null : name;
+  /// Só os nomes que a pessoa mudou; os outros ficam vazios e acompanham o idioma
+  /// do app. `null` se ela não mudou nenhum.
+  List<String>? _customStatusNames(AppLocalizations l10n) {
+    final names = [
+      for (final (index, status) in ItemStatus.defaults.indexed)
+        switch (statusNames[index].text.trim()) {
+          final name when name == status.defaultNameIn(l10n) => '',
+          final name => name,
+        },
+    ];
+    return names.every((name) => name.isEmpty) ? null : names;
   }
 
   /// Salva e devolve a categoria, ou `null` se falta algo.
-  Future<Category?> save() async {
+  Future<Category?> save(AppLocalizations l10n) async {
     if (_isSaving || !formKey.currentState!.validate()) return null;
     _isSaving = true;
 
@@ -97,13 +100,13 @@ class CategoryFormController extends ChangeNotifier {
           name: name.text,
           iconKey: _icon.key,
           colorKey: _color.key,
-          statusNames: _customStatusNames,
+          statusNames: _customStatusNames(l10n),
         ) ??
         Category.create(
           name: name.text,
           iconKey: _icon.key,
           colorKey: _color.key,
-          statusNames: _customStatusNames,
+          statusNames: _customStatusNames(l10n),
         );
     try {
       await _categories.save(category);

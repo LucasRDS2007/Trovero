@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -35,7 +36,7 @@ class AppConfirmDialog extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: AppColors.of(context).scrim,
-      barrierLabel: 'Fechar',
+      barrierLabel: context.l10n.close,
       builder: (_) => AppConfirmDialog._(
         title: title,
         message: message,
@@ -89,7 +90,7 @@ class AppConfirmDialog extends StatelessWidget {
                 shape: const StadiumBorder(),
                 textStyle: texts.labelLarge,
               ),
-              child: const Text('Cancelar'),
+              child: Text(context.l10n.cancel),
             ),
           ],
         ),

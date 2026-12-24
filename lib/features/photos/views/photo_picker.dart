@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -59,9 +60,9 @@ abstract final class PhotoPicker {
     } catch (_) {
       // A galeria falhou ou o arquivo não é uma imagem que o app abre.
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir essa foto.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.photoFailed)));
     }
   }
 
@@ -99,21 +100,21 @@ abstract final class PhotoPicker {
   static Future<_PhotoAction?> _askWhatToDo(BuildContext context) {
     return AppOptionsSheet.show(
       context,
-      options: const [
+      options: [
         AppSheetOption(
           value: _PhotoAction.adjust,
           icon: LucideIcons.crop,
-          label: 'Ajustar foto',
+          label: context.l10n.adjustPhoto,
         ),
         AppSheetOption(
           value: _PhotoAction.replace,
           icon: LucideIcons.image,
-          label: 'Trocar foto',
+          label: context.l10n.replacePhoto,
         ),
         AppSheetOption(
           value: _PhotoAction.remove,
           icon: LucideIcons.trash2,
-          label: 'Remover foto',
+          label: context.l10n.removePhoto,
           isDestructive: true,
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -17,11 +18,12 @@ import 'package:trovero/shared/widgets/app_segmented_picker.dart';
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
-  static const List<(ThemeMode, String, IconData)> _themes = [
-    (ThemeMode.system, 'Sistema', LucideIcons.smartphone),
-    (ThemeMode.light, 'Claro', LucideIcons.sun),
-    (ThemeMode.dark, 'Escuro', LucideIcons.moon),
-  ];
+  static List<(ThemeMode, String, IconData)> _themesIn(AppLocalizations l10n) =>
+      [
+        (ThemeMode.system, l10n.themeSystem, LucideIcons.smartphone),
+        (ThemeMode.light, l10n.themeLight, LucideIcons.sun),
+        (ThemeMode.dark, l10n.themeDark, LucideIcons.moon),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class ProfileView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AppPageTitle(title: 'Perfil'),
+          AppPageTitle(title: context.l10n.profile),
           Container(
             constraints: const BoxConstraints(
               maxWidth: AppSizes.maxContentWidth,
@@ -54,12 +56,13 @@ class ProfileView extends StatelessWidget {
     if (!context.mounted) return;
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: 'Sair da conta?',
+      title: context.l10n.signOutTitle,
       message: pending > 0
-          ? 'O que você mudou por último ainda não foi para a nuvem e vai se '
-                'perder. Para não perder, confira sua internet antes de sair.'
-          : 'Seus dados saem deste celular e voltam quando você entrar de novo.',
-      confirmLabel: pending > 0 ? 'Sair mesmo assim' : 'Sair',
+          ? context.l10n.signOutPendingMessage
+          : context.l10n.signOutMessage,
+      confirmLabel: pending > 0
+          ? context.l10n.signOutAnyway
+          : context.l10n.signOutConfirm,
     );
     if (!confirmed || !context.mounted) return;
 
@@ -78,7 +81,7 @@ class ProfileView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSizes.xs,
       children: [
-        _sectionTitle(context, 'Conta'),
+        _sectionTitle(context, context.l10n.account),
         if (account != null) ...[
           if (account.name.isNotEmpty)
             Text(account.name, style: texts.titleLarge),
@@ -87,7 +90,7 @@ class ProfileView extends StatelessWidget {
         const SyncStatusTile(),
         const SizedBox(height: AppSizes.xs),
         AppButton(
-          label: 'Sair da conta',
+          label: context.l10n.signOut,
           outlined: true,
           onPressed: () => _signOut(context),
         ),
@@ -114,12 +117,12 @@ class ProfileView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSizes.sm,
       children: [
-        _sectionTitle(context, 'Aparência'),
+        _sectionTitle(context, context.l10n.appearance),
         AppSegmentedPicker(
           selected: controller.mode,
           onSelected: controller.setMode,
           options: [
-            for (final (mode, label, icon) in _themes)
+            for (final (mode, label, icon) in _themesIn(context.l10n))
               (
                 value: mode,
                 label: label,

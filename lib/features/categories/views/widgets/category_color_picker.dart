@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -28,12 +29,12 @@ class CategoryColorPicker extends StatelessWidget {
           spacing: AppSizes.md,
           children: [
             Text(
-              'Cor',
+              context.l10n.categoryColor,
               style: texts.titleSmall!.copyWith(fontWeight: FontWeight.w600),
             ),
             Expanded(
               child: Text(
-                selected.label,
+                selected.labelIn(context.l10n),
                 textAlign: TextAlign.end,
                 style: texts.titleSmall!.copyWith(
                   color: AppColors.of(context).textSecondary,
@@ -67,7 +68,7 @@ class CategoryColorPicker extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
-      label: color.label,
+      label: color.labelIn(context.l10n),
       child: InkResponse(
         onTap: () => onSelected(color),
         radius: _swatchSize / 2,

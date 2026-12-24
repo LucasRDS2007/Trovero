@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -32,9 +33,9 @@ class CollectionPage extends StatelessWidget {
     final controller = context.read<CollectionsController>();
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: 'Excluir ${summary.collection.name}?',
-      message: summary.deleteMessage,
-      confirmLabel: 'Excluir coleção',
+      title: context.l10n.deleteTitle(summary.collection.name),
+      message: summary.deleteMessageIn(context.l10n),
+      confirmLabel: context.l10n.deleteCollection,
     );
     if (!confirmed || !context.mounted) return;
     Navigator.pop(context);
@@ -72,7 +73,7 @@ class CollectionPage extends StatelessWidget {
                         title: collection.name,
                         subtitle: [
                           ?collection.description,
-                          current.countLabel,
+                          context.l10n.itemCount(current.items.length),
                         ].join('\n'),
                         isLargeTitle: true,
                         color: colors.firstOrNull,
@@ -95,7 +96,7 @@ class CollectionPage extends StatelessWidget {
                         actions: [
                           (
                             icon: LucideIcons.pencil,
-                            tooltip: 'Editar coleção',
+                            tooltip: context.l10n.editCollection,
                             onPressed: () => Navigator.pushNamed(
                               context,
                               CollectionFormPage.route,
@@ -104,7 +105,7 @@ class CollectionPage extends StatelessWidget {
                           ),
                           (
                             icon: LucideIcons.trash2,
-                            tooltip: 'Excluir coleção',
+                            tooltip: context.l10n.deleteCollection,
                             onPressed: () => _delete(context, current),
                           ),
                         ],
@@ -118,7 +119,7 @@ class CollectionPage extends StatelessWidget {
                 ),
               ),
               AppFloatingButton(
-                label: 'Adicionar itens',
+                label: context.l10n.addItems,
                 onPressed: () => Navigator.pushNamed(
                   context,
                   AddItemsPage.route,
@@ -141,8 +142,7 @@ class CollectionPage extends StatelessWidget {
         AppFloatingButton.clearanceOf(context),
       ),
       child: Text(
-        'Nada por aqui ainda. Toque em Adicionar itens para escolher os '
-        'primeiros.',
+        context.l10n.collectionEmpty,
         style: Theme.of(context).textTheme.bodyMedium,
       ),
     );
@@ -200,7 +200,7 @@ class CollectionPage extends StatelessWidget {
       child: ItemBandContent(
         item: item,
         ink: colors.ink,
-        subtitle: categoryName ?? item.withoutCategoryLabel,
+        subtitle: categoryName ?? item.withoutCategoryLabelIn(context.l10n),
         statusNames: statusNames,
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -76,13 +77,13 @@ class SearchPage extends StatelessWidget {
               children: [
                 AppIconButton(
                   icon: LucideIcons.chevronLeft,
-                  tooltip: 'Voltar',
+                  tooltip: context.l10n.back,
                   onPressed: () => Navigator.maybePop(context),
                 ),
                 Expanded(
                   child: AppSearchField(
                     controller: controller.query,
-                    hint: 'Buscar nos seus itens',
+                    hint: context.l10n.searchYourItems,
                     autofocus: true,
                   ),
                 ),
@@ -111,7 +112,7 @@ class SearchPage extends StatelessWidget {
         children: [
           for (final status in ItemStatus.defaults)
             AppChip(
-              label: status.nameIn(statusNames),
+              label: status.nameIn(context.l10n, statusNames),
               icon: (color, size) =>
                   ItemStatusIcon(status: status, color: color, size: size),
               isSelected: controller.status == status,
@@ -165,8 +166,8 @@ class SearchPage extends StatelessWidget {
         liveRegion: true,
         child: Text(
           controller.hasItems
-              ? 'Nada encontrado. Tente outra palavra ou tire um filtro.'
-              : 'Você ainda não tem itens para buscar.',
+              ? context.l10n.searchNothingFound
+              : context.l10n.searchNoItems,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       ),

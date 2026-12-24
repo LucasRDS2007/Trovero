@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -83,7 +84,7 @@ class AppFormPage extends StatelessWidget {
         children: [
           AppIconButton(
             icon: LucideIcons.x,
-            tooltip: 'Fechar',
+            tooltip: context.l10n.close,
             onPressed: () => Navigator.maybePop(context),
           ),
           Expanded(

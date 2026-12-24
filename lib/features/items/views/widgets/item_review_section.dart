@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/items/models/item.dart';
@@ -6,7 +7,6 @@ import 'package:trovero/features/items/views/widgets/item_reaction_icon.dart';
 import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
-import 'package:trovero/shared/utils.dart';
 
 /// Reação, data e comentário nos detalhes de um item concluído. Tocar abre o
 /// painel para mudar.
@@ -67,7 +67,7 @@ class ItemReviewSection extends StatelessWidget {
                 spacing: 2,
                 children: [
                   Text(
-                    reaction?.label ?? 'Como foi?',
+                    reaction?.labelIn(context.l10n) ?? context.l10n.reviewTitle,
                     style: texts.headlineSmall!.copyWith(color: ink),
                   ),
                   if (item.review?.comment case final comment?)
@@ -80,8 +80,10 @@ class ItemReviewSection extends StatelessWidget {
                     ),
                   if (item.review?.doneOn case final date?)
                     Text(
-                      '${item.status.nameIn(statusNames)} em '
-                      '${Utils.data(date)}',
+                      context.l10n.doneOn(
+                        item.status.nameIn(context.l10n, statusNames),
+                        date,
+                      ),
                       style: small,
                     ),
                 ],

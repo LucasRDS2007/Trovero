@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -30,7 +31,7 @@ class CategoryIconPicker extends StatelessWidget {
       spacing: AppSizes.sm,
       children: [
         Text(
-          'Ícone',
+          context.l10n.categoryIcon,
           style: texts.titleSmall!.copyWith(fontWeight: FontWeight.w600),
         ),
         LayoutBuilder(
@@ -60,7 +61,7 @@ class CategoryIconPicker extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
-      label: icon.label,
+      label: icon.labelIn(context.l10n),
       child: Material(
         color: isSelected ? colors.primary : colors.surface,
         borderRadius: BorderRadius.circular(18),

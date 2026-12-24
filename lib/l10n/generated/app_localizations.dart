@@ -1,0 +1,1448 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('pt')];
+
+  /// No description provided for @cancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @close.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get close;
+
+  /// No description provided for @back.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get back;
+
+  /// No description provided for @save.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get save;
+
+  /// Lido pelo leitor de tela enquanto uma lista carrega.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando'**
+  String get loading;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Disponível em breve.'**
+  String get comingSoon;
+
+  /// Lido pelo leitor de tela.
+  ///
+  /// In pt, this message translates to:
+  /// **'Símbolo do Trovero'**
+  String get logoLabel;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar busca'**
+  String get clearSearch;
+
+  /// No description provided for @searchYourItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar nos seus itens'**
+  String get searchYourItems;
+
+  /// Rótulo do campo de nome: de pessoa, categoria, coleção ou item.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get nameLabel;
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição (opcional)'**
+  String get descriptionOptional;
+
+  /// Título da confirmação. name é o nome da categoria, coleção ou item.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir {name}?'**
+  String deleteTitle(String name);
+
+  /// No description provided for @cannotUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não dá para desfazer.'**
+  String get cannotUndo;
+
+  /// No description provided for @itemCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhum item} =1{1 item} other{{count} itens}}'**
+  String itemCount(int count);
+
+  /// Frase de boas-vindas da tela de entrar. Tom leve, com o tema de joias: adaptar, não traduzir ao pé da letra.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comece a lapidar seus interesses.'**
+  String get loginTagline;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'voce@email.com'**
+  String get emailHint;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua senha'**
+  String get passwordHint;
+
+  /// No description provided for @newPasswordHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelo menos {count} caracteres'**
+  String newPasswordHint(int count);
+
+  /// No description provided for @signIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get signIn;
+
+  /// No description provided for @signingIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrando...'**
+  String get signingIn;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar com Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @signUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get signUp;
+
+  /// No description provided for @signingUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criando conta...'**
+  String get signingUp;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esqueci minha senha'**
+  String get forgotPassword;
+
+  /// No description provided for @signUpTagline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo o que você quer, num lugar só'**
+  String get signUpTagline;
+
+  /// No description provided for @personNameHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como quer ser chamado'**
+  String get personNameHint;
+
+  /// Joias são os itens da pessoa. Tom leve, mas a informação vem primeiro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas joias ficam salvas na nuvem e também abrem sem internet.'**
+  String get signUpCloudNote;
+
+  /// No description provided for @personNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe seu nome.'**
+  String get personNameRequired;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe seu e-mail.'**
+  String get emailRequired;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o e-mail digitado.'**
+  String get emailInvalid;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe sua senha.'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use pelo menos {count} caracteres.'**
+  String passwordTooShort(int count);
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail ou senha incorretos.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authEmailInUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já existe uma conta com este e-mail.'**
+  String get authEmailInUse;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta senha é fácil de descobrir. Escolha outra.'**
+  String get authWeakPassword;
+
+  /// No description provided for @authEmailNotAccepted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível usar este e-mail.'**
+  String get authEmailNotAccepted;
+
+  /// No description provided for @authEmailDisabled.
+  ///
+  /// In pt, this message translates to:
+  /// **'O acesso por e-mail está desligado no momento.'**
+  String get authEmailDisabled;
+
+  /// No description provided for @authEmailNotConfirmed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirme seu e-mail antes de entrar.'**
+  String get authEmailNotConfirmed;
+
+  /// No description provided for @authTooManyAttempts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Muitas tentativas seguidas. Espere um pouco e tente de novo.'**
+  String get authTooManyAttempts;
+
+  /// No description provided for @authUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo deu errado. Tente de novo.'**
+  String get authUnknown;
+
+  /// No description provided for @authOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão. Confira sua internet e tente de novo.'**
+  String get authOffline;
+
+  /// No description provided for @authNeedsConfirmation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviamos um link para o seu e-mail. Confirme e depois entre.'**
+  String get authNeedsConfirmation;
+
+  /// No description provided for @categories.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categorias'**
+  String get categories;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova categoria'**
+  String get newCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar categoria'**
+  String get editCategory;
+
+  /// No description provided for @createCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar categoria'**
+  String get createCategory;
+
+  /// No description provided for @deleteCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir categoria'**
+  String get deleteCategory;
+
+  /// No description provided for @searchEverything.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar em tudo'**
+  String get searchEverything;
+
+  /// No description provided for @categoriesEmptyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie sua primeira categoria'**
+  String get categoriesEmptyTitle;
+
+  /// Tela vazia. Lapidar é cuidar dos interesses aos poucos, como uma pedra.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livros, filmes, lugares. Você escolhe o tema e lapida do seu jeito.'**
+  String get categoriesEmptyMessage;
+
+  /// Novo item é o botão: usar o mesmo nome de newItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada por aqui ainda. Toque em Novo item para começar a lapidar.'**
+  String get categoryEmpty;
+
+  /// No description provided for @categoryNameHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome'**
+  String get categoryNameHint;
+
+  /// No description provided for @categoryNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome para a categoria.'**
+  String get categoryNameRequired;
+
+  /// Na prévia da faixa, enquanto a pessoa não digitou o nome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get categoryNamePreview;
+
+  /// No description provided for @categoryIcon.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ícone'**
+  String get categoryIcon;
+
+  /// No description provided for @categoryColor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cor'**
+  String get categoryColor;
+
+  /// No description provided for @deleteCategoryMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Ela não tem itens. Não dá para desfazer.} =1{O item desta categoria também será excluído e vai sair das suas coleções. Não dá para desfazer.} other{Os {count} itens desta categoria também serão excluídos e vão sair das suas coleções. Não dá para desfazer.}}'**
+  String deleteCategoryMessage(int count);
+
+  /// No description provided for @deleteCategoryConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Excluir categoria} =1{Excluir categoria e item} other{Excluir categoria e itens}}'**
+  String deleteCategoryConfirm(int count);
+
+  /// No description provided for @changeOrder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar ordem'**
+  String get changeOrder;
+
+  /// No description provided for @orderBy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordenar por'**
+  String get orderBy;
+
+  /// No description provided for @orderByStatus.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get orderByStatus;
+
+  /// No description provided for @orderByRecent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais recentes'**
+  String get orderByRecent;
+
+  /// No description provided for @orderByName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get orderByName;
+
+  /// Embaixo do nome da categoria: o item que a pessoa está curtindo agora.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 item, curtindo {item}} other{{count} itens, curtindo {item}}}'**
+  String summaryEnjoying(int count, String item);
+
+  /// No description provided for @summaryAllOnList.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 item, na lista} other{{count} itens, todos na lista}}'**
+  String summaryAllOnList(int count);
+
+  /// No description provided for @summaryAllDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 item, concluído} other{{count} itens, tudo concluído}}'**
+  String summaryAllDone(int count);
+
+  /// No description provided for @summarySomeOnList.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, other{{count} itens, {onList} na lista}}'**
+  String summarySomeOnList(int count, int onList);
+
+  /// Com o nome de status criado pela pessoa, em minúsculas: 2 itens, lendo Duna.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 item, {status} {item}} other{{count} itens, {status} {item}}}'**
+  String summaryCustomEnjoying(int count, String status, String item);
+
+  /// Nome de status criado pela pessoa, em minúsculas: 1 item, quero ler.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 item, {status}'**
+  String summaryCustomSingle(String status);
+
+  /// No description provided for @summaryCustomAllOnList.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, other{{count} itens, todos em \"{status}\"}}'**
+  String summaryCustomAllOnList(int count, String status);
+
+  /// No description provided for @summaryCustomAllDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, other{{count} itens, tudo em \"{status}\"}}'**
+  String summaryCustomAllDone(int count, String status);
+
+  /// No description provided for @summaryCustomSomeOnList.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, other{{count} itens, {onList} em \"{status}\"}}'**
+  String summaryCustomSomeOnList(int count, int onList, String status);
+
+  /// No description provided for @colorAqua.
+  ///
+  /// In pt, this message translates to:
+  /// **'Água-marinha'**
+  String get colorAqua;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Safira'**
+  String get colorBlue;
+
+  /// No description provided for @colorIndigo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tanzanita'**
+  String get colorIndigo;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ametista'**
+  String get colorPurple;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quartzo-rosa'**
+  String get colorPink;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rubi'**
+  String get colorRed;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Coral'**
+  String get colorOrange;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Âmbar'**
+  String get colorYellow;
+
+  /// No description provided for @colorLime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Peridoto'**
+  String get colorLime;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esmeralda'**
+  String get colorGreen;
+
+  /// No description provided for @iconBook.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livro'**
+  String get iconBook;
+
+  /// No description provided for @iconMovie.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filme'**
+  String get iconMovie;
+
+  /// No description provided for @iconTv.
+  ///
+  /// In pt, this message translates to:
+  /// **'Série'**
+  String get iconTv;
+
+  /// No description provided for @iconMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Música'**
+  String get iconMusic;
+
+  /// No description provided for @iconGame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogo'**
+  String get iconGame;
+
+  /// No description provided for @iconRestaurant.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurante'**
+  String get iconRestaurant;
+
+  /// No description provided for @iconCoffee.
+  ///
+  /// In pt, this message translates to:
+  /// **'Café'**
+  String get iconCoffee;
+
+  /// No description provided for @iconTravel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Viagem'**
+  String get iconTravel;
+
+  /// No description provided for @iconPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto'**
+  String get iconPhoto;
+
+  /// No description provided for @iconCourse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curso'**
+  String get iconCourse;
+
+  /// No description provided for @iconWorkout.
+  ///
+  /// In pt, this message translates to:
+  /// **'Treino'**
+  String get iconWorkout;
+
+  /// No description provided for @iconShopping.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compras'**
+  String get iconShopping;
+
+  /// Status do item: a pessoa quer curtir, mas ainda não começou.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na lista'**
+  String get statusOnList;
+
+  /// Status do item em andamento: vendo, lendo, jogando. Não é a curtida das redes sociais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curtindo'**
+  String get statusEnjoying;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluído'**
+  String get statusDone;
+
+  /// No description provided for @statusTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get statusTitle;
+
+  /// No description provided for @statusSemantics.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status: {status}'**
+  String statusSemantics(String status);
+
+  /// O leitor de tela completa a frase: toque duas vezes para mudar o status.
+  ///
+  /// In pt, this message translates to:
+  /// **'mudar o status'**
+  String get changeStatusHint;
+
+  /// No description provided for @statusNamesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status (opcional)'**
+  String get statusNamesTitle;
+
+  /// No description provided for @statusNamesHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê outros nomes aos status desta categoria. Por exemplo: Quero ler, Lendo e Lido.'**
+  String get statusNamesHelp;
+
+  /// No description provided for @statusNameBefore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes de começar'**
+  String get statusNameBefore;
+
+  /// No description provided for @statusNameDuring.
+  ///
+  /// In pt, this message translates to:
+  /// **'Durante'**
+  String get statusNameDuring;
+
+  /// No description provided for @statusNameAfter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Depois de terminar'**
+  String get statusNameAfter;
+
+  /// No description provided for @statusNamesRepeated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Use um nome diferente para cada status.'**
+  String get statusNamesRepeated;
+
+  /// No description provided for @newItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo item'**
+  String get newItem;
+
+  /// No description provided for @newItemIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo item em {collection}'**
+  String newItemIn(String collection);
+
+  /// No description provided for @editItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar item'**
+  String get editItem;
+
+  /// No description provided for @saveItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar item'**
+  String get saveItem;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir item'**
+  String get deleteItem;
+
+  /// No description provided for @deleteItemInCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ele também vai sair das suas coleções. Não dá para desfazer.'**
+  String get deleteItemInCollections;
+
+  /// No description provided for @itemNameHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você quer descobrir?'**
+  String get itemNameHint;
+
+  /// No description provided for @itemNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome para o item.'**
+  String get itemNameRequired;
+
+  /// No description provided for @itemNamePreview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do item'**
+  String get itemNamePreview;
+
+  /// No description provided for @itemDescriptionHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quem indicou, por que quer ver'**
+  String get itemDescriptionHint;
+
+  /// No description provided for @linkOptional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Link (opcional)'**
+  String get linkOptional;
+
+  /// No description provided for @linkHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trailer, loja, receita'**
+  String get linkHint;
+
+  /// No description provided for @linkInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira o link. Exemplo: youtube.com'**
+  String get linkInvalid;
+
+  /// No description provided for @fetchingLink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscando título e foto...'**
+  String get fetchingLink;
+
+  /// site é o endereço, como youtube.com.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir {site}'**
+  String openLink(String site);
+
+  /// No description provided for @openLinkFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir esse link.'**
+  String get openLinkFailed;
+
+  /// No description provided for @notesOptional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Observações (opcional)'**
+  String get notesOptional;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você não quer esquecer'**
+  String get notesHint;
+
+  /// No description provided for @notes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Observações'**
+  String get notes;
+
+  /// No description provided for @addNotes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar observações'**
+  String get addNotes;
+
+  /// No description provided for @description.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get description;
+
+  /// No description provided for @category.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get category;
+
+  /// Botão ao lado das categorias, para criar outra.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova'**
+  String get newCategoryShort;
+
+  /// No description provided for @categoryRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha uma categoria.'**
+  String get categoryRequired;
+
+  /// No description provided for @withoutCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem categoria'**
+  String get withoutCategory;
+
+  /// No lugar da categoria, em item que não tem uma.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só em coleção'**
+  String get onlyInCollection;
+
+  /// No description provided for @onlyInCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só em coleções'**
+  String get onlyInCollections;
+
+  /// No description provided for @onlyInThisCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só nesta coleção'**
+  String get onlyInThisCollection;
+
+  /// No description provided for @onlyInNamedCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só em {collection}'**
+  String onlyInNamedCollection(String collection);
+
+  /// No description provided for @statusShortcutTip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dica: segure o item na lista para mudar mais rápido.'**
+  String get statusShortcutTip;
+
+  /// O que a pessoa achou do item que acabou de concluir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como foi?'**
+  String get reviewTitle;
+
+  /// A pessoa arrasta por cinco pedras, da rocha bruta ao diamante.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste para lapidar'**
+  String get reviewPrompt;
+
+  /// Reação 1 de 5. O desenho é uma rocha rachada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detestei'**
+  String get reactionHated;
+
+  /// Reação 2 de 5. O desenho é uma rocha com um cristal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não curti'**
+  String get reactionDisliked;
+
+  /// Reação 3 de 5. O desenho é um cristal solto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ok'**
+  String get reactionOk;
+
+  /// Reação 4 de 5. O desenho é uma gema lapidada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gostei'**
+  String get reactionLiked;
+
+  /// Reação 5 de 5, a melhor. O desenho é um diamante com brilhos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Joia rara'**
+  String get reactionLoved;
+
+  /// No description provided for @commentOptional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comentário (opcional)'**
+  String get commentOptional;
+
+  /// No description provided for @commentHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você achou'**
+  String get commentHint;
+
+  /// status pode ser o nome criado pela pessoa: Assistido em 23/12/2026.
+  ///
+  /// In pt, this message translates to:
+  /// **'{status} em {date}'**
+  String doneOn(String status, DateTime date);
+
+  /// No description provided for @doneOnQuestion.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quando foi?'**
+  String get doneOnQuestion;
+
+  /// No description provided for @addDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar data'**
+  String get addDate;
+
+  /// No description provided for @removeDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tirar data'**
+  String get removeDate;
+
+  /// No description provided for @usePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar foto'**
+  String get usePhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar foto'**
+  String get changePhoto;
+
+  /// No description provided for @adjustPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar foto'**
+  String get adjustPhoto;
+
+  /// No description provided for @replacePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar foto'**
+  String get replacePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover foto'**
+  String get removePhoto;
+
+  /// No description provided for @photo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto'**
+  String get photo;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir essa foto.'**
+  String get photoFailed;
+
+  /// No description provided for @photoCropHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste a foto e use dois dedos para aproximar.'**
+  String get photoCropHelp;
+
+  /// Título da prévia: como a foto aparece na lista de itens. Não é o status.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na lista'**
+  String get photoInList;
+
+  /// Lido pelo leitor de tela.
+  ///
+  /// In pt, this message translates to:
+  /// **'Zoom de {percent}%'**
+  String zoomPercent(int percent);
+
+  /// No description provided for @collections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Coleções'**
+  String get collections;
+
+  /// No description provided for @newCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova coleção'**
+  String get newCollection;
+
+  /// No description provided for @editCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar coleção'**
+  String get editCollection;
+
+  /// No description provided for @createCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar coleção'**
+  String get createCollection;
+
+  /// No description provided for @deleteCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir coleção'**
+  String get deleteCollection;
+
+  /// No description provided for @collectionsEmptyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie sua primeira coleção'**
+  String get collectionsEmptyTitle;
+
+  /// Tela vazia. O brilho lembra o tema de joias, com leveza.
+  ///
+  /// In pt, this message translates to:
+  /// **'Férias, noite com a galera. Itens de categorias diferentes também brilham juntos.'**
+  String get collectionsEmptyMessage;
+
+  /// Adicionar itens é o botão: usar o mesmo nome de addItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada por aqui ainda. Toque em Adicionar itens para escolher os primeiros.'**
+  String get collectionEmpty;
+
+  /// No description provided for @searchCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar coleção'**
+  String get searchCollections;
+
+  /// No description provided for @closeSearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar busca'**
+  String get closeSearch;
+
+  /// No description provided for @searchCollectionsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar nas suas coleções'**
+  String get searchCollectionsHint;
+
+  /// No description provided for @noCollectionFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma coleção encontrada. Tente outra palavra.'**
+  String get noCollectionFound;
+
+  /// No description provided for @collectionNameHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Férias, noite com a galera'**
+  String get collectionNameHint;
+
+  /// No description provided for @collectionNameRequired.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome para a coleção.'**
+  String get collectionNameRequired;
+
+  /// No description provided for @collectionNamePreview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da coleção'**
+  String get collectionNamePreview;
+
+  /// No description provided for @collectionDescriptionHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para que serve esta coleção'**
+  String get collectionDescriptionHint;
+
+  /// No description provided for @useCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar foto na capa'**
+  String get useCover;
+
+  /// No description provided for @changeCover.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar capa'**
+  String get changeCover;
+
+  /// No description provided for @addItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar itens'**
+  String get addItems;
+
+  /// No description provided for @addTo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar a {collection}'**
+  String addTo(String collection);
+
+  /// No description provided for @addItemsCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Escolha os itens} =1{Adicionar 1 item} other{Adicionar {count} itens}}'**
+  String addItemsCount(int count);
+
+  /// No description provided for @createNewItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar um item novo'**
+  String get createNewItem;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada encontrado. Tente outra palavra.'**
+  String get nothingFound;
+
+  /// No description provided for @noItemsToAdd.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não há outros itens para adicionar.'**
+  String get noItemsToAdd;
+
+  /// No description provided for @whichCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em quais coleções?'**
+  String get whichCollections;
+
+  /// No description provided for @addToCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar a uma coleção'**
+  String get addToCollection;
+
+  /// No description provided for @changeCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar coleções'**
+  String get changeCollections;
+
+  /// No description provided for @onlyExistsIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ele só existe em {collection}'**
+  String onlyExistsIn(String collection);
+
+  /// No description provided for @whichCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para qual categoria ele vai?'**
+  String get whichCategory;
+
+  /// No description provided for @collectionDeletesOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'“{item}” só existe aqui e será excluído junto.'**
+  String collectionDeletesOne(String item);
+
+  /// No description provided for @collectionDeletesMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, other{{count} itens só existem aqui e serão excluídos junto.}}'**
+  String collectionDeletesMany(int count);
+
+  /// No description provided for @collectionKeepsInApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{O item dela continua no app.} other{Os {count} itens dela continuam no app.}}'**
+  String collectionKeepsInApp(int count);
+
+  /// No description provided for @collectionKeepsInCategories.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{O item dela continua na categoria dele.} other{Os {count} itens dela continuam nas categorias deles.}}'**
+  String collectionKeepsInCategories(int count);
+
+  /// No description provided for @collectionKeepsOthersInApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{O outro item continua no app.} other{Os outros {count} itens continuam no app.}}'**
+  String collectionKeepsOthersInApp(int count);
+
+  /// No description provided for @collectionKeepsOthersInCategories.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{O outro item continua na categoria dele.} other{Os outros {count} itens continuam nas categorias deles.}}'**
+  String collectionKeepsOthersInCategories(int count);
+
+  /// No description provided for @searchNothingFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada encontrado. Tente outra palavra ou tire um filtro.'**
+  String get searchNothingFound;
+
+  /// No description provided for @searchNoItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não tem itens para buscar.'**
+  String get searchNoItems;
+
+  /// No description provided for @profile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil'**
+  String get profile;
+
+  /// No description provided for @account.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta'**
+  String get account;
+
+  /// No description provided for @appearance.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência'**
+  String get appearance;
+
+  /// O app segue o tema do celular.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sistema'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escuro'**
+  String get themeDark;
+
+  /// No description provided for @signOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da conta'**
+  String get signOut;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da conta?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seus dados saem deste celular e voltam quando você entrar de novo.'**
+  String get signOutMessage;
+
+  /// No description provided for @signOutPendingMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você mudou por último ainda não foi para a nuvem e vai se perder. Para não perder, confira sua internet antes de sair.'**
+  String get signOutPendingMessage;
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get signOutConfirm;
+
+  /// No description provided for @signOutAnyway.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair mesmo assim'**
+  String get signOutAnyway;
+
+  /// No description provided for @syncing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando...'**
+  String get syncing;
+
+  /// No description provided for @allSynced.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo salvo na nuvem'**
+  String get allSynced;
+
+  /// No description provided for @savedToCloud.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvo na nuvem'**
+  String get savedToCloud;
+
+  /// No description provided for @syncRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar agora'**
+  String get syncRetry;
+
+  /// No description provided for @cloudOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão com a nuvem'**
+  String get cloudOffline;
+
+  /// No description provided for @pendingChanges.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 alteração ainda não foi para a nuvem} other{{count} alterações ainda não foram para a nuvem}}'**
+  String pendingChanges(int count);
+
+  /// No description provided for @offlineNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão. Reconecte para sincronizar.'**
+  String get offlineNotice;
+
+  /// No description provided for @cloudUnreachableNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'A nuvem não respondeu. Vamos tentar de novo.'**
+  String get cloudUnreachableNotice;
+
+  /// No description provided for @firstLoadFailedTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para buscar suas coisas'**
+  String get firstLoadFailedTitle;
+
+  /// No description provided for @firstLoadFailedMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confira sua internet e toque para tentar de novo.'**
+  String get firstLoadFailedMessage;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'pt':
+      return AppLocalizationsPt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

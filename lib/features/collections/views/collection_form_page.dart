@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -6,7 +7,7 @@ import 'package:trovero/features/collections/controllers/collection_form_control
 import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
-import 'package:trovero/shared/utils.dart';
+
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_band_content.dart';
 import 'package:trovero/shared/widgets/app_form_page.dart';
@@ -31,8 +32,12 @@ class CollectionFormPage extends StatelessWidget {
     final controller = context.watch<CollectionFormController>();
 
     return AppFormPage(
-      title: controller.isEditing ? 'Editar coleção' : 'Nova coleção',
-      submitLabel: controller.isEditing ? 'Salvar' : 'Criar coleção',
+      title: controller.isEditing
+          ? context.l10n.editCollection
+          : context.l10n.newCollection,
+      submitLabel: controller.isEditing
+          ? context.l10n.save
+          : context.l10n.createCollection,
       onSubmit: () => _save(context),
       preview: _preview(context, controller),
       child: Form(
@@ -43,16 +48,17 @@ class CollectionFormPage extends StatelessWidget {
           spacing: AppSizes.lg,
           children: [
             AppTextField(
-              label: 'Nome',
-              hint: 'Férias, noite com a galera',
+              label: context.l10n.nameLabel,
+              hint: context.l10n.collectionNameHint,
               controller: controller.name,
-              validator: controller.validateName,
+              validator: (value) =>
+                  controller.validateName(context.l10n, value),
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
             ),
             AppTextField(
-              label: 'Descrição (opcional)',
-              hint: 'Para que serve esta coleção',
+              label: context.l10n.descriptionOptional,
+              hint: context.l10n.collectionDescriptionHint,
               controller: controller.description,
               textCapitalization: TextCapitalization.sentences,
               maxLines: 3,
@@ -73,7 +79,7 @@ class CollectionFormPage extends StatelessWidget {
     final photo = controller.photo;
     final hasCover = photo != null || mainColors.length > 1;
     final name = controller.name.text.trim();
-    final title = name.isEmpty ? 'Nome da coleção' : name;
+    final title = name.isEmpty ? context.l10n.collectionNamePreview : name;
 
     return Stack(
       alignment: Alignment.centerRight,
@@ -98,7 +104,7 @@ class CollectionFormPage extends StatelessWidget {
               child: AppBandContent(
                 icon: LucideIcons.layers,
                 title: title,
-                subtitle: Utils.contarItens(controller.itemCount),
+                subtitle: context.l10n.itemCount(controller.itemCount),
                 ink: colors.ink,
                 titleLines: 2,
               ),
@@ -109,7 +115,9 @@ class CollectionFormPage extends StatelessWidget {
           padding: const EdgeInsets.only(right: AppSizes.xl),
           child: AppIconButton(
             icon: LucideIcons.image,
-            tooltip: photo == null ? 'Usar foto na capa' : 'Mudar capa',
+            tooltip: photo == null
+                ? context.l10n.useCover
+                : context.l10n.changeCover,
             color: colors.ink,
             background: colors.base,
             onPressed: () => PhotoPicker.show(

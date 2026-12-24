@@ -1,6 +1,7 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'package:provider/provider.dart';
 import 'package:trovero/app_routes.dart';
 import 'package:trovero/features/auth/models/auth_repository.dart';
@@ -89,10 +90,9 @@ class MainApp extends StatelessWidget {
         return MaterialApp(
           title: 'Trovero',
           debugShowCheckedModeBanner: false,
-          // Textos do próprio Flutter, como o calendário e o menu de copiar.
-          locale: const Locale('pt', 'BR'),
-          supportedLocales: const [Locale('pt', 'BR')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          // Os textos do app e os do próprio Flutter, como o calendário.
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: context.watch<ThemeController>().mode,

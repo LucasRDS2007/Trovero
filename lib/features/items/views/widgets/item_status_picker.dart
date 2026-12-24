@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
@@ -35,7 +36,7 @@ class ItemStatusPicker extends StatelessWidget {
         for (final status in ItemStatus.defaults)
           (
             value: status,
-            label: status.nameIn(names),
+            label: status.nameIn(context.l10n, names),
             icon: (color, size) =>
                 ItemStatusIcon(status: status, color: color, size: size),
           ),

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -12,7 +13,7 @@ import 'package:trovero/features/items/views/widgets/item_reaction_stone.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
-import 'package:trovero/shared/utils.dart';
+
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
@@ -32,7 +33,7 @@ class ItemReviewSheet extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         barrierColor: AppColors.of(context).scrim,
-        barrierLabel: 'Fechar',
+        barrierLabel: context.l10n.close,
         isScrollControlled: true,
         useSafeArea: true,
         constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
@@ -64,7 +65,7 @@ class ItemReviewSheet extends StatelessWidget {
       initialDate: controller.doneOn ?? today,
       firstDate: DateTime(1900),
       lastDate: today,
-      helpText: 'Quando foi?',
+      helpText: context.l10n.doneOnQuestion,
     );
     if (date != null && context.mounted) controller.selectDate(date);
   }
@@ -101,7 +102,7 @@ class ItemReviewSheet extends StatelessWidget {
                   Semantics(
                     header: true,
                     child: Text(
-                      'Como foi?',
+                      context.l10n.reviewTitle,
                       style: texts.headlineSmall!.copyWith(color: ink),
                     ),
                   ),
@@ -124,7 +125,8 @@ class ItemReviewSheet extends StatelessWidget {
             Semantics(
               liveRegion: true,
               child: Text(
-                controller.reaction?.label ?? 'Arraste para lapidar',
+                controller.reaction?.labelIn(context.l10n) ??
+                    context.l10n.reviewPrompt,
                 textAlign: TextAlign.center,
                 style: controller.reaction == null
                     ? texts.titleMedium!.copyWith(color: ink)
@@ -138,8 +140,8 @@ class ItemReviewSheet extends StatelessWidget {
               background: band.base,
             ),
             AppTextField(
-              label: 'Comentário (opcional)',
-              hint: 'O que você achou',
+              label: context.l10n.commentOptional,
+              hint: context.l10n.commentHint,
               controller: controller.comment,
               textCapitalization: TextCapitalization.sentences,
               maxLines: 4,
@@ -149,10 +151,10 @@ class ItemReviewSheet extends StatelessWidget {
               context,
               controller,
               ink,
-              ItemStatus.done.nameIn(category?.statusNames),
+              ItemStatus.done.nameIn(context.l10n, category?.statusNames),
             ),
             AppButton(
-              label: 'Salvar',
+              label: context.l10n.save,
               color: ink,
               onColor: band.base,
               onPressed: () => _save(context),
@@ -188,14 +190,14 @@ class ItemReviewSheet extends StatelessWidget {
             icon: const Icon(LucideIcons.calendar, size: 18),
             label: Text(
               date == null
-                  ? 'Adicionar data'
-                  : '$doneName em ${Utils.data(date)}',
+                  ? context.l10n.addDate
+                  : context.l10n.doneOn(doneName, date),
             ),
           ),
         ),
         if (date != null)
           IconButton(
-            tooltip: 'Tirar data',
+            tooltip: context.l10n.removeDate,
             onPressed: () => controller.selectDate(null),
             icon: Icon(LucideIcons.x, size: 18, color: ink),
           ),

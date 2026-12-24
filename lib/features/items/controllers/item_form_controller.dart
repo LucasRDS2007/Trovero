@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -85,15 +86,14 @@ class ItemFormController extends ChangeNotifier {
   bool get _needsCategory => _categoryId == null && !canSkipCategory;
 
   /// Texto da opção de ficar sem categoria, se ela existir.
-  String? get withoutCategoryLabel => !canSkipCategory
+  String? withoutCategoryLabelIn(AppLocalizations l10n) => !canSkipCategory
       ? null
       : collection == null
-      ? 'Só em coleção'
-      : 'Só em ${collection!.name}';
+      ? l10n.onlyInCollection
+      : l10n.onlyInNamedCollection(collection!.name);
 
   /// Aparece depois da primeira tentativa de salvar.
-  String? get categoryError =>
-      _submitted && _needsCategory ? 'Escolha uma categoria.' : null;
+  bool get isMissingCategory => _submitted && _needsCategory;
 
   /// Completa o item com o que a página do link publica, sem mexer no que a pessoa
   /// já mudou. O título da página costuma ser melhor que o enviado pelo outro app.
@@ -140,14 +140,14 @@ class ItemFormController extends ChangeNotifier {
     notifyListeners();
   }
 
-  String? validateName(String? value) =>
-      (value ?? '').trim().isEmpty ? 'Dê um nome para o item.' : null;
+  String? validateName(AppLocalizations l10n, String? value) =>
+      (value ?? '').trim().isEmpty ? l10n.itemNameRequired : null;
 
-  String? validateLink(String? value) {
+  String? validateLink(AppLocalizations l10n, String? value) {
     final text = (value ?? '').trim();
     return text.isEmpty || ItemLink.parse(text) != null
         ? null
-        : 'Confira o link. Exemplo: youtube.com';
+        : l10n.linkInvalid;
   }
 
   /// O item salvo, se ele virou Concluído agora.

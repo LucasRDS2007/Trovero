@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -25,8 +26,6 @@ import 'package:trovero/shared/widgets/app_page_title.dart';
 class CategoriesView extends StatelessWidget {
   const CategoriesView({super.key});
 
-  static const String _title = 'Categorias';
-
   void _create(BuildContext context) =>
       Navigator.pushNamed(context, CategoryFormPage.route);
 
@@ -36,7 +35,7 @@ class CategoriesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (context.watch<SyncController>().isFirstLoad) {
-      return const FirstLoadView(title: _title);
+      return FirstLoadView(title: context.l10n.categories);
     }
     final summaries = context.watch<CategoriesController>().summaries;
 
@@ -55,11 +54,10 @@ class CategoriesView extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
-          const AppPageTitle(title: _title),
+          AppPageTitle(title: context.l10n.categories),
           AppInviteBand(
-            title: 'Crie sua primeira categoria',
-            message:
-                'Livros, filmes, lugares. Você escolhe o tema e lapida do seu jeito.',
+            title: context.l10n.categoriesEmptyTitle,
+            message: context.l10n.categoriesEmptyMessage,
             onTap: () => _create(context),
           ),
           AppGhostBands(
@@ -81,17 +79,17 @@ class CategoriesView extends StatelessWidget {
             child: Column(
               children: [
                 AppPageTitle(
-                  title: _title,
+                  title: context.l10n.categories,
                   actions: [
                     AppIconButton(
                       icon: LucideIcons.search,
-                      tooltip: 'Buscar em tudo',
+                      tooltip: context.l10n.searchEverything,
                       onPressed: () =>
                           Navigator.pushNamed(context, SearchPage.route),
                     ),
                     AppIconButton(
                       icon: LucideIcons.plus,
-                      tooltip: 'Nova categoria',
+                      tooltip: context.l10n.newCategory,
                       onPressed: () => _create(context),
                     ),
                   ],
@@ -108,7 +106,7 @@ class CategoriesView extends StatelessWidget {
           ),
         ),
         AppFloatingButton(
-          label: 'Novo item',
+          label: context.l10n.newItem,
           onPressed: () => ItemFormPage.create(
             context,
             categoryId: context.read<CategoriesController>().onlyCategoryId,
@@ -127,7 +125,7 @@ class CategoriesView extends StatelessWidget {
       child: AppBandContent(
         icon: CategoryIcon.fromKey(summary.category.iconKey).data,
         title: summary.category.name,
-        subtitle: summary.description,
+        subtitle: summary.descriptionIn(context.l10n),
         ink: color.ink,
       ),
     );

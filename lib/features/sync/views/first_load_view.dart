@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -23,8 +24,8 @@ class FirstLoadView extends StatelessWidget {
           AppPageTitle(title: title),
           if (controller.status == SyncStatus.waiting)
             AppInviteBand(
-              title: 'Não deu para buscar suas coisas',
-              message: 'Confira sua internet e toque para tentar de novo.',
+              title: context.l10n.firstLoadFailedTitle,
+              message: context.l10n.firstLoadFailedMessage,
               icon: LucideIcons.refreshCw,
               closed: true,
               onTap: controller.sync,

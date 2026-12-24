@@ -46,7 +46,7 @@ class Category extends SyncRecord<Category> {
   final String colorKey;
 
   /// Nomes dos três status nesta categoria, na ordem de `ItemStatus.defaults`.
-  /// Com `null`, são os nomes padrão.
+  /// Um nome vazio, ou a lista `null`, vale o padrão.
   final List<String>? statusNames;
 
   /// Cópia com os dados do formulário.

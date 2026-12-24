@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 
@@ -11,7 +12,7 @@ class AppLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       image: true,
-      label: 'Símbolo do Trovero',
+      label: context.l10n.logoLabel,
       child: CustomPaint(
         size: Size.square(size),
         painter: _LogoPainter(AppColors.of(context)),

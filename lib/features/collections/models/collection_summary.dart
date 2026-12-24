@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/theme/category_color.dart';
-import 'package:trovero/shared/utils.dart';
 
 /// Uma coleção com os itens dela.
 class CollectionSummary {
@@ -15,8 +15,6 @@ class CollectionSummary {
   final List<Item> items;
 
   static const int _maxColors = 3;
-
-  String get countLabel => Utils.contarItens(items.length);
 
   /// As cores que mais aparecem nos itens, da principal para as outras. Vazia se
   /// não há itens; `null` é a cor dos que não têm categoria.
@@ -45,29 +43,24 @@ class CollectionSummary {
       items.where((item) => item.isOnlyInOneCollection).toList();
 
   /// O que acontece com os itens se a coleção for excluída.
-  String get deleteMessage {
+  String deleteMessageIn(AppLocalizations l10n) {
     final deleted = onlyHere;
     final kept = items.where((item) => !item.isOnlyInOneCollection).toList();
-    final where = kept.any((item) => item.categoryId == null)
-        ? 'no app'
-        : kept.length == 1
-        ? 'na categoria dele'
-        : 'nas categorias deles';
+    final hasLoose = kept.any((item) => item.categoryId == null);
+    final keptMessage = switch ((others: deleted.isNotEmpty, hasLoose)) {
+      (others: false, true) => l10n.collectionKeepsInApp,
+      (others: false, false) => l10n.collectionKeepsInCategories,
+      (others: true, true) => l10n.collectionKeepsOthersInApp,
+      (others: true, false) => l10n.collectionKeepsOthersInCategories,
+    };
 
     return [
       if (deleted.length == 1)
-        '“${deleted.single.name}” só existe aqui e será excluído junto.'
+        l10n.collectionDeletesOne(deleted.single.name)
       else if (deleted.length > 1)
-        '${deleted.length} itens só existem aqui e serão excluídos junto.',
-      if (kept.length == 1)
-        deleted.isEmpty
-            ? 'O item dela continua $where.'
-            : 'O outro item continua $where.'
-      else if (kept.length > 1)
-        deleted.isEmpty
-            ? 'Os ${kept.length} itens dela continuam $where.'
-            : 'Os outros ${kept.length} itens continuam $where.',
-      'Não dá para desfazer.',
+        l10n.collectionDeletesMany(deleted.length),
+      if (kept.isNotEmpty) keptMessage(kept.length),
+      l10n.cannotUndo,
     ].join(' ');
   }
 }

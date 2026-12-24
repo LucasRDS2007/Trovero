@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -26,8 +27,6 @@ import 'package:trovero/shared/widgets/app_search_field.dart';
 class CollectionsView extends StatelessWidget {
   const CollectionsView({super.key});
 
-  static const String _title = 'Coleções';
-
   /// A capa ocupa parte da faixa, então o nome pode precisar de duas linhas.
   static const int _titleLines = 2;
 
@@ -43,7 +42,7 @@ class CollectionsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (context.watch<SyncController>().isFirstLoad) {
-      return const FirstLoadView(title: _title);
+      return FirstLoadView(title: context.l10n.collections);
     }
     final isEmpty = context.watch<CollectionsController>().summaries.isEmpty;
 
@@ -60,12 +59,10 @@ class CollectionsView extends StatelessWidget {
   Widget _empty(BuildContext context, double height) {
     return Column(
       children: [
-        const AppPageTitle(title: _title),
+        AppPageTitle(title: context.l10n.collections),
         AppInviteBand(
-          title: 'Crie sua primeira coleção',
-          message:
-              'Férias, noite com a galera. Itens de categorias diferentes '
-              'também brilham juntos.',
+          title: context.l10n.collectionsEmptyTitle,
+          message: context.l10n.collectionsEmptyMessage,
           onTap: () => _create(context),
         ),
         AppGhostBands(
@@ -86,16 +83,18 @@ class CollectionsView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AppPageTitle(
-          title: _title,
+          title: context.l10n.collections,
           actions: [
             AppIconButton(
               icon: search.isOpen ? LucideIcons.searchX : LucideIcons.search,
-              tooltip: search.isOpen ? 'Fechar busca' : 'Buscar coleção',
+              tooltip: search.isOpen
+                  ? context.l10n.closeSearch
+                  : context.l10n.searchCollections,
               onPressed: search.toggle,
             ),
             AppIconButton(
               icon: LucideIcons.plus,
-              tooltip: 'Nova coleção',
+              tooltip: context.l10n.newCollection,
               onPressed: () => _create(context),
             ),
           ],
@@ -110,7 +109,7 @@ class CollectionsView extends StatelessWidget {
             ),
             child: AppSearchField(
               controller: search.query,
-              hint: 'Buscar nas suas coleções',
+              hint: context.l10n.searchCollectionsHint,
               autofocus: true,
             ),
           ),
@@ -118,7 +117,7 @@ class CollectionsView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSizes.xl),
             child: Text(
-              'Nenhuma coleção encontrada. Tente outra palavra.',
+              context.l10n.noCollectionFound,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           )
@@ -160,7 +159,7 @@ class CollectionsView extends StatelessWidget {
           child: AppBandContent(
             icon: LucideIcons.layers,
             title: summary.collection.name,
-            subtitle: summary.countLabel,
+            subtitle: context.l10n.itemCount(summary.items.length),
             ink: colors.ink,
             titleLines: _titleLines,
           ),

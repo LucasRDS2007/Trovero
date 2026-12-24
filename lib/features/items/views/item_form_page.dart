@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -82,11 +83,11 @@ class ItemFormPage extends StatelessWidget {
 
     return AppFormPage(
       title: switch (controller.collection) {
-        _ when controller.isEditing => 'Editar item',
-        null => 'Novo item',
-        final collection => 'Novo item em ${collection.name}',
+        _ when controller.isEditing => context.l10n.editItem,
+        null => context.l10n.newItem,
+        final collection => context.l10n.newItemIn(collection.name),
       },
-      submitLabel: 'Salvar item',
+      submitLabel: context.l10n.saveItem,
       onSubmit: () => _save(context),
       preview: _preview(
         context,
@@ -101,10 +102,11 @@ class ItemFormPage extends StatelessWidget {
           spacing: AppSizes.lg,
           children: [
             AppTextField(
-              label: 'Nome',
-              hint: 'O que você quer descobrir?',
+              label: context.l10n.nameLabel,
+              hint: context.l10n.itemNameHint,
               controller: controller.name,
-              validator: controller.validateName,
+              validator: (value) =>
+                  controller.validateName(context.l10n, value),
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
             ),
@@ -113,15 +115,19 @@ class ItemFormPage extends StatelessWidget {
               selectedId: controller.categoryId,
               onSelected: controller.selectCategory,
               onCreate: () => _createCategory(context),
-              withoutCategoryLabel: controller.withoutCategoryLabel,
-              error: controller.categoryError,
+              withoutCategoryLabel: controller.withoutCategoryLabelIn(
+                context.l10n,
+              ),
+              error: controller.isMissingCategory
+                  ? context.l10n.categoryRequired
+                  : null,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSizes.sm,
               children: [
                 Text(
-                  'Status',
+                  context.l10n.statusTitle,
                   style: Theme.of(
                     context,
                   ).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w600),
@@ -137,25 +143,26 @@ class ItemFormPage extends StatelessWidget {
               ],
             ),
             AppTextField(
-              label: 'Descrição (opcional)',
-              hint: 'Quem indicou, por que quer ver',
+              label: context.l10n.descriptionOptional,
+              hint: context.l10n.itemDescriptionHint,
               controller: controller.description,
               textCapitalization: TextCapitalization.sentences,
               maxLines: 5,
             ),
             AppTextField(
-              label: 'Link (opcional)',
-              hint: 'Trailer, loja, receita',
+              label: context.l10n.linkOptional,
+              hint: context.l10n.linkHint,
               controller: controller.link,
-              validator: controller.validateLink,
+              validator: (value) =>
+                  controller.validateLink(context.l10n, value),
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.done,
             ),
             // Em um item novo, fica para depois, nos detalhes.
             if (controller.isEditing)
               AppTextField(
-                label: 'Observações (opcional)',
-                hint: 'O que você não quer esquecer',
+                label: context.l10n.notesOptional,
+                hint: context.l10n.notesHint,
                 controller: controller.notes,
                 textCapitalization: TextCapitalization.sentences,
                 maxLines: 5,
@@ -204,7 +211,7 @@ class ItemFormPage extends StatelessWidget {
                 spacing: 2,
                 children: [
                   AppFittedTitle(
-                    name.isEmpty ? 'Nome do item' : name,
+                    name.isEmpty ? context.l10n.itemNamePreview : name,
                     style: texts.headlineLarge!.copyWith(
                       fontSize: 34,
                       color: ink,
@@ -213,10 +220,10 @@ class ItemFormPage extends StatelessWidget {
                   ),
                   Text(
                     controller.isFillingFromLink
-                        ? 'Buscando título e foto...'
+                        ? context.l10n.fetchingLink
                         : category?.name ??
-                              controller.withoutCategoryLabel ??
-                              'Sem categoria',
+                              controller.withoutCategoryLabelIn(context.l10n) ??
+                              context.l10n.withoutCategory,
                     style: texts.labelMedium!.copyWith(color: ink),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -232,11 +239,13 @@ class ItemFormPage extends StatelessWidget {
             onPressed: () => PhotoPicker.show(
               context,
               current: photo,
-              name: name.isEmpty ? 'Nome do item' : name,
+              name: name.isEmpty ? context.l10n.itemNamePreview : name,
               color: color,
               onChanged: controller.selectPhoto,
             ),
-            tooltip: photo == null ? 'Usar foto' : 'Mudar foto',
+            tooltip: photo == null
+                ? context.l10n.usePhoto
+                : context.l10n.changePhoto,
             icon: controller.isFillingFromLink
                 ? SizedBox.square(
                     dimension: 23,

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -55,7 +56,7 @@ class ItemCollectionsSection extends StatelessWidget {
 
     final choice = await AppOptionsSheet.show<({ItemCollection? collection})>(
       context,
-      title: 'Em quais coleções?',
+      title: context.l10n.whichCollections,
       options: [
         for (final CollectionSummary(:collection) in controller.summaries)
           AppSheetOption(
@@ -64,10 +65,10 @@ class ItemCollectionsSection extends StatelessWidget {
             label: collection.name,
             isSelected: item.collectionIds.contains(collection.id),
           ),
-        const AppSheetOption(
-          value: (collection: null),
+        AppSheetOption(
+          value: const (collection: null),
           icon: LucideIcons.plus,
-          label: 'Nova coleção',
+          label: context.l10n.newCollection,
         ),
       ],
     );
@@ -102,8 +103,8 @@ class ItemCollectionsSection extends StatelessWidget {
     final choice = await AppOptionsSheet.show<({String? categoryId})>(
       context,
       title: categories.isEmpty
-          ? 'Ele só existe em ${collection.name}'
-          : 'Para qual categoria ele vai?',
+          ? context.l10n.onlyExistsIn(collection.name)
+          : context.l10n.whichCategory,
       options: [
         for (final summary in categories)
           AppSheetOption(
@@ -111,10 +112,10 @@ class ItemCollectionsSection extends StatelessWidget {
             icon: CategoryIcon.fromKey(summary.category.iconKey).data,
             label: summary.category.name,
           ),
-        const AppSheetOption(
-          value: (categoryId: null),
+        AppSheetOption(
+          value: const (categoryId: null),
           icon: LucideIcons.trash2,
-          label: 'Excluir item',
+          label: context.l10n.deleteItem,
           isDestructive: true,
         ),
       ],
@@ -139,7 +140,7 @@ class ItemCollectionsSection extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            'Coleções',
+            context.l10n.collections,
             style: Theme.of(context).textTheme.titleSmall!.copyWith(
               fontWeight: FontWeight.w600,
               color: ink,
@@ -154,8 +155,8 @@ class ItemCollectionsSection extends StatelessWidget {
             IconButton(
               onPressed: () => _change(context),
               tooltip: summaries.isEmpty
-                  ? 'Adicionar a uma coleção'
-                  : 'Mudar coleções',
+                  ? context.l10n.addToCollection
+                  : context.l10n.changeCollections,
               icon: const Icon(LucideIcons.plus, size: 24),
               color: ink,
               style: IconButton.styleFrom(

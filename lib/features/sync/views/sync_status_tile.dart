@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -15,12 +16,17 @@ class SyncStatusTile extends StatelessWidget {
     final pending = controller.pendingCount;
 
     final (icon, text) = switch (controller.status) {
-      SyncStatus.syncing => (LucideIcons.cloudUpload, 'Sincronizando...'),
+      SyncStatus.syncing => (LucideIcons.cloudUpload, context.l10n.syncing),
       SyncStatus.synced when pending == 0 => (
         LucideIcons.cloudCheck,
-        'Tudo salvo na nuvem',
+        context.l10n.allSynced,
       ),
-      _ => (LucideIcons.cloudOff, _waitingText(pending)),
+      _ => (
+        LucideIcons.cloudOff,
+        pending == 0
+            ? context.l10n.cloudOffline
+            : context.l10n.pendingChanges(pending),
+      ),
     };
 
     return Row(
@@ -31,15 +37,9 @@ class SyncStatusTile extends StatelessWidget {
         if (controller.status == SyncStatus.waiting)
           TextButton(
             onPressed: controller.sync,
-            child: const Text('Tentar agora'),
+            child: Text(context.l10n.syncRetry),
           ),
       ],
     );
   }
-
-  static String _waitingText(int pending) => switch (pending) {
-    0 => 'Sem conexão com a nuvem',
-    1 => '1 alteração ainda não foi para a nuvem',
-    _ => '$pending alterações ainda não foram para a nuvem',
-  };
 }

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
@@ -85,21 +86,21 @@ class LoginPage extends StatelessWidget {
             child: Text('Trovero', style: texts.displayLarge),
           ),
           const SizedBox(height: AppSizes.lg),
-          Text('Comece a lapidar seus interesses.', style: texts.titleLarge),
+          Text(context.l10n.loginTagline, style: texts.titleLarge),
           const SizedBox(height: AppSizes.xl),
           AppTextField(
-            label: 'E-mail',
-            hint: 'voce@email.com',
+            label: context.l10n.emailLabel,
+            hint: context.l10n.emailHint,
             controller: controller.email,
-            validator: AuthRules.email,
+            validator: (value) => AuthRules.email(context.l10n, value),
             keyboardType: TextInputType.emailAddress,
           ),
           const SizedBox(height: AppSizes.md),
           AppTextField(
-            label: 'Senha',
-            hint: 'Sua senha',
+            label: context.l10n.passwordLabel,
+            hint: context.l10n.passwordHint,
             controller: controller.password,
-            validator: AuthRules.password,
+            validator: (value) => AuthRules.password(context.l10n, value),
             obscureText: true,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _signIn(context),
@@ -107,13 +108,13 @@ class LoginPage extends StatelessWidget {
           const SizedBox(height: AppSizes.xl),
           AuthSubmitButton(
             controller: controller,
-            label: 'Entrar',
-            busyLabel: 'Entrando...',
+            label: context.l10n.signIn,
+            busyLabel: context.l10n.signingIn,
             onPressed: () => _signIn(context),
           ),
           const SizedBox(height: AppSizes.sm),
           AppButton(
-            label: 'Continuar com Google',
+            label: context.l10n.continueWithGoogle,
             outlined: true,
             onPressed: () => showComingSoon(context),
           ),
@@ -123,13 +124,13 @@ class LoginPage extends StatelessWidget {
             children: [
               _link(
                 context,
-                label: 'Criar conta',
+                label: context.l10n.signUp,
                 strong: true,
                 onPressed: () => Navigator.pushNamed(context, SignUpPage.route),
               ),
               _link(
                 context,
-                label: 'Esqueci minha senha',
+                label: context.l10n.forgotPassword,
                 onPressed: () => showComingSoon(context),
               ),
             ],

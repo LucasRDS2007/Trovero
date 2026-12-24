@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -62,8 +63,8 @@ class AddItemsPage extends StatelessWidget {
                       sliver: SliverToBoxAdapter(
                         child: Text(
                           controller.hasAvailable
-                              ? 'Nada encontrado. Tente outra palavra.'
-                              : 'Não há outros itens para adicionar.',
+                              ? context.l10n.nothingFound
+                              : context.l10n.noItemsToAdd,
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ),
@@ -102,12 +103,12 @@ class AddItemsPage extends StatelessWidget {
               children: [
                 AppIconButton(
                   icon: LucideIcons.x,
-                  tooltip: 'Fechar',
+                  tooltip: context.l10n.close,
                   onPressed: () => Navigator.maybePop(context),
                 ),
                 Expanded(
                   child: AppFittedTitle(
-                    'Adicionar a ${controller.collection.name}',
+                    context.l10n.addTo(controller.collection.name),
                     style: Theme.of(context).textTheme.headlineSmall!,
                     minFontSize: 20,
                   ),
@@ -117,7 +118,7 @@ class AddItemsPage extends StatelessWidget {
           ),
           AppSearchField(
             controller: controller.query,
-            hint: 'Buscar nos seus itens',
+            hint: context.l10n.searchYourItems,
           ),
           _createTile(context),
         ],
@@ -151,7 +152,7 @@ class AddItemsPage extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  'Criar um item novo',
+                  context.l10n.createNewItem,
                   style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: colors.primary,
@@ -187,11 +188,7 @@ class AddItemsPage extends StatelessWidget {
         MediaQuery.paddingOf(context).bottom + AppSizes.md,
       ),
       child: AppButton(
-        label: switch (count) {
-          0 => 'Escolha os itens',
-          1 => 'Adicionar 1 item',
-          _ => 'Adicionar $count itens',
-        },
+        label: context.l10n.addItemsCount(count),
         onPressed: count == 0 ? null : () => _save(context),
       ),
     );

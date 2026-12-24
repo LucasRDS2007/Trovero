@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/categories/models/category.dart';
@@ -39,7 +40,7 @@ class ItemCategoryPicker extends StatelessWidget {
       spacing: AppSizes.sm,
       children: [
         Text(
-          'Categoria',
+          context.l10n.category,
           style: texts.titleSmall!.copyWith(fontWeight: FontWeight.w600),
         ),
         Wrap(
@@ -67,7 +68,7 @@ class ItemCategoryPicker extends StatelessWidget {
                 onTap: () => onSelected(category.id),
               ),
             AppChip(
-              label: 'Nova',
+              label: context.l10n.newCategoryShort,
               icon: (color, size) =>
                   Icon(LucideIcons.plus, color: color, size: size),
               isPlain: true,

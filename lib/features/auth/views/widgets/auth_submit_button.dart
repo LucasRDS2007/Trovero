@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/features/auth/controllers/auth_form_controller.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -33,7 +34,7 @@ class AuthSubmitButton extends StatelessWidget {
           Semantics(
             liveRegion: true,
             child: Text(
-              error,
+              error.messageIn(context.l10n),
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 color: AppColors.of(context).error,
               ),

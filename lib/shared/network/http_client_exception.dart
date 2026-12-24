@@ -1,4 +1,5 @@
 class HttpClientException implements Exception {
+  /// Para o registro do app: não é traduzida, então não vai para a tela.
   final String message;
   final int? statusCode;
   final Object? responseData;

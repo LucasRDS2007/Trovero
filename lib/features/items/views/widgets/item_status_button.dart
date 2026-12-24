@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/features/items/models/item_reaction.dart';
 import 'package:trovero/features/items/models/item_status.dart';
@@ -48,7 +49,7 @@ class ItemStatusButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = status.nameIn(names);
+    final name = status.nameIn(context.l10n, names);
     // Em faixa clara, a pedra da reação só se destaca sobre um fundo cheio.
     final isFilled =
         reaction != null &&
@@ -57,8 +58,11 @@ class ItemStatusButton extends StatelessWidget {
     return Semantics(
       container: true,
       button: true,
-      label: ['Status: $name', ?reaction?.label].join(', '),
-      onTapHint: 'mudar o status',
+      label: [
+        context.l10n.statusSemantics(name),
+        ?reaction?.labelIn(context.l10n),
+      ].join(', '),
+      onTapHint: context.l10n.changeStatusHint,
       onTap: () => _open(context),
       excludeSemantics: true,
       child: InkWell(

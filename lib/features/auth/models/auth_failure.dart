@@ -1,32 +1,45 @@
-/// Falha ao entrar ou criar conta, com uma mensagem pronta para a tela.
-class AuthFailure implements Exception {
-  const AuthFailure(this.message);
+import 'package:trovero/l10n/l10n.dart';
+
+/// Por que não deu para entrar ou criar a conta.
+enum AuthFailure implements Exception {
+  invalidCredentials,
+  emailInUse,
+  weakPassword,
+  emailNotAccepted,
+  emailDisabled,
+  emailNotConfirmed,
+  tooManyAttempts,
+  offline,
+
+  /// A conta foi criada e espera a confirmação do e-mail.
+  needsConfirmation,
+  unknown;
 
   /// A partir do código de erro do Supabase.
-  factory AuthFailure.fromCode(String? code) => AuthFailure(switch (code) {
-    'invalid_credentials' => 'E-mail ou senha incorretos.',
-    'user_already_exists' ||
-    'email_exists' => 'Já existe uma conta com este e-mail.',
-    'weak_password' => 'Esta senha é fácil de descobrir. Escolha outra.',
+  static AuthFailure fromCode(String? code) => switch (code) {
+    'invalid_credentials' => invalidCredentials,
+    'user_already_exists' || 'email_exists' => emailInUse,
+    'weak_password' => weakPassword,
     'email_address_invalid' ||
-    'email_address_not_authorized' => 'Não foi possível usar este e-mail.',
-    'email_provider_disabled' ||
-    'signup_disabled' => 'O acesso por e-mail está desligado no momento.',
-    'email_not_confirmed' => 'Confirme seu e-mail antes de entrar.',
-    'over_request_rate_limit' || 'over_email_send_rate_limit' =>
-      'Muitas tentativas seguidas. Espere um pouco e tente de novo.',
-    _ => 'Algo deu errado. Tente de novo.',
-  });
+    'email_address_not_authorized' => emailNotAccepted,
+    'email_provider_disabled' || 'signup_disabled' => emailDisabled,
+    'email_not_confirmed' => emailNotConfirmed,
+    'over_request_rate_limit' ||
+    'over_email_send_rate_limit' => tooManyAttempts,
+    _ => unknown,
+  };
 
-  static const AuthFailure offline = AuthFailure(
-    'Sem conexão. Confira sua internet e tente de novo.',
-  );
-  static const AuthFailure needsConfirmation = AuthFailure(
-    'Enviamos um link para o seu e-mail. Confirme e depois entre.',
-  );
-
-  final String message;
-
-  @override
-  String toString() => 'AuthFailure: $message';
+  /// Mensagem para a tela.
+  String messageIn(AppLocalizations l10n) => switch (this) {
+    invalidCredentials => l10n.authInvalidCredentials,
+    emailInUse => l10n.authEmailInUse,
+    weakPassword => l10n.authWeakPassword,
+    emailNotAccepted => l10n.authEmailNotAccepted,
+    emailDisabled => l10n.authEmailDisabled,
+    emailNotConfirmed => l10n.authEmailNotConfirmed,
+    tooManyAttempts => l10n.authTooManyAttempts,
+    offline => l10n.authOffline,
+    needsConfirmation => l10n.authNeedsConfirmation,
+    unknown => l10n.authUnknown,
+  };
 }

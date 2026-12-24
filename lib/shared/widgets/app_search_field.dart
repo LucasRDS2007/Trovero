@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -51,7 +52,7 @@ class AppSearchField extends StatelessWidget {
               ? null
               : AppIconButton(
                   icon: LucideIcons.x,
-                  tooltip: 'Limpar busca',
+                  tooltip: context.l10n.clearSearch,
                   color: colors.textSecondary,
                   onPressed: controller.clear,
                 ),

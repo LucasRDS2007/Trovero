@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/categories/models/category.dart';
@@ -46,8 +47,8 @@ class ItemTile extends StatelessWidget {
   Widget _tile(BuildContext context) {
     final colors = AppColors.of(context);
     final texts = Theme.of(context).textTheme;
-    final status = item.status.nameIn(category?.statusNames);
-    final origin = category?.name ?? 'Só em coleção';
+    final status = item.status.nameIn(context.l10n, category?.statusNames);
+    final origin = category?.name ?? context.l10n.onlyInCollection;
 
     return Semantics(
       container: true,
@@ -85,7 +86,11 @@ class ItemTile extends StatelessWidget {
                     Text(
                       isSelected != null
                           ? origin
-                          : [origin, status, ?item.reaction?.label].join(' · '),
+                          : [
+                              origin,
+                              status,
+                              ?item.reaction?.labelIn(context.l10n),
+                            ].join(' · '),
                       style: texts.titleSmall!.copyWith(
                         fontWeight: FontWeight.w400,
                         color: colors.textSecondary,

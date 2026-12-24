@@ -12,6 +12,7 @@ import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 
+import '../../l10n_pt.dart';
 import '../../fake_auth_repository.dart';
 import '../../fake_cloud_repository.dart';
 import '../../fake_network_monitor.dart';
@@ -168,11 +169,11 @@ void main() {
   });
 
   test('Regras dos dados de conta', () {
-    expect(AuthRules.name('   '), isNotNull);
-    expect(AuthRules.name('Marina'), isNull);
-    expect(AuthRules.email('marina@'), isNotNull);
-    expect(AuthRules.email(' marina@email.com '), isNull);
-    expect(AuthRules.newPassword('1234567'), isNotNull);
-    expect(AuthRules.newPassword('12345678'), isNull);
+    expect(AuthRules.name(l10nPt, '   '), isNotNull);
+    expect(AuthRules.name(l10nPt, 'Marina'), isNull);
+    expect(AuthRules.email(l10nPt, 'marina@'), isNotNull);
+    expect(AuthRules.email(l10nPt, ' marina@email.com '), isNull);
+    expect(AuthRules.newPassword(l10nPt, '1234567'), isNotNull);
+    expect(AuthRules.newPassword(l10nPt, '12345678'), isNull);
   });
 }

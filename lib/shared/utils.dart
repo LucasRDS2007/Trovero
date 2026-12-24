@@ -258,13 +258,6 @@ class Utils {
     return [...porNome, ...porDescricao];
   }
 
-  /// `Nenhum item`, `1 item`, `4 itens`.
-  static String contarItens(int quantidade) => switch (quantidade) {
-    0 => 'Nenhum item',
-    1 => '1 item',
-    _ => '$quantidade itens',
-  };
-
   // ---------------------------------------------------------------------------
   // Helpers privados
   // ---------------------------------------------------------------------------

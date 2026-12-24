@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -112,13 +113,10 @@ class _ProblemBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final (icon, text) = switch (problem) {
-      SyncProblem.offline => (
-        LucideIcons.wifiOff,
-        'Sem conexão. Reconecte para sincronizar.',
-      ),
+      SyncProblem.offline => (LucideIcons.wifiOff, context.l10n.offlineNotice),
       SyncProblem.cloudUnreachable => (
         LucideIcons.cloudOff,
-        'A nuvem não respondeu. Vamos tentar de novo.',
+        context.l10n.cloudUnreachableNotice,
       ),
     };
 
@@ -145,7 +143,7 @@ class _SavedBadge extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: _NoticeContent(
         icon: LucideIcons.cloudCheck,
-        text: 'Salvo na nuvem',
+        text: context.l10n.savedToCloud,
         color: AppColors.of(context).success,
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(

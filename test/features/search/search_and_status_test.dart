@@ -14,6 +14,7 @@ import 'package:trovero/shared/models/sync_info.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
 
+import '../../l10n_pt.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -128,10 +129,11 @@ void main() {
       await tap(tester, find.byTooltip('Editar categoria'));
       await tester.enterText(field('Durante'), 'Lendo');
       await tap(tester, find.text('Salvar'));
+      // Os padrões não são gravados: acompanham o idioma do app.
       expect(CategoryRepository().getAll().single.statusNames, [
-        'Na lista',
+        '',
         'Lendo',
-        'Concluído',
+        '',
       ]);
 
       await tap(tester, find.byTooltip('Editar categoria'));
@@ -139,6 +141,24 @@ void main() {
       await tester.enterText(field('Durante'), '');
       await tap(tester, find.text('Salvar'));
       expect(CategoryRepository().getAll().single.statusNames, isNull);
+    });
+
+    testWidgets('Nome padrão gravado por versão antiga sai ao salvar', (
+      tester,
+    ) async {
+      await addCategory(
+        'Livros',
+        statusNames: ['Na lista', 'Lendo', 'Concluído'],
+      );
+      await openHome(tester);
+      await tap(tester, find.text('Livros'));
+      await tap(tester, find.byTooltip('Editar categoria'));
+      await tap(tester, find.text('Salvar'));
+      expect(CategoryRepository().getAll().single.statusNames, [
+        '',
+        'Lendo',
+        '',
+      ]);
     });
 
     testWidgets('Não aceita dois nomes iguais', (tester) async {
@@ -180,7 +200,7 @@ void main() {
               statusId: status.id,
             ),
         ],
-      ).description;
+      ).descriptionIn(l10nPt);
 
       expect(describe([ItemStatus.onList]), '1 item, quero ler');
       expect(

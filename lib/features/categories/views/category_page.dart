@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -32,26 +33,14 @@ class CategoryPage extends StatelessWidget {
 
   Future<void> _delete(BuildContext context, CategorySummary summary) async {
     final controller = context.read<CategoriesController>();
-    final name = summary.category.name;
-    final (message, confirmLabel) = switch (summary.items.length) {
-      0 => ('Ela não tem itens. Não dá para desfazer.', 'Excluir categoria'),
-      1 => (
-        'O item desta categoria também será excluído e vai sair das suas '
-            'coleções. Não dá para desfazer.',
-        'Excluir categoria e item',
-      ),
-      final count => (
-        'Os $count itens desta categoria também serão excluídos e vão sair das '
-            'suas coleções. Não dá para desfazer.',
-        'Excluir categoria e itens',
-      ),
-    };
+    final l10n = context.l10n;
+    final count = summary.items.length;
 
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: 'Excluir $name?',
-      message: message,
-      confirmLabel: confirmLabel,
+      title: l10n.deleteTitle(summary.category.name),
+      message: l10n.deleteCategoryMessage(count),
+      confirmLabel: l10n.deleteCategoryConfirm(count),
     );
     if (!confirmed || !context.mounted) return;
     Navigator.pop(context);
@@ -65,12 +54,12 @@ class CategoryPage extends StatelessWidget {
 
     final order = await AppOptionsSheet.show(
       context,
-      title: 'Ordenar por',
+      title: context.l10n.orderBy,
       options: [
-        for (final (order, icon, label) in const [
-          (ItemOrder.status, LucideIcons.gem, 'Status'),
-          (ItemOrder.recent, LucideIcons.clock, 'Mais recentes'),
-          (ItemOrder.name, LucideIcons.arrowDownAZ, 'Nome'),
+        for (final (order, icon, label) in [
+          (ItemOrder.status, LucideIcons.gem, context.l10n.orderByStatus),
+          (ItemOrder.recent, LucideIcons.clock, context.l10n.orderByRecent),
+          (ItemOrder.name, LucideIcons.arrowDownAZ, context.l10n.orderByName),
         ])
           AppSheetOption(
             value: order,
@@ -110,19 +99,19 @@ class CategoryPage extends StatelessWidget {
                     children: [
                       AppHeader(
                         title: category.name,
-                        subtitle: current.countLabel,
+                        subtitle: context.l10n.itemCount(current.items.length),
                         color: color,
                         style: _headerStyle(current),
                         actions: [
                           if (current.items.length > 1)
                             (
                               icon: LucideIcons.arrowUpDown,
-                              tooltip: 'Mudar ordem',
+                              tooltip: context.l10n.changeOrder,
                               onPressed: () => _changeOrder(context),
                             ),
                           (
                             icon: LucideIcons.pencil,
-                            tooltip: 'Editar categoria',
+                            tooltip: context.l10n.editCategory,
                             onPressed: () => Navigator.pushNamed(
                               context,
                               CategoryFormPage.route,
@@ -131,7 +120,7 @@ class CategoryPage extends StatelessWidget {
                           ),
                           (
                             icon: LucideIcons.trash2,
-                            tooltip: 'Excluir categoria',
+                            tooltip: context.l10n.deleteCategory,
                             onPressed: () => _delete(context, current),
                           ),
                         ],
@@ -145,7 +134,7 @@ class CategoryPage extends StatelessWidget {
                 ),
               ),
               AppFloatingButton(
-                label: 'Novo item',
+                label: context.l10n.newItem,
                 onPressed: () =>
                     ItemFormPage.create(context, categoryId: category.id),
               ),
@@ -168,7 +157,7 @@ class CategoryPage extends StatelessWidget {
         AppFloatingButton.clearanceOf(context),
       ),
       child: Text(
-        'Nada por aqui ainda. Toque em Novo item para começar a lapidar.',
+        context.l10n.categoryEmpty,
         style: Theme.of(
           context,
         ).textTheme.bodyMedium!.copyWith(color: color.inkOnPage(context)),

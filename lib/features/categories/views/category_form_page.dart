@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/category_form_controller.dart';
@@ -18,7 +19,9 @@ class CategoryFormPage extends StatelessWidget {
   static const String route = '/category-form';
 
   Future<void> _save(BuildContext context) async {
-    final category = await context.read<CategoryFormController>().save();
+    final category = await context.read<CategoryFormController>().save(
+      context.l10n,
+    );
     if (category != null && context.mounted) Navigator.pop(context, category);
   }
 
@@ -27,8 +30,12 @@ class CategoryFormPage extends StatelessWidget {
     final controller = context.watch<CategoryFormController>();
 
     return AppFormPage(
-      title: controller.isEditing ? 'Editar categoria' : 'Nova categoria',
-      submitLabel: controller.isEditing ? 'Salvar' : 'Criar categoria',
+      title: controller.isEditing
+          ? context.l10n.editCategory
+          : context.l10n.newCategory,
+      submitLabel: controller.isEditing
+          ? context.l10n.save
+          : context.l10n.createCategory,
       onSubmit: () => _save(context),
       preview: _preview(context, controller),
       child: Form(
@@ -39,10 +46,11 @@ class CategoryFormPage extends StatelessWidget {
           spacing: AppSizes.xl,
           children: [
             AppTextField(
-              label: 'Nome',
-              hint: 'Dê um nome',
+              label: context.l10n.nameLabel,
+              hint: context.l10n.categoryNameHint,
               controller: controller.name,
-              validator: controller.validateName,
+              validator: (value) =>
+                  controller.validateName(context.l10n, value),
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
             ),
@@ -56,7 +64,8 @@ class CategoryFormPage extends StatelessWidget {
             ),
             CategoryStatusFields(
               controllers: controller.statusNames,
-              validator: controller.validateStatusName,
+              validator: (status) =>
+                  controller.validateStatusName(context.l10n, status),
             ),
           ],
         ),
@@ -80,7 +89,7 @@ class CategoryFormPage extends StatelessWidget {
             Icon(controller.icon.data, size: 34, color: ink),
             Expanded(
               child: AppFittedTitle(
-                name.isEmpty ? 'Nome' : name,
+                name.isEmpty ? context.l10n.categoryNamePreview : name,
                 style: Theme.of(
                   context,
                 ).textTheme.headlineLarge!.copyWith(color: ink),

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/sign_up_controller.dart';
@@ -30,9 +31,9 @@ class SignUpPage extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              const AppHeader(
-                title: 'Criar conta',
-                subtitle: 'Tudo o que você quer, num lugar só',
+              AppHeader(
+                title: context.l10n.signUp,
+                subtitle: context.l10n.signUpTagline,
               ),
               Container(
                 constraints: const BoxConstraints(
@@ -63,46 +64,46 @@ class SignUpPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppTextField(
-            label: 'Nome',
-            hint: 'Como quer ser chamado',
+            label: context.l10n.nameLabel,
+            hint: context.l10n.personNameHint,
             controller: controller.name,
-            validator: AuthRules.name,
+            validator: (value) => AuthRules.name(context.l10n, value),
             keyboardType: TextInputType.name,
             textCapitalization: TextCapitalization.words,
           ),
           const SizedBox(height: AppSizes.md),
           AppTextField(
-            label: 'E-mail',
-            hint: 'voce@email.com',
+            label: context.l10n.emailLabel,
+            hint: context.l10n.emailHint,
             controller: controller.email,
-            validator: AuthRules.email,
+            validator: (value) => AuthRules.email(context.l10n, value),
             keyboardType: TextInputType.emailAddress,
           ),
           const SizedBox(height: AppSizes.md),
           AppTextField(
-            label: 'Senha',
-            hint: 'Pelo menos ${AuthRules.minPasswordLength} caracteres',
+            label: context.l10n.passwordLabel,
+            hint: context.l10n.newPasswordHint(AuthRules.minPasswordLength),
             controller: controller.password,
-            validator: AuthRules.newPassword,
+            validator: (value) => AuthRules.newPassword(context.l10n, value),
             obscureText: true,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _signUp(context),
           ),
           const SizedBox(height: AppSizes.xxl),
           Text(
-            'Suas joias ficam salvas na nuvem e também abrem sem internet.',
+            context.l10n.signUpCloudNote,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: AppSizes.xxl),
           AuthSubmitButton(
             controller: controller,
-            label: 'Criar conta',
-            busyLabel: 'Criando conta...',
+            label: context.l10n.signUp,
+            busyLabel: context.l10n.signingUp,
             onPressed: () => _signUp(context),
           ),
           const SizedBox(height: AppSizes.sm),
           AppButton(
-            label: 'Continuar com Google',
+            label: context.l10n.continueWithGoogle,
             outlined: true,
             onPressed: () => showComingSoon(context),
           ),

@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -37,7 +38,7 @@ abstract final class AppOptionsSheet {
       context: context,
       backgroundColor: colors.surface,
       barrierColor: colors.scrim,
-      barrierLabel: 'Fechar',
+      barrierLabel: context.l10n.close,
       isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
       clipBehavior: Clip.antiAlias,

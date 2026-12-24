@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/features/items/models/item_reaction.dart';
 import 'package:trovero/features/items/models/item_review.dart';
 import 'package:trovero/features/items/models/item_status.dart';
@@ -101,8 +102,9 @@ class Item extends SyncRecord<Item> {
       categoryId == null && collectionIds.length == 1;
 
   /// O que mostrar no lugar da categoria quando o item não tem uma.
-  String get withoutCategoryLabel =>
-      isOnlyInOneCollection ? 'Só nesta coleção' : 'Só em coleções';
+  String withoutCategoryLabelIn(AppLocalizations l10n) => isOnlyInOneCollection
+      ? l10n.onlyInThisCollection
+      : l10n.onlyInCollections;
 
   /// A foto de [image], quando ela está no aparelho.
   Photo? get photo => ImageStorage.instance.photoOf(image);

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:trovero/l10n/l10n.dart';
+
 import 'app_colors.dart';
 
 /// Cores de uma faixa: fundo, faceta e texto.
@@ -11,72 +13,75 @@ typedef BandColors = ({Color base, Color facet, Color ink});
 /// a própria [base].
 enum CategoryColor {
   aqua(
-    'Água-marinha',
     base: Color(0xFF7ED5D8),
     facet: Color(0xFF8BD9DC),
     ink: Color(0xFF0B3F49),
   ),
   blue(
-    'Safira',
     base: Color(0xFF2D5DB0),
     facet: Color(0xFF255296),
     ink: Color(0xFFE3EDFF),
   ),
   indigo(
-    'Tanzanita',
     base: Color(0xFF4A4FA8),
     facet: Color(0xFF3F438F),
     ink: Color(0xFFE6E7FF),
   ),
   purple(
-    'Ametista',
     base: Color(0xFF74469F),
     facet: Color(0xFF5E4088),
     ink: Color(0xFFF1E4FF),
   ),
   pink(
-    'Quartzo-rosa',
     base: Color(0xFFF0A3BF),
     facet: Color(0xFFF2B4CB),
     ink: Color(0xFF4D1029),
   ),
   red(
-    'Rubi',
     base: Color(0xFFB5354D),
     facet: Color(0xFFA4344A),
     ink: Color(0xFFFFE3E6),
   ),
   orange(
-    'Coral',
     base: Color(0xFFF28C63),
     facet: Color(0xFFF4A17F),
     ink: Color(0xFF47150A),
   ),
   yellow(
-    'Âmbar',
     base: Color(0xFFF3B643),
     facet: Color(0xFFF5C365),
     ink: Color(0xFF452C00),
   ),
   lime(
-    'Peridoto',
     base: Color(0xFFB4CB5C),
     facet: Color(0xFFC0D478),
     ink: Color(0xFF2C3A05),
   ),
   green(
-    'Esmeralda',
     base: Color(0xFF1C7A59),
     facet: Color(0xFF186950),
     ink: Color(0xFFDDF7EA),
   );
 
-  const CategoryColor(
-    this.label, {
+  const CategoryColor({
     required this.base,
     required this.facet,
     required this.ink,
   });
+
+  /// O nome da pedra.
+  String labelIn(AppLocalizations l10n) => switch (this) {
+    aqua => l10n.colorAqua,
+    blue => l10n.colorBlue,
+    indigo => l10n.colorIndigo,
+    purple => l10n.colorPurple,
+    pink => l10n.colorPink,
+    red => l10n.colorRed,
+    orange => l10n.colorOrange,
+    yellow => l10n.colorYellow,
+    lime => l10n.colorLime,
+    green => l10n.colorGreen,
+  };
 
   /// Cor salva com o nome [key]. Se não existir mais, usa a primeira.
   static CategoryColor fromKey(String? key) =>
@@ -160,8 +165,6 @@ enum CategoryColor {
     for (final color in colors.skip(1))
       hasPhoto ? bandOf(context, color).facet : bandOf(context, color).base,
   ];
-
-  final String label;
 
   /// Fundo.
   final Color base;

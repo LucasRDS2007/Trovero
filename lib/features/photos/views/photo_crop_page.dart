@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -40,8 +41,8 @@ class PhotoCropPage extends StatelessWidget {
     final controller = context.watch<PhotoCropController>();
 
     return AppFormPage(
-      title: 'Ajustar foto',
-      submitLabel: 'Usar foto',
+      title: context.l10n.adjustPhoto,
+      submitLabel: context.l10n.usePhoto,
       onSubmit: () => Navigator.pop(context, controller.photo),
       preview: LayoutBuilder(
         builder: (context, constraints) {
@@ -62,7 +63,7 @@ class PhotoCropPage extends StatelessWidget {
         spacing: AppSizes.sm,
         children: [
           Text(
-            'Arraste a foto e use dois dedos para aproximar.',
+            context.l10n.photoCropHelp,
             style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
@@ -86,7 +87,7 @@ class PhotoCropPage extends StatelessWidget {
             max: PhotoCropController.maxZoom,
             onChanged: controller.zoomTo,
             semanticFormatterCallback: (zoom) =>
-                'Zoom de ${(zoom * 100).round()}%',
+                context.l10n.zoomPercent((zoom * 100).round()),
           ),
         ),
         Icon(LucideIcons.zoomIn, size: 22, color: colors.textSecondary),
@@ -102,7 +103,7 @@ class PhotoCropPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Na lista',
+          context.l10n.photoInList,
           style: texts.titleSmall!.copyWith(fontWeight: FontWeight.w600),
         ),
         ExcludeSemantics(
@@ -152,7 +153,7 @@ class _CropFrameState extends State<_CropFrame> {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Foto',
+      label: context.l10n.photo,
       child: RawGestureDetector(
         gestures: {
           _EagerScaleRecognizer:

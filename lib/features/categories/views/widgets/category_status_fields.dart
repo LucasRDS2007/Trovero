@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
@@ -20,11 +21,12 @@ class CategoryStatusFields extends StatelessWidget {
   /// Cabe na escolha de status e nas listas.
   static const int _maxLength = 20;
 
-  static String _labelOf(ItemStatus status) => switch (status) {
-    ItemStatus.enjoying => 'Durante',
-    ItemStatus.done => 'Depois de terminar',
-    _ => 'Antes de começar',
-  };
+  static String _labelOf(AppLocalizations l10n, ItemStatus status) =>
+      switch (status) {
+        ItemStatus.enjoying => l10n.statusNameDuring,
+        ItemStatus.done => l10n.statusNameAfter,
+        _ => l10n.statusNameBefore,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +37,10 @@ class CategoryStatusFields extends StatelessWidget {
       spacing: AppSizes.sm,
       children: [
         Text(
-          'Status (opcional)',
+          context.l10n.statusNamesTitle,
           style: texts.titleSmall!.copyWith(fontWeight: FontWeight.w600),
         ),
-        Text(
-          'Dê outros nomes aos status desta categoria. Por exemplo: Quero ler, '
-          'Lendo e Lido.',
-          style: texts.bodySmall,
-        ),
+        Text(context.l10n.statusNamesHelp, style: texts.bodySmall),
         for (final (index, status) in ItemStatus.defaults.indexed)
           Row(
             spacing: AppSizes.md,
@@ -54,8 +52,8 @@ class CategoryStatusFields extends StatelessWidget {
               ),
               Expanded(
                 child: AppTextField(
-                  label: _labelOf(status),
-                  hint: status.name,
+                  label: _labelOf(context.l10n, status),
+                  hint: status.defaultNameIn(context.l10n),
                   controller: controllers[index],
                   validator: (_) => validator(status),
                   maxLength: _maxLength,

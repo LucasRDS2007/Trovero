@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/utils.dart';
 
 /// Regras dos dados de conta. Cada função devolve a mensagem de erro, ou
@@ -7,26 +8,26 @@ class AuthRules {
 
   static const int minPasswordLength = 8;
 
-  static String? name(String? value) {
-    if ((value ?? '').trim().isEmpty) return 'Informe seu nome.';
+  static String? name(AppLocalizations l10n, String? value) {
+    if ((value ?? '').trim().isEmpty) return l10n.personNameRequired;
     return null;
   }
 
-  static String? email(String? value) {
+  static String? email(AppLocalizations l10n, String? value) {
     final email = (value ?? '').trim();
-    if (email.isEmpty) return 'Informe seu e-mail.';
-    if (!Utils.isEmail(email)) return 'Confira o e-mail digitado.';
+    if (email.isEmpty) return l10n.emailRequired;
+    if (!Utils.isEmail(email)) return l10n.emailInvalid;
     return null;
   }
 
-  static String? password(String? value) {
-    if ((value ?? '').isEmpty) return 'Informe sua senha.';
+  static String? password(AppLocalizations l10n, String? value) {
+    if ((value ?? '').isEmpty) return l10n.passwordRequired;
     return null;
   }
 
-  static String? newPassword(String? value) {
+  static String? newPassword(AppLocalizations l10n, String? value) {
     if ((value ?? '').length < minPasswordLength) {
-      return 'Use pelo menos $minPasswordLength caracteres.';
+      return l10n.passwordTooShort(minPasswordLength);
     }
     return null;
   }

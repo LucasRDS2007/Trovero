@@ -1,3 +1,4 @@
+import 'package:trovero/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -225,7 +226,7 @@ class AppHeader extends StatelessWidget {
         children: [
           AppIconButton(
             icon: LucideIcons.chevronLeft,
-            tooltip: 'Voltar',
+            tooltip: context.l10n.back,
             color: ink,
             background: background,
             onPressed: () => Navigator.maybePop(context),

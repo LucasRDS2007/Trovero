@@ -14,6 +14,7 @@ import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 
+import '../../l10n_pt.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -189,8 +190,10 @@ void main() {
       );
       Item item(String name, ItemStatus status) =>
           Item.create(name: name, categoryId: category.id, statusId: status.id);
-      String describe(List<Item> items) =>
-          CategorySummary(category: category, items: items).description;
+      String describe(List<Item> items) => CategorySummary(
+        category: category,
+        items: items,
+      ).descriptionIn(l10nPt);
 
       final duna = item('Duna', ItemStatus.enjoying);
       final kindred = item('Kindred', ItemStatus.onList);

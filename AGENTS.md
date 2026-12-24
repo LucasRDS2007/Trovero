@@ -42,9 +42,10 @@ Regras dos itens:
   coleção aberta, mostram a categoria.
 - O status fica à direita; em item com foto, vai para uma linha própria embaixo,
   separado do nome e da descrição.
-- Os status são sempre três. `Category.statusNames` guarda os três nomes, ou `null`
-  para os nomes padrão; o item guarda só o id do status. Mostre o nome sempre com
-  `ItemStatus.nameIn`. Item sem categoria usa os nomes padrão.
+- Os status são sempre três. `Category.statusNames` guarda só os nomes que a pessoa
+  mudou: vazio, ou a lista `null`, vale o padrão, que acompanha o idioma do app. O item
+  guarda só o id do status. Mostre o nome sempre com `ItemStatus.nameIn`. Item sem
+  categoria usa os nomes padrão.
 - O status muda direto nas listas de itens (categoria, coleção e busca): tocar na
   pedra ou segurar o item abre a meia-lua. A pedra tem um fundo redondo para parecer
   tocável, pois ninguém adivinha o gesto. Uma dica aparece uma única vez, na terceira
@@ -114,6 +115,7 @@ lib/
 ├── main.dart              # Ponto de entrada; providers globais e MaterialApp
 ├── initializer.dart       # Inicialização antes do runApp e rota inicial
 ├── app_routes.dart        # Mapa central de rotas nomeadas
+├── l10n/                  # Textos do app: um arquivo .arb por idioma
 ├── features/
 │   └── <feature>/         # auth, home, categories, items...
 │       ├── models/
@@ -147,6 +149,25 @@ lib/
   `ThemeController`).
 - Espaçamentos e medidas vêm de `AppSizes`; textos, do `Theme.of(context).textTheme`
   (montado em `lib/shared/theme/app_typography.dart`).
+
+### Textos e idiomas
+- Todo texto que a pessoa lê, ou que o leitor de tela fala, fica em
+  `lib/l10n/app_pt.arb`. Nunca escreva um texto direto em um widget. Na tela, use
+  `context.l10n.save`.
+- O Flutter gera o código em `lib/l10n/generated` ao compilar, ou com
+  `flutter gen-l10n`. Não edite essa pasta.
+- Models e controllers não guardam textos prontos: recebem `AppLocalizations` por
+  parâmetro (`labelIn(l10n)`, `validateName(l10n, value)`) ou devolvem um valor que a
+  view traduz, como `AuthFailure`.
+- Cada chave é uma frase inteira. Não monte frases com pedaços: a ordem das palavras
+  muda em outros idiomas. Quantidades usam `plural`.
+- A chave diz o papel do texto, não as palavras. Textos iguais com sentidos diferentes
+  têm chaves separadas ("Na lista" do status e "Na lista" da prévia da foto).
+- Texto temático ou ambíguo leva uma `description`, para quem for traduzir.
+- Idiomas previstos: português, inglês e espanhol. As traduções são adaptadas, não
+  literais, e o dono aprova as frases com personalidade.
+- O que a pessoa escreveu nunca é traduzido. Mensagens de registro (log) ficam no
+  código.
 
 ### Responsividade
 - O app fica travado na vertical (`screenOrientation`, no `AndroidManifest.xml`).
@@ -207,7 +228,7 @@ Para criar um novo:
 
 ### Conta e nuvem (Supabase)
 - A conta passa pelo `AuthRepository`, o único que fala com o login do Supabase. As
-  falhas chegam como `AuthFailure`, com `message` em português.
+  falhas chegam como `AuthFailure`, e a tela mostra `messageIn(l10n)`.
 - A sessão fica salva no aparelho: quem já entrou abre direto na Home, também sem
   internet.
 - `SyncRepository` envia os registros pendentes (a foto antes) e baixa os que mudaram;
@@ -234,12 +255,13 @@ Para criar um novo:
 ### Rede
 - Requisições passam pelo `HttpClient`; não use `Dio` direto. A exceção é o Supabase,
   que usa a própria biblioteca.
-- Falhas de requisição chegam como `HttpClientException`, com `message` em
-  português.
+- Falhas de requisição chegam como `HttpClientException`. A `message` é para o
+  registro do app, não para a tela.
 
 ### Formatação e validação
-- Moeda, datas, máscaras e validações (CPF, CNPJ, e-mail...): veja `Utils` antes
-  de escrever uma função nova. O locale padrão é `pt_BR`.
+- Moeda, máscaras e validações (CPF, CNPJ, e-mail...): veja `Utils` antes de escrever
+  uma função nova. Ele formata sempre em `pt_BR`; data que aparece na tela vai no
+  `.arb`, com `format`, para seguir o idioma.
 
 ## Componentes existentes
 

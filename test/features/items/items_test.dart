@@ -298,7 +298,7 @@ void main() {
         ItemStatus.enjoying,
       ])
         Item.create(
-          name: status.name,
+          name: status.id,
           categoryId: category.id,
           statusId: status.id,
         ),
@@ -308,7 +308,7 @@ void main() {
         category: category,
         items: items,
       ).itemsIn(ItemOrder.status).map((item) => item.name),
-      ['Curtindo', 'Na lista', 'Concluído'],
+      ['enjoying', 'onList', 'done'],
     );
   });
 }

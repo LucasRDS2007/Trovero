@@ -17,7 +17,7 @@ abstract class AuthFormController extends ChangeNotifier {
 
   AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
   bool _isBusy = false;
-  String? _error;
+  AuthFailure? _error;
   bool _isDisposed = false;
 
   /// Os erros dos campos só aparecem depois da primeira tentativa; daí em
@@ -28,7 +28,7 @@ abstract class AuthFormController extends ChangeNotifier {
   bool get isBusy => _isBusy;
 
   /// Por que a última tentativa falhou.
-  String? get error => _error;
+  AuthFailure? get error => _error;
 
   /// Envia os dados já validados. Falha com [AuthFailure].
   @protected
@@ -53,7 +53,7 @@ abstract class AuthFormController extends ChangeNotifier {
       if (account != null) await AccountStorage().claim(account.id);
       return true;
     } on AuthFailure catch (failure) {
-      _error = failure.message;
+      _error = failure;
       return false;
     } finally {
       _isBusy = false;

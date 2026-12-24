@@ -1,16 +1,15 @@
+import 'package:trovero/l10n/l10n.dart';
+
 /// Status de acompanhamento de um item.
 ///
 /// O item guarda só o [id]. Uma categoria pode dar outros nomes aos três (ver
 /// [nameIn]) sem alterar os itens já salvos.
 class ItemStatus {
-  const ItemStatus._({required this.id, required this.name});
+  const ItemStatus._(this.id);
 
-  static const ItemStatus onList = ItemStatus._(id: 'onList', name: 'Na lista');
-  static const ItemStatus enjoying = ItemStatus._(
-    id: 'enjoying',
-    name: 'Curtindo',
-  );
-  static const ItemStatus done = ItemStatus._(id: 'done', name: 'Concluído');
+  static const ItemStatus onList = ItemStatus._('onList');
+  static const ItemStatus enjoying = ItemStatus._('enjoying');
+  static const ItemStatus done = ItemStatus._('done');
 
   static const List<ItemStatus> defaults = [onList, enjoying, done];
 
@@ -21,10 +20,20 @@ class ItemStatus {
   final String id;
 
   /// Nome padrão, usado também em itens sem categoria.
-  final String name;
+  String defaultNameIn(AppLocalizations l10n) => switch (this) {
+    enjoying => l10n.statusEnjoying,
+    done => l10n.statusDone,
+    _ => l10n.statusOnList,
+  };
 
-  /// Nome a mostrar com os [names] da categoria, na ordem de [defaults]. Com
-  /// `null`, é o padrão.
-  String nameIn(List<String>? names) =>
-      names == null ? name : names[defaults.indexOf(this)];
+  /// O nome que a pessoa deu, entre os [names] da categoria (ver
+  /// `Category.statusNames`), ou `null` se vale o padrão.
+  String? customNameIn(List<String>? names) {
+    final name = names?[defaults.indexOf(this)] ?? '';
+    return name.isEmpty ? null : name;
+  }
+
+  /// Nome a mostrar com os [names] da categoria.
+  String nameIn(AppLocalizations l10n, List<String>? names) =>
+      customNameIn(names) ?? defaultNameIn(l10n);
 }

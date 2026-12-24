@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:trovero/features/items/models/item_reaction.dart';
 import 'package:trovero/features/items/views/widgets/item_reaction_icon.dart';
+import 'package:trovero/l10n/l10n.dart';
 
 /// As cinco reações em uma faixa de facetas. Arrastar passa por elas; tocar
 /// escolhe, e tocar na escolhida tira a reação.
@@ -60,7 +61,7 @@ class ItemReactionPicker extends StatelessWidget {
               child: Row(
                 children: [
                   for (final reaction in ItemReaction.values)
-                    Expanded(child: _option(reaction)),
+                    Expanded(child: _option(context, reaction)),
                 ],
               ),
             ),
@@ -70,13 +71,13 @@ class ItemReactionPicker extends StatelessWidget {
     );
   }
 
-  Widget _option(ItemReaction reaction) {
+  Widget _option(BuildContext context, ItemReaction reaction) {
     final isSelected = reaction == selected;
     return Semantics(
       container: true,
       button: true,
       selected: isSelected,
-      label: reaction.label,
+      label: reaction.labelIn(context.l10n),
       onTap: () => _select(isSelected ? null : reaction),
       child: Center(
         child: ItemReactionIcon(
