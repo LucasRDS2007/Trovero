@@ -98,60 +98,52 @@ class CategoryPage extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: Builder(
-          builder: (context) => Stack(
-            children: [
-              Positioned.fill(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AppBandHero.header(
-                        id: category.id,
-                        child: AppHeader(
-                          title: category.name,
-                          subtitle: context.l10n.itemCount(
-                            current.items.length,
+          builder: (context) => AppFloatingButton(
+            label: context.l10n.newItem,
+            onPressed: () =>
+                ItemFormPage.create(context, categoryId: category.id),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppBandHero.header(
+                    id: category.id,
+                    child: AppHeader(
+                      title: category.name,
+                      subtitle: context.l10n.itemCount(current.items.length),
+                      color: color,
+                      style: _headerStyle(current),
+                      actions: [
+                        if (current.items.length > 1)
+                          (
+                            icon: LucideIcons.arrowUpDown,
+                            tooltip: context.l10n.changeOrder,
+                            onPressed: () => _changeOrder(context),
                           ),
-                          color: color,
-                          style: _headerStyle(current),
-                          actions: [
-                            if (current.items.length > 1)
-                              (
-                                icon: LucideIcons.arrowUpDown,
-                                tooltip: context.l10n.changeOrder,
-                                onPressed: () => _changeOrder(context),
-                              ),
-                            (
-                              icon: LucideIcons.pencil,
-                              tooltip: context.l10n.editCategory,
-                              onPressed: () => Navigator.pushNamed(
-                                context,
-                                CategoryFormPage.route,
-                                arguments: category,
-                              ),
-                            ),
-                            (
-                              icon: LucideIcons.trash2,
-                              tooltip: context.l10n.deleteCategory,
-                              onPressed: () => _delete(context, current),
-                            ),
-                          ],
+                        (
+                          icon: LucideIcons.pencil,
+                          tooltip: context.l10n.editCategory,
+                          onPressed: () => Navigator.pushNamed(
+                            context,
+                            CategoryFormPage.route,
+                            arguments: category,
+                          ),
                         ),
-                      ),
-                      if (current.items.isEmpty)
-                        _empty(context, color)
-                      else
-                        _items(context, current, color),
-                    ],
+                        (
+                          icon: LucideIcons.trash2,
+                          tooltip: context.l10n.deleteCategory,
+                          onPressed: () => _delete(context, current),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                  if (current.items.isEmpty)
+                    _empty(context, color)
+                  else
+                    _items(context, current, color),
+                ],
               ),
-              AppFloatingButton(
-                label: context.l10n.newItem,
-                onPressed: () =>
-                    ItemFormPage.create(context, categoryId: category.id),
-              ),
-            ],
+            ),
           ),
         ),
       ),

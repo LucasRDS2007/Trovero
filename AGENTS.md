@@ -67,9 +67,9 @@ Regras dos itens:
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
 - As duas exclusões pedem confirmação antes.
-- Excluir um item não pede: a tela fecha e um aviso oferece Desfazer por 4 segundos,
+- Excluir um item não pede: a tela fecha e um aviso oferece Desfazer por 5 segundos,
   que traz o item com a foto e as coleções (`LocalRepository.restore`). O aviso ocupa o
-  lugar do botão "Novo item" (`AppFloatingButton.notice`).
+  lugar do botão "Novo item" (`AppNotice`).
 - O item pode ter um link (`ItemLink`), que abre pelos detalhes. Ao compartilhar um
   texto ou link de outro app, o `ShareReceiver` abre um item novo já preenchido; sem
   conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`, e
@@ -189,7 +189,8 @@ lib/
   hora e da bateria. Embaixo, cada tela soma o espaço da barra de navegação.
 
 ### Movimento
-- Rápido: até uns 300 ms. Quem desligou as animações no celular vê a troca direta
+- Rápido: até uns 300 ms. Uma placa que abre ou recolhe leva 400 ms, para dar para
+  acompanhar (`AppFacetPlate.foldDuration`). Quem desligou as animações no celular vê a troca direta
   (`MediaQuery.disableAnimationsOf`).
 - Toda tela entra pelo `AppPageTransitions`. A faixa tocada cresce até virar o topo da
   tela e volta ao lugar dela (`AppBandHero`). Ao excluir ou fechar várias telas de uma
@@ -304,7 +305,9 @@ Para criar um novo:
 - `AppInviteBand`: convite para uma ação em uma área vazia, como criar o primeiro registro.
 - `AppLoadingBands`: esqueleto de uma lista enquanto ela carrega, com um brilho que passa (`skeletonizer`).
 - `FirstLoadView` (em `features/sync`): o que uma área mostra até os dados da conta chegarem ao aparelho.
-- `AppFloatingButton`: botão de adicionar acima da barra de baixo.
+- `AppFloatingButton`: em volta de uma lista, o botão de adicionar acima da barra de baixo; ao descer a lista, fica só o "+".
+- `AppNotice`: aviso rápido embaixo da tela, com ícone e uma ação opcional. Use sempre ele, nunca um `SnackBar` direto.
+- `AppFacetPlate`: placa inclinada com o ícone em uma faceta, a forma do botão de adicionar e dos avisos.
 - `AppIconButton`: botão só com ícone.
 - `AppConfirmDialog`: confirmação antes de excluir uma categoria ou coleção, ou sair da conta.
 - `AppOptionsSheet`: painel de baixo com uma lista de opções.

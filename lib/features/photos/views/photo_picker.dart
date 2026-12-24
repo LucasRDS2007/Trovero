@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/photos/views/photo_crop_page.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/theme/category_color.dart';
+import 'package:trovero/shared/widgets/app_notice.dart';
 import 'package:trovero/shared/widgets/app_options_sheet.dart';
 
 enum _PhotoAction { adjust, replace, remove }
@@ -60,9 +61,11 @@ abstract final class PhotoPicker {
     } catch (_) {
       // A galeria falhou ou o arquivo não é uma imagem que o app abre.
       if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.photoFailed)));
+      AppNotice.show(
+        ScaffoldMessenger.of(context),
+        icon: LucideIcons.imageOff,
+        message: context.l10n.photoFailed,
+      );
     }
   }
 

@@ -18,7 +18,7 @@ import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band_hero.dart';
-import 'package:trovero/shared/widgets/app_floating_button.dart';
+import 'package:trovero/shared/widgets/app_notice.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
 
 /// Detalhes de um item.
@@ -43,11 +43,11 @@ class ItemPage extends StatelessWidget {
       await ItemReviewSheet.show(context, items.byId(item.id) ?? item);
     }
     if (!showHint || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        duration: const Duration(seconds: 6),
-        content: Text(context.l10n.statusShortcutTip),
-      ),
+    AppNotice.show(
+      ScaffoldMessenger.of(context),
+      icon: LucideIcons.lightbulb,
+      message: context.l10n.statusShortcutTip,
+      duration: const Duration(seconds: 6),
     );
   }
 
@@ -59,15 +59,13 @@ class ItemPage extends StatelessWidget {
     AppBandHero.skip(() => Navigator.pop(context));
 
     final undo = await deleting;
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        AppFloatingButton.notice(
-          message: l10n.itemDeleted(item.name),
-          actionLabel: l10n.undo,
-          onAction: undo,
-        ),
-      );
+    AppNotice.show(
+      messenger,
+      icon: LucideIcons.trash2,
+      message: l10n.itemDeleted(item.name),
+      actionLabel: l10n.undo,
+      onAction: undo,
+    );
   }
 
   void _changePhoto(BuildContext context, Item item, CategoryColor? color) {
@@ -85,7 +83,7 @@ class ItemPage extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final failed = context.l10n.openLinkFailed;
     if (await ItemLink.open(link)) return;
-    messenger.showSnackBar(SnackBar(content: Text(failed)));
+    AppNotice.show(messenger, icon: LucideIcons.unlink, message: failed);
   }
 
   @override

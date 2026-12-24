@@ -65,74 +65,68 @@ class CollectionPage extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: Builder(
-          builder: (context) => Stack(
-            children: [
-              Positioned.fill(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AppBandHero.header(
-                        id: collection.id,
-                        child: AppHeader(
-                          title: collection.name,
-                          subtitle: [
-                            ?collection.description,
-                            context.l10n.itemCount(current.items.length),
-                          ].join('\n'),
-                          isLargeTitle: true,
-                          color: colors.firstOrNull,
-                          isLoose: !isEmpty && colors.first == null,
-                          // Uma cor só já é a do próprio cabeçalho. Com foto, a
-                          // principal também.
-                          coverColors: colors.length < 2
-                              ? const []
-                              : collection.photo == null
-                              ? CategoryColor.basesOf(context, colors)
-                              : CategoryColor.coverOf(
-                                  context,
-                                  colors,
-                                  hasPhoto: true,
-                                ),
-                          photo: collection.photo,
-                          style: isEmpty
-                              ? AppHeaderStyle.slanted
-                              : AppHeaderStyle.flat,
-                          actions: [
-                            (
-                              icon: LucideIcons.pencil,
-                              tooltip: context.l10n.editCollection,
-                              onPressed: () => Navigator.pushNamed(
-                                context,
-                                CollectionFormPage.route,
-                                arguments: current,
-                              ),
+          builder: (context) => AppFloatingButton(
+            label: context.l10n.addItems,
+            onPressed: () => Navigator.pushNamed(
+              context,
+              AddItemsPage.route,
+              arguments: collection,
+            ),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppBandHero.header(
+                    id: collection.id,
+                    child: AppHeader(
+                      title: collection.name,
+                      subtitle: [
+                        ?collection.description,
+                        context.l10n.itemCount(current.items.length),
+                      ].join('\n'),
+                      isLargeTitle: true,
+                      color: colors.firstOrNull,
+                      isLoose: !isEmpty && colors.first == null,
+                      // Uma cor só já é a do próprio cabeçalho. Com foto, a
+                      // principal também.
+                      coverColors: colors.length < 2
+                          ? const []
+                          : collection.photo == null
+                          ? CategoryColor.basesOf(context, colors)
+                          : CategoryColor.coverOf(
+                              context,
+                              colors,
+                              hasPhoto: true,
                             ),
-                            (
-                              icon: LucideIcons.trash2,
-                              tooltip: context.l10n.deleteCollection,
-                              onPressed: () => _delete(context, current),
-                            ),
-                          ],
+                      photo: collection.photo,
+                      style: isEmpty
+                          ? AppHeaderStyle.slanted
+                          : AppHeaderStyle.flat,
+                      actions: [
+                        (
+                          icon: LucideIcons.pencil,
+                          tooltip: context.l10n.editCollection,
+                          onPressed: () => Navigator.pushNamed(
+                            context,
+                            CollectionFormPage.route,
+                            arguments: current,
+                          ),
                         ),
-                      ),
-                      if (isEmpty)
-                        _empty(context)
-                      else
-                        _items(context, current, colors),
-                    ],
+                        (
+                          icon: LucideIcons.trash2,
+                          tooltip: context.l10n.deleteCollection,
+                          onPressed: () => _delete(context, current),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                  if (isEmpty)
+                    _empty(context)
+                  else
+                    _items(context, current, colors),
+                ],
               ),
-              AppFloatingButton(
-                label: context.l10n.addItems,
-                onPressed: () => Navigator.pushNamed(
-                  context,
-                  AddItemsPage.route,
-                  arguments: collection,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

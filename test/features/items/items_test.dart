@@ -194,7 +194,7 @@ void main() {
     // O aviso some sozinho.
     await tap(tester, find.text('Duna'));
     await tap(tester, find.byTooltip('Excluir item'));
-    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
     expect(find.text('Desfazer'), findsNothing);
     expect(find.text('Novo item').hitTestable(), findsOne);

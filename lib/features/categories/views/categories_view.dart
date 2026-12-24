@@ -72,47 +72,39 @@ class CategoriesView extends StatelessWidget {
   }
 
   Widget _list(BuildContext context, List<CategorySummary> summaries) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                AppPageTitle(
-                  title: context.l10n.categories,
-                  actions: [
-                    AppIconButton(
-                      icon: LucideIcons.search,
-                      tooltip: context.l10n.searchEverything,
-                      onPressed: () =>
-                          Navigator.pushNamed(context, SearchPage.route),
-                    ),
-                    AppIconButton(
-                      icon: LucideIcons.plus,
-                      tooltip: context.l10n.newCategory,
-                      onPressed: () => _create(context),
-                    ),
-                  ],
+    return AppFloatingButton(
+      label: context.l10n.newItem,
+      onPressed: () => ItemFormPage.create(
+        context,
+        categoryId: context.read<CategoriesController>().onlyCategoryId,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            AppPageTitle(
+              title: context.l10n.categories,
+              actions: [
+                AppIconButton(
+                  icon: LucideIcons.search,
+                  tooltip: context.l10n.searchEverything,
+                  onPressed: () =>
+                      Navigator.pushNamed(context, SearchPage.route),
                 ),
-                AppBandList(
-                  bandHeight: AppBandContent.bandHeightOf(context),
-                  bottomInset: AppFloatingButton.clearanceOf(context),
-                  bands: [
-                    for (final summary in summaries) _band(context, summary),
-                  ],
+                AppIconButton(
+                  icon: LucideIcons.plus,
+                  tooltip: context.l10n.newCategory,
+                  onPressed: () => _create(context),
                 ),
               ],
             ),
-          ),
+            AppBandList(
+              bandHeight: AppBandContent.bandHeightOf(context),
+              bottomInset: AppFloatingButton.clearanceOf(context),
+              bands: [for (final summary in summaries) _band(context, summary)],
+            ),
+          ],
         ),
-        AppFloatingButton(
-          label: context.l10n.newItem,
-          onPressed: () => ItemFormPage.create(
-            context,
-            categoryId: context.read<CategoriesController>().onlyCategoryId,
-          ),
-        ),
-      ],
+      ),
     );
   }
 
