@@ -67,7 +67,19 @@ class ItemsController extends ChangeNotifier {
     ),
   );
 
-  Future<void> delete(Item item) => _repository.deleteAll([item]);
+  /// Exclui e devolve como desfazer. A foto fica na memória até lá.
+  Future<AsyncCallback> delete(Item item) async {
+    final photo = item.photo?.file;
+    final bytes = photo != null && photo.existsSync()
+        ? photo.readAsBytesSync()
+        : null;
+    await _repository.deleteAll([item]);
+
+    return () async {
+      if (!await _repository.restore(item) || bytes == null) return;
+      ImageStorage.instance.saveBytes(item.image!.fileName!, bytes);
+    };
+  }
 
   /// Ordem escolhida para os itens de uma categoria. O padrão é por status.
   ItemOrder orderOf(String categoryId) {

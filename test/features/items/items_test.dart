@@ -173,7 +173,7 @@ void main() {
     expect(saved.sync.createdAt, item.sync.createdAt);
   });
 
-  testWidgets('Excluir pede confirmação', (tester) async {
+  testWidgets('Excluir fecha a tela, e dá para desfazer', (tester) async {
     final books = await addCategory('Livros');
     await addItem('Duna', books);
     await addItem('Kindred', books);
@@ -181,13 +181,23 @@ void main() {
     await tap(tester, find.text('Livros'));
     await tap(tester, find.text('Duna'));
     await tap(tester, find.byTooltip('Excluir item'));
-    await tap(tester, find.text('Cancelar'));
-    expect(ItemRepository().getAll(), hasLength(2));
-
-    await tap(tester, find.byTooltip('Excluir item'));
-    await tap(tester, find.text('Excluir item'));
     expect(find.byType(ItemPage), findsNothing);
     expect(find.text('Duna'), findsNothing);
+    expect(ItemRepository().getAll().single.name, 'Kindred');
+
+    // O aviso fica no lugar do botão.
+    expect(find.text('Novo item').hitTestable(), findsNothing);
+    await tap(tester, find.text('Desfazer'));
+    expect(find.text('Duna').hitTestable(), findsOne);
+    expect(ItemRepository().getAll(), hasLength(2));
+
+    // O aviso some sozinho.
+    await tap(tester, find.text('Duna'));
+    await tap(tester, find.byTooltip('Excluir item'));
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Desfazer'), findsNothing);
+    expect(find.text('Novo item').hitTestable(), findsOne);
     expect(ItemRepository().getAll().single.name, 'Kindred');
   });
 

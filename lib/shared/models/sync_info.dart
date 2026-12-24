@@ -65,6 +65,9 @@ class SyncInfo {
     return SyncInfo(createdAt: createdAt, updatedAt: now, deletedAt: now);
   }
 
+  /// Cópia que deixa de estar excluída.
+  SyncInfo restored() => SyncInfo(createdAt: createdAt, updatedAt: updatedAt);
+
   Map<String, dynamic> toMap() => {
     'createdAt': createdAt.toIso8601String(),
     'updatedAt': updatedAt.toIso8601String(),

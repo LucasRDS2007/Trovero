@@ -90,6 +90,7 @@
   "orderByStatus": "Status",
   "orderByRecent": "Mais recentes",
   "orderByName": "Nome",
+  "orderByReaction": "Reação",
 
   "@_RESUMO_DA_CATEGORIA": {},
   "summaryEnjoying": "{count, plural, =1{1 item, curtindo {item}} other{{count} itens, curtindo {item}}}",
@@ -171,7 +172,9 @@
   "editItem": "Editar item",
   "saveItem": "Salvar item",
   "deleteItem": "Excluir item",
-  "deleteItemInCollections": "Ele também vai sair das suas coleções. Não dá para desfazer.",
+  "itemDeleted": "“{name}” foi excluído.",
+  "@itemDeleted": {"placeholders": {"name": {"type": "String"}}},
+  "undo": "Desfazer",
   "itemNameHint": "O que você quer descobrir?",
   "itemNameRequired": "Dê um nome para o item.",
   "itemNamePreview": "Nome do item",

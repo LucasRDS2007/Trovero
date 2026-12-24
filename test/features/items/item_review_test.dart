@@ -8,6 +8,7 @@ import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_reaction.dart';
 import 'package:trovero/features/items/models/item_review.dart';
 import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/items/views/widgets/item_band_content.dart';
 import 'package:trovero/features/items/views/widgets/item_reaction_icon.dart';
 import 'package:trovero/features/items/views/widgets/item_reaction_picker.dart';
 import 'package:trovero/features/items/views/widgets/item_reaction_stone.dart';
@@ -99,6 +100,27 @@ void main() {
     expect(
       Item.fromMap(CloudRow.toRecord(row)).review!.doneOn,
       DateTime(2020, 3, 9),
+    );
+  });
+
+  testWidgets('Ordena pela reação, da melhor para a pior', (tester) async {
+    for (final (name, rating) in [('Emma', 1), ('Ubik', 5), ('Kindred', 3)]) {
+      final item = Item.create(name: name, categoryId: books.id);
+      await ItemRepository().save(
+        item.withStatus(ItemStatus.done).withReview(ItemReview(rating: rating)),
+      );
+    }
+    await openCategory(tester);
+    await tap(tester, find.byTooltip('Mudar ordem'));
+    await tap(tester, find.text('Reação'));
+    expect(
+      [
+        for (final band in tester.widgetList<ItemBandContent>(
+          find.byType(ItemBandContent),
+        ))
+          band.item.name,
+      ],
+      ['Ubik', 'Kindred', 'Emma', 'Duna'],
     );
   });
 

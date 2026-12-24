@@ -72,6 +72,7 @@
   "orderByStatus": "Estado",
   "orderByRecent": "Más recientes",
   "orderByName": "Nombre",
+  "orderByReaction": "Reacción",
 
   "@_RESUMO_DA_CATEGORIA": {},
   "summaryEnjoying": "{count, plural, =1{1 ítem, disfrutando {item}} other{{count} ítems, disfrutando {item}}}",
@@ -130,7 +131,8 @@
   "editItem": "Editar ítem",
   "saveItem": "Guardar ítem",
   "deleteItem": "Eliminar ítem",
-  "deleteItemInCollections": "También saldrá de tus colecciones. No se puede deshacer.",
+  "itemDeleted": "“{name}” se eliminó.",
+  "undo": "Deshacer",
   "itemNameHint": "¿Qué quieres descubrir?",
   "itemNameRequired": "Ponle un nombre al ítem.",
   "itemNamePreview": "Nombre del ítem",

@@ -1,4 +1,5 @@
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_reaction.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/shared/utils.dart';
 
@@ -9,7 +10,10 @@ enum ItemOrder {
   /// concluídos.
   status,
   recent,
-  name;
+  name,
+
+  /// Da Joia rara ao Detestei. Os sem reação ficam no fim, por status.
+  reaction;
 
   /// [items] deve vir dos mais recentes para os mais antigos.
   List<Item> sort(List<Item> items) => switch (this) {
@@ -20,6 +24,11 @@ enum ItemOrder {
         ItemStatus.done,
       ])
         ...items.where((item) => item.status == status),
+    ],
+    reaction => [
+      for (final reaction in ItemReaction.values.reversed)
+        ...items.where((item) => item.reaction == reaction),
+      ...status.sort(items).where((item) => item.reaction == null),
     ],
     recent => items,
     name =>

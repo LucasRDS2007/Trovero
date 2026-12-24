@@ -250,6 +250,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get orderByName => 'Nome';
 
   @override
+  String get orderByReaction => 'Reação';
+
+  @override
   String summaryEnjoying(int count, String item) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -461,8 +464,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deleteItem => 'Excluir item';
 
   @override
-  String get deleteItemInCollections =>
-      'Ele também vai sair das suas coleções. Não dá para desfazer.';
+  String itemDeleted(String name) {
+    return '“$name” foi excluído.';
+  }
+
+  @override
+  String get undo => 'Desfazer';
 
   @override
   String get itemNameHint => 'O que você quer descobrir?';

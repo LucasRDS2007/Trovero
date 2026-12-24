@@ -23,6 +23,30 @@ class AppFloatingButton extends StatelessWidget {
   static double clearanceOf(BuildContext context) =>
       MediaQuery.paddingOf(context).bottom + _height + AppSizes.lg;
 
+  /// Aviso com uma ação, no lugar exato do botão, que volta quando ele some.
+  static SnackBar notice({
+    required String message,
+    required String actionLabel,
+    required VoidCallback onAction,
+  }) => SnackBar(
+    duration: const Duration(seconds: 4),
+    persist: false,
+    margin: const EdgeInsets.fromLTRB(AppSizes.lg, 0, AppSizes.lg, AppSizes.lg),
+    padding: const EdgeInsets.only(left: AppSizes.xl),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(_height / 2)),
+    ),
+    content: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _height),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        heightFactor: 1,
+        child: Text(message, maxLines: 2, overflow: TextOverflow.ellipsis),
+      ),
+    ),
+    action: SnackBarAction(label: actionLabel, onPressed: onAction),
+  );
+
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);

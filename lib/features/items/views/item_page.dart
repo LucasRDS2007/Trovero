@@ -17,8 +17,8 @@ import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
-import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_band_hero.dart';
+import 'package:trovero/shared/widgets/app_floating_button.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
 
 /// Detalhes de um item.
@@ -51,19 +51,23 @@ class ItemPage extends StatelessWidget {
     );
   }
 
+  /// Sem confirmação: em vez dela, dá para desfazer.
   Future<void> _delete(BuildContext context, Item item) async {
-    final controller = context.read<ItemsController>();
-    final confirmed = await AppConfirmDialog.show(
-      context,
-      title: context.l10n.deleteTitle(item.name),
-      message: item.collectionIds.isEmpty
-          ? context.l10n.cannotUndo
-          : context.l10n.deleteItemInCollections,
-      confirmLabel: context.l10n.deleteItem,
-    );
-    if (!confirmed || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final deleting = context.read<ItemsController>().delete(item);
     AppBandHero.skip(() => Navigator.pop(context));
-    await controller.delete(item);
+
+    final undo = await deleting;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        AppFloatingButton.notice(
+          message: l10n.itemDeleted(item.name),
+          actionLabel: l10n.undo,
+          onAction: undo,
+        ),
+      );
   }
 
   void _changePhoto(BuildContext context, Item item, CategoryColor? color) {

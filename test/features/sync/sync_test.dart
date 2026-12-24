@@ -127,6 +127,22 @@ void main() {
     expect(categories.getAll(), isEmpty);
   });
 
+  test('Desfazer uma exclusão já enviada volta nos outros aparelhos', () async {
+    final item = Item.create(name: 'Duna', categoryId: books().id);
+    await items.save(item);
+    await sync.sync();
+    await items.deleteAll([item]);
+    await sync.sync();
+
+    expect(await items.restore(item), isTrue);
+    await sync.sync();
+    await openDevice();
+    // Em um aparelho sem o registro, como depois de sair, não há o que desfazer.
+    expect(await items.restore(item), isFalse);
+    await sync.sync();
+    expect(items.getAll().single.name, 'Duna');
+  });
+
   test('Se mudou nos dois lados, vale a alteração mais recente', () async {
     Category renamed(Category category, String name) => category.edited(
       name: name,

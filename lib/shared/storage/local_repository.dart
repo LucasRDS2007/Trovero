@@ -77,6 +77,16 @@ abstract class LocalRepository<T extends SyncRecord<T>> {
   Future<void> save(T record) =>
       _box.put(record.id, record.withSync(record.sync.touched()).toMap());
 
+  /// Desfaz a exclusão de [record]. Devolve `false` se ele não está mais no aparelho,
+  /// como depois de sair da conta.
+  Future<bool> restore(T record) async {
+    final saved = _saved(record.id);
+    if (saved == null || !saved.sync.isDeleted) return false;
+    // Parte da versão excluída: a volta precisa ser a mais recente das duas.
+    await save(record.withSync(saved.sync.restored()));
+    return true;
+  }
+
   /// Marca como excluídos, sem apagar, para a sincronização avisar a nuvem.
   Future<void> deleteAll(Iterable<T> records) => _box.putAll({
     for (final record in records)

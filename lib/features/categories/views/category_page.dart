@@ -44,6 +44,8 @@ class CategoryPage extends StatelessWidget {
       confirmLabel: l10n.deleteCategoryConfirm(count),
     );
     if (!confirmed || !context.mounted) return;
+    // Um item excluído antes daqui não teria mais para onde voltar.
+    ScaffoldMessenger.of(context).clearSnackBars();
     AppBandHero.skip(() => Navigator.pop(context));
     await controller.delete(summary);
   }
@@ -59,6 +61,11 @@ class CategoryPage extends StatelessWidget {
       options: [
         for (final (order, icon, label) in [
           (ItemOrder.status, LucideIcons.gem, context.l10n.orderByStatus),
+          (
+            ItemOrder.reaction,
+            LucideIcons.sparkles,
+            context.l10n.orderByReaction,
+          ),
           (ItemOrder.recent, LucideIcons.clock, context.l10n.orderByRecent),
           (ItemOrder.name, LucideIcons.arrowDownAZ, context.l10n.orderByName),
         ])

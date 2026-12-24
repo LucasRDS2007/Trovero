@@ -496,6 +496,12 @@ abstract class AppLocalizations {
   /// **'Nome'**
   String get orderByName;
 
+  /// No description provided for @orderByReaction.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reação'**
+  String get orderByReaction;
+
   /// Embaixo do nome da categoria: o item que a pessoa está curtindo agora.
   ///
   /// In pt, this message translates to:
@@ -784,11 +790,17 @@ abstract class AppLocalizations {
   /// **'Excluir item'**
   String get deleteItem;
 
-  /// No description provided for @deleteItemInCollections.
+  /// No description provided for @itemDeleted.
   ///
   /// In pt, this message translates to:
-  /// **'Ele também vai sair das suas coleções. Não dá para desfazer.'**
-  String get deleteItemInCollections;
+  /// **'“{name}” foi excluído.'**
+  String itemDeleted(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get undo;
 
   /// No description provided for @itemNameHint.
   ///

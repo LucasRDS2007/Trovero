@@ -59,7 +59,7 @@ Regras dos itens:
   status, e o nome do status continua. Os desenhos têm poucas faces grandes, como o
   símbolo do app, e se distinguem só pela silhueta.
 - Em uma categoria, a ordem padrão é: Curtindo, Na lista e Concluído. O usuário pode
-  trocar para mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
+  trocar para reação (da melhor para a pior), mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
   categoria e fica no aparelho.
 - A busca olha nome e descrição de todos os itens, sem diferenciar acentos nem
   maiúsculas, com filtros por status, categoria e coleção.
@@ -67,6 +67,9 @@ Regras dos itens:
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
 - As duas exclusões pedem confirmação antes.
+- Excluir um item não pede: a tela fecha e um aviso oferece Desfazer por 4 segundos,
+  que traz o item com a foto e as coleções (`LocalRepository.restore`). O aviso ocupa o
+  lugar do botão "Novo item" (`AppFloatingButton.notice`).
 - O item pode ter um link (`ItemLink`), que abre pelos detalhes. Ao compartilhar um
   texto ou link de outro app, o `ShareReceiver` abre um item novo já preenchido; sem
   conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`, e
@@ -303,7 +306,7 @@ Para criar um novo:
 - `FirstLoadView` (em `features/sync`): o que uma área mostra até os dados da conta chegarem ao aparelho.
 - `AppFloatingButton`: botão de adicionar acima da barra de baixo.
 - `AppIconButton`: botão só com ícone.
-- `AppConfirmDialog`: confirmação antes de excluir.
+- `AppConfirmDialog`: confirmação antes de excluir uma categoria ou coleção, ou sair da conta.
 - `AppOptionsSheet`: painel de baixo com uma lista de opções.
 - `AppChip`: opção em pílula, para filtros e escolhas.
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.

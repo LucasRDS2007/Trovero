@@ -194,6 +194,19 @@ void main() {
     expect(find.byTooltip('Usar foto'), findsOneWidget);
   });
 
+  testWidgets('Desfazer a exclusão traz a foto de volta', (tester) async {
+    await openCategory(tester, itemsWithPhoto: ['Duna']);
+    final photo = ItemRepository().getAll().single.photo!.file;
+    final bytes = photo.readAsBytesSync();
+    await tap(tester, find.text('Duna'));
+    await tap(tester, find.byTooltip('Excluir item'));
+    expect(photo.existsSync(), isFalse);
+
+    await tap(tester, find.text('Desfazer'));
+    expect(ItemRepository().getAll().single.photo!.file.path, photo.path);
+    expect(photo.readAsBytesSync(), bytes);
+  });
+
   testWidgets('Fechar a edição mantém a foto que estava salva', (tester) async {
     await openCategory(tester, itemsWithPhoto: ['Duna']);
     await tap(tester, find.text('Duna'));

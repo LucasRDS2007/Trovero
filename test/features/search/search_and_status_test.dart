@@ -318,7 +318,6 @@ void main() {
       await tap(tester, find.text('Duna'));
       expect(find.byType(ItemPage), findsOneWidget);
       await tap(tester, find.byTooltip('Excluir item'));
-      await tap(tester, find.text('Excluir item'));
       expect(
         find.text('Você ainda não tem itens para buscar.'),
         findsOneWidget,

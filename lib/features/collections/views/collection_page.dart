@@ -39,6 +39,8 @@ class CollectionPage extends StatelessWidget {
       confirmLabel: context.l10n.deleteCollection,
     );
     if (!confirmed || !context.mounted) return;
+    // Um item excluído antes daqui não teria mais para onde voltar.
+    ScaffoldMessenger.of(context).clearSnackBars();
     AppBandHero.skip(() => Navigator.pop(context));
     await controller.delete(summary);
   }

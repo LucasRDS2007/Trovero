@@ -72,6 +72,7 @@
   "orderByStatus": "Status",
   "orderByRecent": "Most recent",
   "orderByName": "Name",
+  "orderByReaction": "Reaction",
 
   "@_RESUMO_DA_CATEGORIA": {},
   "summaryEnjoying": "{count, plural, =1{1 item, enjoying {item}} other{{count} items, enjoying {item}}}",
@@ -130,7 +131,8 @@
   "editItem": "Edit item",
   "saveItem": "Save item",
   "deleteItem": "Delete item",
-  "deleteItemInCollections": "It will also be removed from your collections. This can't be undone.",
+  "itemDeleted": "“{name}” was deleted.",
+  "undo": "Undo",
   "itemNameHint": "What do you want to discover?",
   "itemNameRequired": "Give the item a name.",
   "itemNamePreview": "Item name",
