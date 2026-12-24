@@ -12,6 +12,8 @@ class AppBandData {
     this.coverColors = const [],
     this.height,
     this.onTap,
+    this.id,
+    this.wrap,
   });
 
   final Color color;
@@ -25,6 +27,12 @@ class AppBandData {
   /// Só se for diferente da altura das outras.
   final double? height;
   final VoidCallback? onTap;
+
+  /// Identifica a faixa. Com ele, ela desliza quando muda de lugar na lista.
+  final String? id;
+
+  /// Envolve a faixa inteira, para gestos além do toque.
+  final Widget Function(Widget band)? wrap;
 }
 
 /// Faixas encaixadas umas nas outras, para qualquer quantidade.
@@ -55,6 +63,8 @@ class AppBandList extends StatelessWidget {
   /// Muda por qual inclinação a lista começa (ver `AppBand.index`).
   final int firstIndex;
 
+  static const Duration _slide = Duration(milliseconds: 320);
+
   @override
   Widget build(BuildContext context) {
     final tops = [0.0];
@@ -67,25 +77,36 @@ class AppBandList extends StatelessWidget {
       child: Stack(
         children: [
           for (final (index, band) in bands.indexed)
-            Positioned(
+            AnimatedPositioned(
+              key: band.id == null ? null : ValueKey(band.id),
+              duration:
+                  band.id == null || MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : _slide,
+              curve: Curves.easeInOutCubic,
               top: tops[index],
               left: 0,
               right: 0,
               height: band.height ?? bandHeight,
-              child: AppBand(
-                index: firstIndex + index,
-                color: band.color,
-                facetColor: band.facetColor,
-                photo: band.photo,
-                coverColors: band.coverColors,
-                hasDivider: index > 0,
-                closed: index == bands.length - 1,
-                onTap: band.onTap,
-                child: band.child,
-              ),
+              child: _band(band, index),
             ),
         ],
       ),
     );
+  }
+
+  Widget _band(AppBandData data, int index) {
+    final band = AppBand(
+      index: firstIndex + index,
+      color: data.color,
+      facetColor: data.facetColor,
+      photo: data.photo,
+      coverColors: data.coverColors,
+      hasDivider: index > 0,
+      closed: index == bands.length - 1,
+      onTap: data.onTap,
+      child: data.child,
+    );
+    return data.wrap?.call(band) ?? band;
   }
 }

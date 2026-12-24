@@ -31,8 +31,9 @@ lugares, cursos...), sem ficar preso a categorias predefinidas.
 - **Identificador do app:** `com.trovero.app`. Não pode mudar depois da publicação.
 - **Custo:** nenhum gasto até a publicação, incluindo hospedagem e banco.
 
-Fora da primeira versão: pesquisa automática de imagens, prioridade dos itens,
-tutorial inicial e entrar como convidado.
+Fora da primeira versão: pesquisa automática de imagens, prioridade dos itens
+e entrar como convidado. O tutorial inicial entra antes da publicação, quando as
+funções pararem de mudar, e deve ensinar o gesto de mudar o status pela lista.
 
 Regras dos itens:
 - Todo item tem uma categoria, com uma exceção: o item criado só para uma coleção
@@ -44,6 +45,10 @@ Regras dos itens:
 - Os status são sempre três. `Category.statusNames` guarda os três nomes, ou `null`
   para os nomes padrão; o item guarda só o id do status. Mostre o nome sempre com
   `ItemStatus.nameIn`. Item sem categoria usa os nomes padrão.
+- O status muda direto nas listas de itens (categoria, coleção e busca): tocar na
+  pedra ou segurar o item abre a meia-lua. A pedra tem um fundo redondo para parecer
+  tocável, pois ninguém adivinha o gesto. Uma dica aparece uma única vez, na terceira
+  mudança pela tela do item, só para quem ainda não usou o atalho.
 - Em uma categoria, a ordem padrão é: Curtindo, Na lista e Concluído. O usuário pode
   trocar para mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
   categoria e fica no aparelho.
@@ -243,7 +248,7 @@ Para criar um novo:
 - `AppBand`: faixa inclinada, a forma base das listas; com `photo` ou `coverColors`, a foto ou as cores viram uma faceta à direita.
 - `AppBandContent`: ícone, nome e resumo dentro de uma faixa.
 - `AppFacets`: cores lado a lado, com cortes inclinados.
-- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo. Uma linha sutil separa as faixas.
+- `AppBandList`: faixas encaixadas, para qualquer quantidade. A última sempre termina inclinada, com o fundo aparecendo embaixo. Uma linha sutil separa as faixas. Com `id`, a faixa desliza ao mudar de lugar.
 - `AppGhostBands`: faixas apagadas para telas vazias.
 - `AppInviteBand`: convite para uma ação em uma área vazia, como criar o primeiro registro.
 - `AppLoadingBands`: esqueleto de uma lista enquanto ela carrega, com um brilho que passa (`skeletonizer`).
@@ -259,6 +264,9 @@ Para criar um novo:
 - `showComingSoon`: aviso provisório de função que ainda não existe.
 - `HomeBottomBar` (em `features/home`): barra de baixo.
 - `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.
+- `ItemStatusArea` (em `features/items`): em volta de um item da lista, abre a meia-lua ao segurar.
+- `ItemStatusButton` (em `features/items`): pedra do status que abre a meia-lua com um toque, dentro da `ItemStatusArea`.
+- `ItemStatusWheel` (em `features/items`): a meia-lua com os três status.
 - `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
 - `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.

@@ -35,6 +35,26 @@ class ItemsController extends ChangeNotifier {
     if (item.status != status) await save(item.withStatus(status));
   }
 
+  /// Muda o status pela lista. Quem já conhece o atalho não precisa da dica.
+  Future<void> setStatusFromList(Item item, ItemStatus status) async {
+    await _settings.saveStatusChangesInDetails(_changesBeforeHint);
+    await setStatus(item, status);
+  }
+
+  /// Muda o status pela tela do item. Devolve `true` uma única vez, quando é hora
+  /// de contar que dá para mudar pela lista.
+  Future<bool> setStatusFromDetails(Item item, ItemStatus status) async {
+    if (item.status == status) return false;
+    await setStatus(item, status);
+
+    final changes = _settings.statusChangesInDetails;
+    if (changes >= _changesBeforeHint) return false;
+    await _settings.saveStatusChangesInDetails(changes + 1);
+    return changes + 1 == _changesBeforeHint;
+  }
+
+  static const int _changesBeforeHint = 3;
+
   /// Troca a foto do item e salva. Com `null`, remove.
   Future<void> setPhoto(Item item, Photo? photo) => save(
     item.withImage(

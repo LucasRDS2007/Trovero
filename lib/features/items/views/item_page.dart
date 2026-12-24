@@ -7,6 +7,7 @@ import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_link.dart';
+import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
@@ -24,6 +25,24 @@ class ItemPage extends StatelessWidget {
 
   /// Como o item estava ao abrir a tela.
   final Item item;
+
+  Future<void> _setStatus(
+    BuildContext context,
+    Item item,
+    ItemStatus status,
+  ) async {
+    final showHint = await context.read<ItemsController>().setStatusFromDetails(
+      item,
+      status,
+    );
+    if (!showHint || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        duration: Duration(seconds: 6),
+        content: Text('Dica: segure o item na lista para mudar mais rápido.'),
+      ),
+    );
+  }
 
   Future<void> _delete(BuildContext context, Item item) async {
     final controller = context.read<ItemsController>();
@@ -154,8 +173,7 @@ class ItemPage extends StatelessWidget {
         ItemStatusPicker(
           selected: item.status,
           names: statusNames,
-          onSelected: (status) =>
-              context.read<ItemsController>().setStatus(item, status),
+          onSelected: (status) => _setStatus(context, item, status),
           color: ink,
           onColor: AppColors.of(context).surface,
         ),

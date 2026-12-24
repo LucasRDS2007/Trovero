@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:trovero/features/items/models/item.dart';
-import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
+import 'package:trovero/features/items/views/widgets/item_status_button.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
@@ -29,15 +29,15 @@ class ItemBandContent extends StatelessWidget {
   static const double _minBandHeight = 116;
   static const double _gap = 2;
 
-  /// Entre o nome ou a descrição e o status, quando ele fica embaixo.
-  static const double _statusGap = 10;
-
   /// Folga para o texto não encostar nas bordas inclinadas.
   static const double _breathing = 8;
   static const int _nameLines = 2;
 
   /// Abaixo disso, o status aparece só com o ícone, para sobrar espaço ao nome.
   static const double _minWidthForStatus = 300;
+
+  /// Quanto da largura um nome de status comprido pode ocupar.
+  static const double _maxStatusShare = .42;
 
   static TextStyle _nameStyle(BuildContext context) => Theme.of(
     context,
@@ -51,9 +51,10 @@ class ItemBandContent extends StatelessWidget {
   static double photoBandHeightOf(BuildContext context) => math.max(
     AppBand.photoHeight,
     _textHeight(context) +
-        _statusGap +
-        _lineHeight(context, _small(context)) +
-        _breathing,
+        math.max(
+          ItemStatusButton.height,
+          _lineHeight(context, _small(context)),
+        ),
   );
 
   static TextStyle _small(BuildContext context) =>
@@ -82,7 +83,7 @@ class ItemBandContent extends StatelessWidget {
         final width =
             constraints.maxWidth / MediaQuery.textScalerOf(context).scale(1);
         return Row(
-          spacing: AppSizes.xl,
+          spacing: AppSizes.md,
           children: [
             Expanded(
               child: Column(
@@ -104,16 +105,20 @@ class ItemBandContent extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                  if (hasPhoto)
-                    Padding(
-                      padding: const EdgeInsets.only(top: _statusGap - _gap),
-                      child: _status(small),
-                    ),
+                  if (hasPhoto) _status(small),
                 ],
               ),
             ),
             if (!hasPhoto)
-              _status(small, showName: width >= _minWidthForStatus),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(
+                    ItemStatusButton.height,
+                    constraints.maxWidth * _maxStatusShare,
+                  ),
+                ),
+                child: _status(small, showName: width >= _minWidthForStatus),
+              ),
           ],
         );
       },
@@ -121,26 +126,11 @@ class ItemBandContent extends StatelessWidget {
   }
 
   Widget _status(TextStyle style, {bool showName = true}) {
-    final name = item.status.nameIn(statusNames);
-    return Semantics(
-      label: name,
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 7,
-        children: [
-          ItemStatusIcon(status: item.status, color: ink),
-          if (showName)
-            Flexible(
-              child: Text(
-                name,
-                style: style.copyWith(fontWeight: FontWeight.w600),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-        ],
-      ),
+    return ItemStatusButton(
+      status: item.status,
+      names: statusNames,
+      color: ink,
+      nameStyle: showName ? style.copyWith(fontWeight: FontWeight.w600) : null,
     );
   }
 }

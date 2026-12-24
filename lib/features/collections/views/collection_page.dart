@@ -10,6 +10,7 @@ import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
+import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -187,6 +188,9 @@ class CollectionPage extends StatelessWidget {
   ) {
     final photo = item.photo;
     return AppBandData(
+      id: item.id,
+      wrap: (band) =>
+          ItemStatusArea(item: item, statusNames: statusNames, child: band),
       color: colors.base,
       facetColor: colors.facet,
       photo: photo,

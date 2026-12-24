@@ -27,7 +27,7 @@ class AccountStorage {
   Future<void> clear() async {
     await _storage.clearRecords();
     ImageStorage.instance.deleteAll();
-    await SettingsRepository().clearItemOrders();
+    await SettingsRepository().clearAccountSettings();
     final cursors = _storage.settings.keys.where(
       (key) => '$key'.startsWith(_cursorKey),
     );

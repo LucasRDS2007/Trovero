@@ -11,6 +11,7 @@ import 'package:trovero/features/items/models/item_order.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
+import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -207,6 +208,9 @@ class CategoryPage extends StatelessWidget {
     final tint = color.tint(context, index);
     final photo = item.photo;
     return AppBandData(
+      id: item.id,
+      wrap: (band) =>
+          ItemStatusArea(item: item, statusNames: statusNames, child: band),
       color: tint.base,
       facetColor: tint.facet,
       photo: photo,

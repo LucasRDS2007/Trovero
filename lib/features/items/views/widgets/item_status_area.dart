@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:trovero/features/items/controllers/items_controller.dart';
+import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/items/views/widgets/item_status_wheel.dart';
+
+/// Deixa mudar o status do [item] direto na lista: segurar abre a meia-lua
+/// ([ItemStatusWheel]), arrastar escolhe e soltar confirma.
+///
+/// O `ItemStatusButton` dentro do [child] abre a mesma meia-lua com um toque.
+class ItemStatusArea extends StatefulWidget {
+  const ItemStatusArea({
+    super.key,
+    required this.item,
+    required this.child,
+    this.statusNames,
+  });
+
+  final Item item;
+  final Widget child;
+
+  /// Nomes dos status na categoria (ver `ItemStatus.nameIn`).
+  final List<String>? statusNames;
+
+  /// A área em volta de [context], ou `null` em listas que não mudam o status.
+  static ItemStatusAreaState? maybeOf(BuildContext context) =>
+      context.findAncestorStateOfType<ItemStatusAreaState>();
+
+  @override
+  State<ItemStatusArea> createState() => ItemStatusAreaState();
+}
+
+class ItemStatusAreaState extends State<ItemStatusArea> {
+  GlobalKey<ItemStatusWheelState>? _wheel;
+  OverlayEntry? _entry;
+
+  /// Faz o voltar do celular fechar a meia-lua, e não a tela.
+  LocalHistoryEntry? _history;
+
+  /// Abre em volta de [position], na tela. Com [isHeld], o dedo ainda está nela.
+  void open(Offset position, {bool isHeld = false}) {
+    if (_entry != null) return;
+
+    final overlay = Overlay.of(context, rootOverlay: true);
+    final box = overlay.context.findRenderObject()! as RenderBox;
+    final wheel = GlobalKey<ItemStatusWheelState>();
+    final entry = OverlayEntry(
+      builder: (_) => ItemStatusWheel(
+        key: wheel,
+        anchor: box.globalToLocal(position),
+        current: widget.item.status,
+        names: widget.statusNames,
+        isHeld: isHeld,
+        onSelected: _select,
+        onClosed: _remove,
+      ),
+    );
+    final history = LocalHistoryEntry(
+      impliesAppBarDismissal: false,
+      onRemove: () {
+        _history = null;
+        // Já é `null` se quem saiu foi a lista inteira.
+        _wheel?.currentState?.close();
+      },
+    );
+    _wheel = wheel;
+    _entry = entry;
+    _history = history;
+    overlay.insert(entry);
+    ModalRoute.of(context)?.addLocalHistoryEntry(history);
+    HapticFeedback.mediumImpact();
+  }
+
+  void _select(ItemStatus status) =>
+      context.read<ItemsController>().setStatusFromList(widget.item, status);
+
+  void _remove() {
+    _entry
+      ?..remove()
+      ..dispose();
+    _entry = null;
+    _wheel = null;
+    _history?.remove();
+  }
+
+  @override
+  void dispose() {
+    _remove();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      // O leitor de tela usa o botão da pedra.
+      excludeFromSemantics: true,
+      onLongPressStart: (details) => open(details.globalPosition, isHeld: true),
+      onLongPressMoveUpdate: (details) =>
+          _wheel?.currentState?.track(details.globalPosition),
+      onLongPressEnd: (_) => _wheel?.currentState?.release(),
+      onLongPressCancel: () => _wheel?.currentState?.close(),
+      child: widget.child,
+    );
+  }
+}

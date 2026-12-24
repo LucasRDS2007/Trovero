@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/items/models/item.dart';
-import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
+import 'package:trovero/features/items/views/widgets/item_status_area.dart';
+import 'package:trovero/features/items/views/widgets/item_status_button.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/theme/category_icon.dart';
 import 'package:trovero/shared/widgets/app_photo.dart';
 
-/// Linha de um item em listas que misturam categorias.
+/// Linha de um item em listas que misturam categorias. O status muda ali mesmo,
+/// menos em listas de escolha.
 class ItemTile extends StatelessWidget {
   const ItemTile({
     super.key,
@@ -32,6 +34,16 @@ class ItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isSelected != null) return _tile(context);
+    return ItemStatusArea(
+      item: item,
+      statusNames: category?.statusNames,
+      // Embaixo da área, para o botão da pedra encontrá-la.
+      child: Builder(builder: _tile),
+    );
+  }
+
+  Widget _tile(BuildContext context) {
     final colors = AppColors.of(context);
     final texts = Theme.of(context).textTheme;
     final status = item.status.nameIn(category?.statusNames);
@@ -85,10 +97,10 @@ class ItemTile extends StatelessWidget {
               if (isSelected case final isSelected?)
                 _check(colors, isSelected)
               else
-                ItemStatusIcon(
+                ItemStatusButton(
                   status: item.status,
+                  names: category?.statusNames,
                   color: colors.textSecondary,
-                  size: 20,
                 ),
             ],
           ),
