@@ -1,4 +1,4 @@
-import 'package:trovero/features/tutorial/views/tutorial_page.dart';
+import 'package:trovero/features/tutorial/views/how_to_use_page.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +65,7 @@ class ProfileView extends StatelessWidget {
                 AppLinkTile(
                   icon: LucideIcons.graduationCap,
                   label: context.l10n.howToUse,
-                  onTap: () => Navigator.pushNamed(context, TutorialPage.route),
+                  onTap: () => Navigator.pushNamed(context, HowToUsePage.route),
                 ),
                 _deleteAccountButton(context),
               ],

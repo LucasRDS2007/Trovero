@@ -42,7 +42,9 @@ passo, e só o alvo dele fica aceso (`TutorialSpotlight`). Não crie telas de im
 - O passo é descoberto pelo que já foi criado e pela tela aberta (`TutorialController`). Mudou
   o fluxo de uma dessas telas, confira o tutorial.
 - Abre sozinho uma vez, com a conta vazia, e de novo pelo Perfil. Atalhos e funções extras não
-  entram nele: vão ficar em uma lista para consultar, também no Perfil.
+  entram nele: ficam em Como usar o Trovero (`HowToUsePage`), no Perfil, uma lista para
+  consultar. Cada recurso (`AppTip`) tem o passo a passo e um exemplo; os gestos dão para treinar
+  ali, com itens que não são da conta. Recurso novo que ninguém adivinha entra nela.
 
 Regras dos itens:
 - Todo item tem uma categoria, com uma exceção: o item criado só para uma coleção
@@ -415,4 +417,5 @@ Para criar um novo:
 - `TutorialGuide` e `TutorialProgress` (em `features/tutorial`): o guia do tutorial e as facetas que contam as partes.
 - `TutorialSpotlight` (em `features/tutorial`): escurece o app e deixa tocável só o alvo do passo.
 - `TutorialSandbox` (em `features/tutorial`): troca os dados da conta por outros de treino.
+- `TipPractice` e `TipExample` (em `features/tutorial`): lista de treino de um gesto e exemplo parado de um recurso, nas telas de Como usar.
 - `TutorialLauncher` (em `features/tutorial`): em volta da Home, abre o tutorial para quem está começando.

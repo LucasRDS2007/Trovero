@@ -1756,6 +1756,24 @@ abstract class AppLocalizations {
   /// **'Como usar o Trovero'**
   String get howToUse;
 
+  /// No description provided for @tutorial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tutorial'**
+  String get tutorial;
+
+  /// No description provided for @howToUseHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprenda o básico ou veja um recurso'**
+  String get howToUseHelp;
+
+  /// No description provided for @tutorialSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'O básico, passo a passo'**
+  String get tutorialSummary;
+
   /// No description provided for @tutorialKeep.
   ///
   /// In pt, this message translates to:
@@ -1773,6 +1791,138 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Tudo guardado na sua conta.'**
   String get tutorialKept;
+
+  /// No description provided for @tipPractice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Experimente aqui'**
+  String get tipPractice;
+
+  /// No description provided for @tipExampleCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filmes'**
+  String get tipExampleCategory;
+
+  /// Filme antigo usado de exemplo, com o nome que tem em cada país.
+  ///
+  /// In pt, this message translates to:
+  /// **'Viagem à Lua'**
+  String get tipExampleItem;
+
+  /// No description provided for @tipExampleOtherItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrópolis'**
+  String get tipExampleOtherItem;
+
+  /// No description provided for @tipStatusTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mudar o status'**
+  String get tipStatusTitle;
+
+  /// No description provided for @tipStatusSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segure o item na lista'**
+  String get tipStatusSummary;
+
+  /// Um passo por linha, separados por \n. A tela numera os passos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na lista, segure um item. Os três status aparecem em volta do dedo.\nArraste até o status que você quer e solte.\nSe preferir, toque na pedra do item e escolha.'**
+  String get tipStatusSteps;
+
+  /// No description provided for @tipWantedSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dois toques no item'**
+  String get tipWantedSummary;
+
+  /// No description provided for @tipWantedSteps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Na lista, toque duas vezes em um item que você ainda não começou.\nEle ganha o anel e sobe para o começo.\nPara tirar a marca, toque duas vezes de novo.'**
+  String get tipWantedSteps;
+
+  /// No description provided for @tipProgressSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Episódio, página ou fase'**
+  String get tipProgressSummary;
+
+  /// No description provided for @tipProgressSteps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao criar ou editar uma categoria, ligue Guardar onde parei.\nAbra um item que você está curtindo e toque em Anotar onde parei.\nA anotação aparece na lista, embaixo do nome.'**
+  String get tipProgressSteps;
+
+  /// Livro clássico conhecido por quem fala o idioma.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dom Casmurro'**
+  String get tipProgressItem;
+
+  /// No description provided for @tipProgressExample.
+  ///
+  /// In pt, this message translates to:
+  /// **'página 120'**
+  String get tipProgressExample;
+
+  /// No description provided for @tipDrawTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sorteio'**
+  String get tipDrawTitle;
+
+  /// No description provided for @tipDrawSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'O app escolhe por você'**
+  String get tipDrawSummary;
+
+  /// No description provided for @tipDrawSteps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no dado, no topo da tela Categorias, de uma categoria ou de uma coleção.\nO app sorteia algo que você ainda não começou. Comece a curtir ou sorteie outro.\nO dado só aparece com dois ou mais itens para sortear.'**
+  String get tipDrawSteps;
+
+  /// No description provided for @tipReceiveTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber de outros apps'**
+  String get tipReceiveTitle;
+
+  /// No description provided for @tipReceiveSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um item novo, já preenchido'**
+  String get tipReceiveSummary;
+
+  /// No description provided for @tipReceiveSteps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em outro app, como a Netflix ou o Google Maps, toque em Compartilhar.\nEscolha o Trovero na lista de apps.\nConfira o item, que já vem preenchido, e salve. Fotos e prints também funcionam.'**
+  String get tipReceiveSteps;
+
+  /// No description provided for @tipCardsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cartões'**
+  String get tipCardsTitle;
+
+  /// No description provided for @tipCardsSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagens para mandar aos amigos'**
+  String get tipCardsSummary;
+
+  /// No description provided for @tipCardsSteps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abra um item ou uma coleção, toque em ⋯ e depois em Compartilhar.\nEscolha o formato e toque em Enviar. Suas observações nunca aparecem.\nO seu ano também vira cartão: abra Suas joias, no Perfil.'**
+  String get tipCardsSteps;
 
   /// No description provided for @tutorialSkip.
   ///

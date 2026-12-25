@@ -1087,6 +1087,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get howToUse => 'How to use Trovero';
 
   @override
+  String get tutorial => 'Tutorial';
+
+  @override
+  String get howToUseHelp => 'Learn the basics or look up a feature';
+
+  @override
+  String get tutorialSummary => 'The basics, step by step';
+
+  @override
   String get tutorialKeep => 'Keep what I made';
 
   @override
@@ -1094,6 +1103,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorialKept => 'All saved to your account.';
+
+  @override
+  String get tipPractice => 'Try it here';
+
+  @override
+  String get tipExampleCategory => 'Movies';
+
+  @override
+  String get tipExampleItem => 'A Trip to the Moon';
+
+  @override
+  String get tipExampleOtherItem => 'Metropolis';
+
+  @override
+  String get tipStatusTitle => 'Change the status';
+
+  @override
+  String get tipStatusSummary => 'Hold the item in the list';
+
+  @override
+  String get tipStatusSteps =>
+      'In a list, hold an item. The three statuses appear around your finger.\nDrag to the status you want and let go.\nIf you prefer, tap the item\'s gem and choose.';
+
+  @override
+  String get tipWantedSummary => 'Double-tap the item';
+
+  @override
+  String get tipWantedSteps =>
+      'In a list, double-tap an item you haven\'t started yet.\nIt gets the ring and moves to the top.\nTo remove the mark, double-tap again.';
+
+  @override
+  String get tipProgressSummary => 'Episode, page or level';
+
+  @override
+  String get tipProgressSteps =>
+      'When you create or edit a category, turn on Keep where I left off.\nOpen an item you\'re enjoying and tap Note where I left off.\nThe note shows in the list, below the name.';
+
+  @override
+  String get tipProgressItem => 'Moby Dick';
+
+  @override
+  String get tipProgressExample => 'page 120';
+
+  @override
+  String get tipDrawTitle => 'Random pick';
+
+  @override
+  String get tipDrawSummary => 'The app chooses for you';
+
+  @override
+  String get tipDrawSteps =>
+      'Tap the dice at the top of the Categories screen, a category or a collection.\nThe app picks something you haven\'t started yet. Start enjoying it or pick another.\nThe dice only show up with two or more items to pick from.';
+
+  @override
+  String get tipReceiveTitle => 'From other apps';
+
+  @override
+  String get tipReceiveSummary => 'A new item, already filled in';
+
+  @override
+  String get tipReceiveSteps =>
+      'In another app, like Netflix or Google Maps, tap Share.\nChoose Trovero in the list of apps.\nCheck the item, already filled in, and save. Photos and screenshots work too.';
+
+  @override
+  String get tipCardsTitle => 'Cards';
+
+  @override
+  String get tipCardsSummary => 'Images to send to friends';
+
+  @override
+  String get tipCardsSteps =>
+      'Open an item or a collection, tap ⋯ and then Share.\nChoose the format and tap Send. Your notes never appear.\nYour year becomes a card too: open Your gems, in Profile.';
 
   @override
   String get tutorialSkip => 'Skip';

@@ -93,6 +93,26 @@ void main() {
     );
   }
 
+  testWidgets('Em Como usar, o gesto é treinado sem mexer na conta', (
+    tester,
+  ) async {
+    await tester.pumpWidget(signedInApp());
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Perfil'));
+    await tester.ensureVisible(find.text('Como usar o Trovero'));
+    await tap(tester, find.text('Como usar o Trovero'));
+    await tap(tester, find.text('Mudar o status'));
+    await tester.ensureVisible(find.byType(ItemStatusButton).last);
+    await tester.pumpAndSettle();
+    await tap(tester, find.byType(ItemStatusButton));
+    await tap(tester, find.text('Concluído'));
+
+    expect(find.byType(ItemStatusButton), findsNWidgets(2));
+    expect(find.text('Concluído'), findsOne);
+    expect(find.text('Como foi?'), findsNothing);
+    expect(ItemRepository().isEmpty, isTrue);
+  });
+
   testWidgets('Abre sozinho uma vez só, mesmo para quem pula', (tester) async {
     await open(tester);
     await tap(tester, find.text('Pular'));

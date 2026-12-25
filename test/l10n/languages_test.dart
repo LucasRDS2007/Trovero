@@ -16,6 +16,9 @@ import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/search/views/search_page.dart';
+import 'package:trovero/features/tutorial/models/app_tip.dart';
+import 'package:trovero/features/tutorial/views/how_to_use_page.dart';
+import 'package:trovero/features/tutorial/views/tip_page.dart';
 import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
@@ -181,6 +184,10 @@ void main() {
           await visit(CollectionFormPage.route);
           await visit(SearchPage.route);
           await visit(TutorialPage.route);
+          await visit(HowToUsePage.route);
+          for (final tip in AppTip.values) {
+            await visit(TipPage.route, arguments: tip);
+          }
           await visit(
             ItemFormPage.route,
             arguments: (

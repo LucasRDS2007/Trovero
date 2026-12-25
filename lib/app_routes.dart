@@ -38,6 +38,9 @@ import 'package:trovero/features/share/controllers/share_card_controller.dart';
 import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/features/share/views/share_receiver.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
+import 'package:trovero/features/tutorial/models/app_tip.dart';
+import 'package:trovero/features/tutorial/views/how_to_use_page.dart';
+import 'package:trovero/features/tutorial/views/tip_page.dart';
 import 'package:trovero/features/tutorial/views/tutorial_launcher.dart';
 import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/l10n/l10n.dart';
@@ -108,6 +111,9 @@ class AppRoutes {
       context.read<SettingsRepository>().saveTutorialSeen();
       return const TutorialPage();
     },
+    HowToUsePage.route: (_) => const HowToUsePage(),
+    TipPage.route: (context) =>
+        TipPage(tip: ModalRoute.of(context)!.settings.arguments as AppTip),
     ItemDrawPage.route: (context) {
       final items = ModalRoute.of(context)!.settings.arguments as List<Item>;
       return ChangeNotifierProvider(

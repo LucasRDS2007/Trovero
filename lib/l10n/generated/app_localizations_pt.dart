@@ -1087,6 +1087,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get howToUse => 'Como usar o Trovero';
 
   @override
+  String get tutorial => 'Tutorial';
+
+  @override
+  String get howToUseHelp => 'Aprenda o básico ou veja um recurso';
+
+  @override
+  String get tutorialSummary => 'O básico, passo a passo';
+
+  @override
   String get tutorialKeep => 'Guardar o que criei';
 
   @override
@@ -1094,6 +1103,78 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tutorialKept => 'Tudo guardado na sua conta.';
+
+  @override
+  String get tipPractice => 'Experimente aqui';
+
+  @override
+  String get tipExampleCategory => 'Filmes';
+
+  @override
+  String get tipExampleItem => 'Viagem à Lua';
+
+  @override
+  String get tipExampleOtherItem => 'Metrópolis';
+
+  @override
+  String get tipStatusTitle => 'Mudar o status';
+
+  @override
+  String get tipStatusSummary => 'Segure o item na lista';
+
+  @override
+  String get tipStatusSteps =>
+      'Na lista, segure um item. Os três status aparecem em volta do dedo.\nArraste até o status que você quer e solte.\nSe preferir, toque na pedra do item e escolha.';
+
+  @override
+  String get tipWantedSummary => 'Dois toques no item';
+
+  @override
+  String get tipWantedSteps =>
+      'Na lista, toque duas vezes em um item que você ainda não começou.\nEle ganha o anel e sobe para o começo.\nPara tirar a marca, toque duas vezes de novo.';
+
+  @override
+  String get tipProgressSummary => 'Episódio, página ou fase';
+
+  @override
+  String get tipProgressSteps =>
+      'Ao criar ou editar uma categoria, ligue Guardar onde parei.\nAbra um item que você está curtindo e toque em Anotar onde parei.\nA anotação aparece na lista, embaixo do nome.';
+
+  @override
+  String get tipProgressItem => 'Dom Casmurro';
+
+  @override
+  String get tipProgressExample => 'página 120';
+
+  @override
+  String get tipDrawTitle => 'Sorteio';
+
+  @override
+  String get tipDrawSummary => 'O app escolhe por você';
+
+  @override
+  String get tipDrawSteps =>
+      'Toque no dado, no topo da tela Categorias, de uma categoria ou de uma coleção.\nO app sorteia algo que você ainda não começou. Comece a curtir ou sorteie outro.\nO dado só aparece com dois ou mais itens para sortear.';
+
+  @override
+  String get tipReceiveTitle => 'Receber de outros apps';
+
+  @override
+  String get tipReceiveSummary => 'Um item novo, já preenchido';
+
+  @override
+  String get tipReceiveSteps =>
+      'Em outro app, como a Netflix ou o Google Maps, toque em Compartilhar.\nEscolha o Trovero na lista de apps.\nConfira o item, que já vem preenchido, e salve. Fotos e prints também funcionam.';
+
+  @override
+  String get tipCardsTitle => 'Cartões';
+
+  @override
+  String get tipCardsSummary => 'Imagens para mandar aos amigos';
+
+  @override
+  String get tipCardsSteps =>
+      'Abra um item ou uma coleção, toque em ⋯ e depois em Compartilhar.\nEscolha o formato e toque em Enviar. Suas observações nunca aparecem.\nO seu ano também vira cartão: abra Suas joias, no Perfil.';
 
   @override
   String get tutorialSkip => 'Pular';
