@@ -206,6 +206,37 @@ void main() {
       expect(find.text('Abrir exemplo.com'), findsOneWidget);
     });
 
+    testWidgets('uma imagem vira a foto do item, sem o nome do arquivo', (
+      tester,
+    ) async {
+      await CategoryRepository().save(
+        Category.create(
+          name: 'Lugares',
+          iconKey: 'travel',
+          colorKey: 'blue',
+          statusNames: null,
+        ),
+      );
+      final image = File('${folder.path}/recebida.jpg')
+        ..writeAsStringSync('foto');
+      waiting = {
+        'text': 'IMG_2031.jpg',
+        'title': 'IMG_2031.jpg',
+        'image': image.path,
+      };
+      await tester.pumpWidget(signedInApp());
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Mudar foto'), findsOneWidget);
+      expect(find.text('IMG_2031.jpg'), findsNothing);
+
+      await tester.enterText(find.byType(TextFormField).first, 'Praia');
+      await tester.tap(find.text('Salvar item'));
+      await tester.pumpAndSettle();
+      final saved = ItemRepository().getAll().single;
+      expect(saved.photo!.file.readAsStringSync(), 'foto');
+      expect(image.existsSync(), isFalse);
+    });
+
     testWidgets('completa o nome e a foto, sem apagar o que foi digitado', (
       tester,
     ) async {

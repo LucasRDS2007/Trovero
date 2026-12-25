@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:trovero/features/share/models/shared_content.dart';
 
@@ -9,13 +11,19 @@ class ShareRepository {
   static const MethodChannel _channel = MethodChannel('com.trovero.app/share');
 
   /// O que está esperando, ou `null`. Cada conteúdo é entregue uma vez só.
+  /// Falha com [PlatformException] se for uma imagem que não abre.
   Future<SharedContent?> take() async {
     try {
       final shared = await _channel.invokeMapMethod<String, String?>('take');
-      final text = shared?['text'];
-      return text == null || text.trim().isEmpty
+      final text = (shared?['text'] ?? '').trim();
+      final image = shared?['image'];
+      return text.isEmpty && image == null
           ? null
-          : SharedContent.parse(text: text, title: shared!['title']);
+          : SharedContent.parse(
+              text: text,
+              title: shared!['title'],
+              image: image == null ? null : File(image),
+            );
     } on MissingPluginException {
       return null; // Só existe no Android.
     }

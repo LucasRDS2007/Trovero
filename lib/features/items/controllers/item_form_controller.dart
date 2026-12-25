@@ -42,6 +42,9 @@ class ItemFormController extends ChangeNotifier {
       notes = TextEditingController(text: arguments.item?.notes) {
     // A prévia acompanha o nome digitado.
     name.addListener(notifyListeners);
+    if (arguments.shared?.image case final image?) {
+      _useTemporary(image);
+    }
     if (arguments.shared?.link case final link?) _fillFromLink(link);
   }
 
@@ -77,7 +80,9 @@ class ItemFormController extends ChangeNotifier {
   /// Buscando o título e a foto do link compartilhado.
   bool get isFillingFromLink => _isFillingFromLink;
   bool _isFillingFromLink = false;
-  File? _linkPhoto;
+
+  /// A foto que veio de outro app ou do link.
+  File? _temporaryPhoto;
   bool _isDisposed = false;
 
   bool _submitted = false;
@@ -120,12 +125,16 @@ class ItemFormController extends ChangeNotifier {
         file.deleteSync();
         return;
       }
-      _linkPhoto = file;
-      selectPhoto((file: file, crop: null));
+      _useTemporary(file);
     } finally {
       _isFillingFromLink = false;
       if (!_isDisposed) notifyListeners();
     }
+  }
+
+  void _useTemporary(File file) {
+    _temporaryPhoto = file;
+    selectPhoto((file: file, crop: null));
   }
 
   void selectCategory(String? id) {
@@ -206,7 +215,9 @@ class ItemFormController extends ChangeNotifier {
   void dispose() {
     _isDisposed = true;
     // Ao salvar, a foto já foi copiada para a pasta do app.
-    if (_linkPhoto case final file? when file.existsSync()) file.deleteSync();
+    if (_temporaryPhoto case final file? when file.existsSync()) {
+      file.deleteSync();
+    }
     name.dispose();
     description.dispose();
     link.dispose();

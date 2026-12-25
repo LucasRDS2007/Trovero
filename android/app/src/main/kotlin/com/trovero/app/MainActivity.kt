@@ -1,14 +1,17 @@
 package com.trovero.app
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import kotlin.concurrent.thread
 
 /** Recebe o que outros apps compartilham e guarda até o Dart buscar (ver `ShareRepository`). */
 class MainActivity : FlutterActivity() {
     private var shared: Map<String, String?>? = null
+    private var sharedImage: Uri? = null
     private var channel: MethodChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,8 +25,7 @@ class MainActivity : FlutterActivity() {
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.trovero.app/share").apply {
             setMethodCallHandler { call, result ->
                 if (call.method == "take") {
-                    result.success(shared)
-                    shared = null
+                    take(result)
                 } else {
                     result.notImplemented()
                 }
@@ -36,12 +38,31 @@ class MainActivity : FlutterActivity() {
         if (keepShared(intent)) channel?.invokeMethod("shared", null)
     }
 
+    private fun take(result: MethodChannel.Result) {
+        val content = shared
+        val image = sharedImage
+        shared = null
+        sharedImage = null
+        if (image == null) return result.success(content)
+        thread {
+            val path = runCatching { SharedImage.copy(this, image) }.getOrNull()
+            runOnUiThread {
+                if (path == null) result.error("image", "Não deu para abrir a imagem", null)
+                else result.success(content.orEmpty() + ("image" to path))
+            }
+        }
+    }
+
     private fun keepShared(intent: Intent): Boolean {
         val isFromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
         if (intent.action != Intent.ACTION_SEND || isFromRecents) return false
-        val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() ?: return false
+        val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+        @Suppress("DEPRECATION")
+        val image = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)?.takeIf { it.scheme == "content" }
+        if (text == null && image == null) return false
         val title = intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT)?.toString()
             ?: intent.getCharSequenceExtra(Intent.EXTRA_TITLE)?.toString()
+        sharedImage = image
         shared = mapOf("text" to text, "title" to title)
         return true
     }

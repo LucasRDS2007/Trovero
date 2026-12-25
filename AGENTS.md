@@ -106,6 +106,8 @@ Regras dos itens:
   conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`, e
   quem recebe o compartilhar é a `ShareActivity`, que só repassa: alguns apps, como a
   Netflix, abririam uma segunda cópia do Trovero, e duas estragariam os dados.
+- Uma imagem compartilhada vira a foto do item novo. O `SharedImage`, no Android, a reduz ao
+  mesmo tamanho das fotos da galeria (`PhotoPicker`); mude os dois juntos.
 - Com um link compartilhado, o `LinkPreviewRepository` busca o título e a imagem que a
   página publica (`og:title` e `og:image`) e completa o item, sem mexer no que a
   pessoa já mudou. Nem todo site deixa; aí, ou se o título não tiver nada a ver com o
