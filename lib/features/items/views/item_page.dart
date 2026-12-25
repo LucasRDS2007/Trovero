@@ -16,7 +16,6 @@ import 'package:trovero/features/items/views/widgets/item_progress_section.dart'
 import 'package:trovero/features/items/views/widgets/item_review_section.dart';
 import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
-import 'package:trovero/features/items/views/widgets/item_wanted_chip.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -216,15 +215,11 @@ class ItemPage extends StatelessWidget {
           selected: item.status,
           names: statusNames,
           onSelected: (status) => _setStatus(context, item, status),
+          isWanted: item.isWanted,
+          onWantedChanged: (value) => _setWanted(context, item, value),
           color: ink,
           onColor: AppColors.of(context).surface,
         ),
-        if (item.status == ItemStatus.onList)
-          ItemWantedChip(
-            isOn: item.isWanted,
-            color: color,
-            onChanged: (value) => _setWanted(context, item, value),
-          ),
         if (item.status == ItemStatus.enjoying &&
             (category?.tracksProgress ?? false))
           ItemProgressSection(item: item, ink: ink),

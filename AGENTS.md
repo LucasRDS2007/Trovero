@@ -382,11 +382,11 @@ Para criar um novo:
 - `HomeTabMotion` (em `features/home`): em volta do app, a posição dessa faceta, igual em todas as telas.
 - `HomeTabPages` (em `features/home`): as áreas lado a lado, que deslizam ao tocar na barra. Deslizar o dedo não troca de área: atrapalharia o gesto de voltar do Android.
 - `HomeTabIcon` (em `features/home`): ícone de uma área, em linha ou lapidado.
-- `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e escolha entre os três.
+- `ItemStatusIcon` e `ItemStatusPicker` (em `features/items`): pedra do status e a caixa de escolha, que em Na lista mostra também o Quero muito.
 - `ItemStatusArea` (em `features/items`): em volta de um item da lista, abre a meia-lua ao segurar.
 - `ItemStatusButton` (em `features/items`): pedra do status que abre a meia-lua com um toque, dentro da `ItemStatusArea`.
 - `ItemStatusWheel` (em `features/items`): a meia-lua com os três status.
-- `ItemWantedIcon`, `ItemWantedMark` e `ItemWantedChip` (em `features/items`): o anel de Quero muito, sozinho, ao lado do nome e como botão de marcar.
+- `ItemWantedIcon` e `ItemWantedMark` (em `features/items`): o anel de Quero muito, sozinho e ao lado do nome.
 - `ItemProgressSection` e `ItemProgressSheet` (em `features/items`): Onde parei nos detalhes e o painel para anotar.
 - `ItemReactionIcon` (em `features/items`): desenho das cinco pedras; com `isVivid`, colorido, para tamanhos grandes.
 - `ItemReactionStone` e `ItemReactionPicker` (em `features/items`): pedra grande que muda de forma e faixa de facetas para arrastar.
