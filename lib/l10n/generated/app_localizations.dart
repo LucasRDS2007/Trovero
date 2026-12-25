@@ -1612,6 +1612,12 @@ abstract class AppLocalizations {
   /// **'{day}'**
   String journalDay(DateTime day);
 
+  /// No description provided for @moreOptions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais opções'**
+  String get moreOptions;
+
   /// No description provided for @journalUndated.
   ///
   /// In pt, this message translates to:

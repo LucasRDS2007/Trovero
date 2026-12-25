@@ -374,6 +374,7 @@
   "@journalMonth": {"placeholders": {"month": {"type": "DateTime", "format": "MMMM"}}},
   "journalDay": "{day}",
   "@journalDay": {"placeholders": {"day": {"type": "DateTime", "format": "MMMd"}}},
+  "moreOptions": "Mais opções",
   "journalUndated": "Sem data",
   "journalUndatedHint": "Toque para dizer quando foi.",
   "journalNothingInYear": "Nada concluído neste ano.",

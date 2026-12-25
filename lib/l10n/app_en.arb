@@ -284,6 +284,7 @@
   "journalByCategory": "By category",
   "journalMonth": "{month}",
   "journalDay": "{day}",
+  "moreOptions": "More options",
   "journalUndated": "No date",
   "journalUndatedHint": "Tap to say when it was.",
   "journalNothingInYear": "Nothing done this year.",

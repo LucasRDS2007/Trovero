@@ -10,6 +10,7 @@ import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_facets.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
 import 'package:trovero/shared/widgets/app_icon_button.dart';
+import 'package:trovero/shared/widgets/app_options_sheet.dart';
 import 'package:trovero/shared/widgets/app_photo.dart';
 
 /// Ação do [AppHeader]: um ícone à direita.
@@ -44,6 +45,7 @@ class AppHeader extends StatelessWidget {
     this.subtitle,
     this.color,
     this.actions = const [],
+    this.menu = const [],
     this.style = AppHeaderStyle.slanted,
     this.photo,
     this.coverColors = const [],
@@ -57,6 +59,9 @@ class AppHeader extends StatelessWidget {
   /// Cor da categoria. Sem ela, usa a cor da marca.
   final CategoryColor? color;
   final List<AppHeaderAction> actions;
+
+  /// Ações menos usadas, na lista que o botão "⋯" abre.
+  final List<AppSheetOption<VoidCallback>> menu;
   final AppHeaderStyle style;
 
   /// Fica no topo, com corte inclinado, e o título logo abaixo, sobre a cor.
@@ -201,7 +206,7 @@ class AppHeader extends StatelessWidget {
         constraints: BoxConstraints(
           minHeight: minHeightOf(context, style),
           // Com ações, o cabeçalho acompanha a lista de largura total.
-          maxWidth: actions.isEmpty
+          maxWidth: actions.isEmpty && menu.isEmpty
               ? AppSizes.maxContentWidth
               : double.infinity,
         ),
@@ -291,9 +296,22 @@ class AppHeader extends StatelessWidget {
               background: background,
               onPressed: action.onPressed,
             ),
+          if (menu.isNotEmpty)
+            AppIconButton(
+              icon: LucideIcons.ellipsis,
+              tooltip: context.l10n.moreOptions,
+              color: ink,
+              background: background,
+              onPressed: () => _openMenu(context),
+            ),
         ],
       ),
     );
+  }
+
+  Future<void> _openMenu(BuildContext context) async {
+    final action = await AppOptionsSheet.show(context, options: menu);
+    action?.call();
   }
 
   Widget _titles(BuildContext context, Color ink, {required bool showTitle}) {

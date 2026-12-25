@@ -15,6 +15,7 @@ import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 
 import '../../l10n_pt.dart';
+import '../../open_item.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -80,7 +81,8 @@ void main() {
     final original = await addCategory('Livros');
     await openHome(tester);
     await tap(tester, find.text('Livros'));
-    await tap(tester, find.byTooltip('Editar categoria'));
+    await openMenu(tester);
+    await tap(tester, find.text('Editar categoria'));
     await tester.enterText(find.byType(TextFormField).first, 'Leituras');
     await tap(tester, find.text('Salvar'));
 
@@ -102,12 +104,14 @@ void main() {
     await openHome(tester);
 
     await tap(tester, find.text('Livros'));
-    await tap(tester, find.byTooltip('Excluir categoria'));
+    await openMenu(tester);
+    await tap(tester, find.text('Excluir categoria'));
     expect(find.textContaining('Os 2 itens desta categoria'), findsOneWidget);
     await tap(tester, find.text('Cancelar'));
     expect(CategoryRepository().getAll(), hasLength(2));
 
-    await tap(tester, find.byTooltip('Excluir categoria'));
+    await openMenu(tester);
+    await tap(tester, find.text('Excluir categoria'));
     await tap(tester, find.text('Excluir categoria e itens'));
     expect(find.byType(CategoryPage), findsNothing);
     expect(find.text('Livros'), findsNothing);
@@ -142,10 +146,12 @@ void main() {
       );
 
       await tap(tester, last);
-      await tap(tester, find.byTooltip('Editar categoria'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar categoria'));
       expect(find.text('Editar categoria'), findsOneWidget);
       await tap(tester, find.byTooltip('Fechar'));
-      await tap(tester, find.byTooltip('Excluir categoria'));
+      await openMenu(tester);
+      await tap(tester, find.text('Excluir categoria'));
       expect(find.text('Cancelar'), findsOneWidget);
     });
   }

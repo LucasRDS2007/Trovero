@@ -280,6 +280,7 @@
   "journalByCategory": "Por categoría",
   "journalMonth": "{month}",
   "journalDay": "{day}",
+  "moreOptions": "Más opciones",
   "journalUndated": "Sin fecha",
   "journalUndatedHint": "Toca para decir cuándo fue.",
   "journalNothingInYear": "Nada terminado en este año.",

@@ -130,19 +130,22 @@ class CategoryPage extends StatelessWidget {
                             tooltip: context.l10n.changeOrder,
                             onPressed: () => _changeOrder(context),
                           ),
-                        (
+                      ],
+                      menu: [
+                        AppSheetOption(
                           icon: LucideIcons.pencil,
-                          tooltip: context.l10n.editCategory,
-                          onPressed: () => Navigator.pushNamed(
+                          label: context.l10n.editCategory,
+                          value: () => Navigator.pushNamed(
                             context,
                             CategoryFormPage.route,
                             arguments: category,
                           ),
                         ),
-                        (
+                        AppSheetOption(
                           icon: LucideIcons.trash2,
-                          tooltip: context.l10n.deleteCategory,
-                          onPressed: () => _delete(context, current),
+                          label: context.l10n.deleteCategory,
+                          isDestructive: true,
+                          value: () => _delete(context, current),
                         ),
                       ],
                     ),

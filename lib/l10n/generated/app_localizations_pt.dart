@@ -1006,6 +1006,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get moreOptions => 'Mais opções';
+
+  @override
   String get journalUndated => 'Sem data';
 
   @override

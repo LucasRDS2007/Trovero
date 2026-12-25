@@ -18,6 +18,7 @@ import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_band_flight.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
 
+import '../open_item.dart';
 import '../signed_in_app.dart';
 
 void main() {
@@ -173,7 +174,8 @@ void main() {
     await start(tester);
     expect(flight, findsOne);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Excluir categoria'));
+    await openMenu(tester);
+    await tester.tap(find.text('Excluir categoria'));
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Excluir').last);
     await start(tester);

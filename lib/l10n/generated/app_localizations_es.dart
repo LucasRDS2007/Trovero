@@ -1009,6 +1009,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get moreOptions => 'Más opciones';
+
+  @override
   String get journalUndated => 'Sin fecha';
 
   @override

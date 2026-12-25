@@ -22,6 +22,7 @@ import 'package:trovero/shared/widgets/app_band_list.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_floating_button.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
+import 'package:trovero/shared/widgets/app_options_sheet.dart';
 
 /// Coleção aberta, com os itens dela.
 class CollectionPage extends StatelessWidget {
@@ -112,19 +113,22 @@ class CollectionPage extends StatelessWidget {
                             onPressed: () =>
                                 ItemDrawPage.open(context, current.items),
                           ),
-                        (
+                      ],
+                      menu: [
+                        AppSheetOption(
                           icon: LucideIcons.pencil,
-                          tooltip: context.l10n.editCollection,
-                          onPressed: () => Navigator.pushNamed(
+                          label: context.l10n.editCollection,
+                          value: () => Navigator.pushNamed(
                             context,
                             CollectionFormPage.route,
                             arguments: current,
                           ),
                         ),
-                        (
+                        AppSheetOption(
                           icon: LucideIcons.trash2,
-                          tooltip: context.l10n.deleteCollection,
-                          onPressed: () => _delete(context, current),
+                          label: context.l10n.deleteCollection,
+                          isDestructive: true,
+                          value: () => _delete(context, current),
                         ),
                       ],
                     ),

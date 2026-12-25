@@ -77,6 +77,8 @@ Regras dos itens:
   ou de tudo. O dado só aparece com dois ou mais. Todos têm a mesma chance, e nenhum repete
   até passar por todos (`ItemDrawController`). A animação sempre pode ser pulada, pelo botão
   Pular ou com um toque nas faixas.
+- No topo do item, da categoria e da coleção, editar, excluir e o que se usa menos ficam no
+  botão "⋯" (`AppHeader.menu`). À vista ficam só voltar, sortear e ordenar.
 - Suas joias (`features/journal`) mostra, ano a ano, o que foi guardado e concluído, com as
   reações, as categorias e uma linha do tempo por mês. A faixa no Perfil resume o ano atual e
   usa a cor da categoria com mais concluídos. O ano vem do dia do "Como foi?"; concluído sem dia
@@ -329,7 +331,7 @@ Para criar um novo:
 
 - `AppButton`: botão em pílula, preenchido ou `outlined`.
 - `AppTextField`: campo com o rótulo dentro da caixa, validação opcional e várias linhas (`maxLines`). Com `obscureText`, é um campo de senha, com o olho para mostrar.
-- `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo` ou `coverColors`, a foto ou as cores ficam no topo.
+- `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo` ou `coverColors`, a foto ou as cores ficam no topo. `actions` são os ícones à vista; `menu`, a lista do botão "⋯".
 - `AppFormPage`: estrutura das telas de formulário, com fechar, prévia e botão fixo.
 - `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.
 - `AppSwitchTile`: opção de ligar e desligar, com uma explicação.

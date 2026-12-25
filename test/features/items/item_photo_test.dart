@@ -14,6 +14,7 @@ import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_photo.dart';
 
+import '../../open_item.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -120,7 +121,8 @@ void main() {
   testWidgets('Ajusta de novo sem perder a foto inteira', (tester) async {
     await openCategory(tester, itemsWithPhoto: ['Duna']);
     await tap(tester, find.text('Duna'));
-    await tap(tester, find.byTooltip('Mudar foto'));
+    await openMenu(tester);
+    await tap(tester, find.text('Mudar foto'));
     await tap(tester, find.text('Ajustar foto'));
     for (var i = 0; i < 50 && find.byType(Slider).evaluate().isEmpty; i++) {
       await tester.runAsync(
@@ -175,7 +177,8 @@ void main() {
     final original = ItemRepository().getAll().single.photo!.file;
     await tap(tester, find.text('Duna'));
 
-    await tap(tester, find.byTooltip('Mudar foto'));
+    await openMenu(tester);
+    await tap(tester, find.text('Mudar foto'));
     await tap(tester, find.text('Trocar foto'));
     await confirmCrop(tester);
     final replaced = ItemRepository().getAll().single.photo!.file;
@@ -187,11 +190,13 @@ void main() {
     await tap(tester, find.text('Curtindo'));
     expect(replaced.existsSync(), isTrue);
 
-    await tap(tester, find.byTooltip('Mudar foto'));
+    await openMenu(tester);
+    await tap(tester, find.text('Mudar foto'));
     await tap(tester, find.text('Remover foto'));
     expect(ItemRepository().getAll().single.image, isNull);
     expect(folder.listSync(), isEmpty);
-    expect(find.byTooltip('Usar foto'), findsOneWidget);
+    await openMenu(tester);
+    expect(find.text('Usar foto'), findsOneWidget);
   });
 
   testWidgets('Desfazer a exclusão traz a foto de volta', (tester) async {
@@ -199,7 +204,8 @@ void main() {
     final photo = ItemRepository().getAll().single.photo!.file;
     final bytes = photo.readAsBytesSync();
     await tap(tester, find.text('Duna'));
-    await tap(tester, find.byTooltip('Excluir item'));
+    await openMenu(tester);
+    await tap(tester, find.text('Excluir item'));
     expect(photo.existsSync(), isFalse);
 
     await tap(tester, find.text('Desfazer'));
@@ -210,7 +216,8 @@ void main() {
   testWidgets('Fechar a edição mantém a foto que estava salva', (tester) async {
     await openCategory(tester, itemsWithPhoto: ['Duna']);
     await tap(tester, find.text('Duna'));
-    await tap(tester, find.byTooltip('Editar item'));
+    await openMenu(tester);
+    await tap(tester, find.text('Editar item'));
     await tap(tester, find.byTooltip('Mudar foto'));
     await tap(tester, find.text('Remover foto'));
     await tap(tester, find.byTooltip('Fechar'));
@@ -220,7 +227,8 @@ void main() {
   testWidgets('Excluir a categoria apaga as fotos dos itens', (tester) async {
     await openCategory(tester, itemsWithPhoto: ['Duna', 'Kindred']);
     expect(folder.listSync(), hasLength(2));
-    await tap(tester, find.byTooltip('Excluir categoria'));
+    await openMenu(tester);
+    await tap(tester, find.text('Excluir categoria'));
     await tap(tester, find.text('Excluir categoria e itens'));
     expect(folder.listSync(), isEmpty);
   });
@@ -242,10 +250,12 @@ void main() {
       );
       await tap(tester, find.text('$name 1'));
       expect(find.byType(ItemPage), findsOneWidget);
-      await tap(tester, find.byTooltip('Mudar foto'));
+      await openMenu(tester);
+      await tap(tester, find.text('Mudar foto'));
       await tap(tester, find.text('Trocar foto'));
       await confirmCrop(tester);
-      await tap(tester, find.byTooltip('Editar item'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar item'));
       expect(find.text('Editar item'), findsOneWidget);
     });
   }

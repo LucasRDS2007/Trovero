@@ -18,6 +18,7 @@ import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
 
+import '../../open_item.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -143,7 +144,8 @@ void main() {
     await openHome(tester);
     await tap(tester, find.text('Livros'));
     await tap(tester, find.text('Duna'));
-    await tap(tester, find.byTooltip('Editar item'));
+    await openMenu(tester);
+    await tap(tester, find.text('Editar item'));
 
     await tester.enterText(field('Nome'), 'Duna 2');
     await tester.enterText(field('Descrição (opcional)'), '  ');
@@ -169,7 +171,8 @@ void main() {
     await openHome(tester);
     await tap(tester, find.text('Livros'));
     await tap(tester, find.text('Duna'));
-    await tap(tester, find.byTooltip('Excluir item'));
+    await openMenu(tester);
+    await tap(tester, find.text('Excluir item'));
     expect(find.byType(ItemPage), findsNothing);
     expect(find.text('Duna'), findsNothing);
     expect(ItemRepository().getAll().single.name, 'Kindred');
@@ -182,7 +185,8 @@ void main() {
 
     // O aviso some sozinho.
     await tap(tester, find.text('Duna'));
-    await tap(tester, find.byTooltip('Excluir item'));
+    await openMenu(tester);
+    await tap(tester, find.text('Excluir item'));
     await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
     expect(find.text('Desfazer'), findsNothing);
@@ -227,7 +231,8 @@ void main() {
       await tester.tap(last);
       await tester.pumpAndSettle();
       expect(find.byType(ItemPage), findsOneWidget);
-      await tap(tester, find.byTooltip('Editar item'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar item'));
       expect(find.text('Editar item'), findsOneWidget);
     });
   }

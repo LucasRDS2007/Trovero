@@ -15,6 +15,7 @@ import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
 
 import '../../l10n_pt.dart';
+import '../../open_item.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -126,7 +127,8 @@ void main() {
       await addItem('Duna', books);
       await openHome(tester);
       await tap(tester, find.text('Livros'));
-      await tap(tester, find.byTooltip('Editar categoria'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar categoria'));
       await tester.enterText(field('Durante'), 'Lendo');
       await tap(tester, find.text('Salvar'));
       // Os padrões não são gravados: acompanham o idioma do app.
@@ -136,7 +138,8 @@ void main() {
         '',
       ]);
 
-      await tap(tester, find.byTooltip('Editar categoria'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar categoria'));
       expect(find.text('Lendo'), findsOneWidget);
       await tester.enterText(field('Durante'), '');
       await tap(tester, find.text('Salvar'));
@@ -152,7 +155,8 @@ void main() {
       );
       await openHome(tester);
       await tap(tester, find.text('Livros'));
-      await tap(tester, find.byTooltip('Editar categoria'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar categoria'));
       await tap(tester, find.text('Salvar'));
       expect(CategoryRepository().getAll().single.statusNames, [
         '',
@@ -317,7 +321,8 @@ void main() {
       await tap(tester, find.byTooltip('Buscar em tudo'));
       await tap(tester, find.text('Duna'));
       expect(find.byType(ItemPage), findsOneWidget);
-      await tap(tester, find.byTooltip('Excluir item'));
+      await openMenu(tester);
+      await tap(tester, find.text('Excluir item'));
       expect(
         find.text('Você ainda não tem itens para buscar.'),
         findsOneWidget,
@@ -345,7 +350,8 @@ void main() {
       await openHome(tester, size: size, textScale: scale);
       await tap(tester, find.byTooltip('Buscar em tudo'));
       await tap(tester, find.byType(ItemTile).first);
-      await tap(tester, find.byTooltip('Editar item'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar item'));
       await tap(tester, find.byTooltip('Fechar'));
       await tap(tester, find.byTooltip('Voltar'));
       // O cabeçalho da busca rola junto com a lista.
@@ -355,7 +361,8 @@ void main() {
       await tap(tester, find.text(books.name));
       await tap(tester, find.byTooltip('Mudar ordem'));
       await tap(tester, find.text('Nome'));
-      await tap(tester, find.byTooltip('Editar categoria'));
+      await openMenu(tester);
+      await tap(tester, find.text('Editar categoria'));
       await tester.ensureVisible(field('Depois de terminar'));
       await tester.pumpAndSettle();
       expect(find.text('Já vi tudo'), findsOneWidget);

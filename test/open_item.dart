@@ -7,3 +7,12 @@ Future<void> openItem(WidgetTester tester, String name) async {
   await tester.pump(ItemTaps.doubleTapWindow);
   await tester.pumpAndSettle();
 }
+
+/// Abre a lista do botão "⋯" do topo.
+Future<void> openMenu(WidgetTester tester) async {
+  final button = find.byTooltip('Mais opções');
+  await tester.ensureVisible(button);
+  await tester.pumpAndSettle();
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}

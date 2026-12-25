@@ -22,6 +22,7 @@ import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band_hero.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
+import 'package:trovero/shared/widgets/app_options_sheet.dart';
 import 'package:trovero/shared/widgets/app_notice.dart';
 
 /// Detalhes de um item.
@@ -139,23 +140,24 @@ class ItemPage extends StatelessWidget {
                     color: color,
                     style: AppHeaderStyle.hero,
                     photo: current.photo,
-                    actions: [
-                      (
+                    menu: [
+                      AppSheetOption(
                         icon: LucideIcons.image,
-                        tooltip: current.photo == null
+                        label: current.photo == null
                             ? context.l10n.usePhoto
                             : context.l10n.changePhoto,
-                        onPressed: () => _changePhoto(context, current, color),
+                        value: () => _changePhoto(context, current, color),
                       ),
-                      (
+                      AppSheetOption(
                         icon: LucideIcons.pencil,
-                        tooltip: context.l10n.editItem,
-                        onPressed: () => ItemFormPage.edit(context, current),
+                        label: context.l10n.editItem,
+                        value: () => ItemFormPage.edit(context, current),
                       ),
-                      (
+                      AppSheetOption(
                         icon: LucideIcons.trash2,
-                        tooltip: context.l10n.deleteItem,
-                        onPressed: () => _delete(context, current),
+                        label: context.l10n.deleteItem,
+                        isDestructive: true,
+                        value: () => _delete(context, current),
                       ),
                     ],
                   ),
