@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_repository.dart';
-import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/widgets/item_status_button.dart';
 import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
@@ -33,46 +33,65 @@ void main() {
     await tap(tester, find.text('Criar categoria'));
   }
 
-  testWidgets('Percorre as telas do app sem gravar nada na conta', (
-    tester,
-  ) async {
-    await open(tester);
-    await createCategory(tester);
+  for (final keeps in [true, false]) {
+    testWidgets(
+      'Percorre as telas do app e ${keeps ? 'guarda' : 'descarta'} tudo no fim',
+      (tester) async {
+        await open(tester);
+        await createCategory(tester);
 
-    // Só o que o passo pede responde ao toque.
-    await tester.tap(find.text('Perfil').last, warnIfMissed: false);
-    await tester.tap(find.byTooltip('Nova categoria'), warnIfMissed: false);
-    await tester.pumpAndSettle();
-    expect(find.text('Toque em Filmes para abrir a categoria.'), findsOne);
+        // Só o que o passo pede responde ao toque.
+        await tester.tap(find.text('Perfil').last, warnIfMissed: false);
+        await tester.tap(find.byTooltip('Nova categoria'), warnIfMissed: false);
+        await tester.pumpAndSettle();
+        expect(find.text('Toque em Filmes para abrir a categoria.'), findsOne);
 
-    await tap(tester, find.text('Filmes'));
-    await tap(tester, find.text('Novo item'));
-    await tester.enterText(find.byType(EditableText).first, 'Duna');
-    await tap(tester, find.text('Salvar item'));
+        await tap(tester, find.text('Filmes'));
+        await tap(tester, find.text('Novo item'));
+        await tester.enterText(find.byType(EditableText).first, 'Duna');
+        await tap(tester, find.text('Salvar item'));
 
-    await tap(tester, find.byType(ItemStatusButton));
-    await tap(tester, find.text('Concluído'));
-    expect(find.text('Como foi?'), findsOne);
-    expect(find.textContaining('você pode contar como foi'), findsOne);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+        await tap(tester, find.byType(ItemStatusButton));
+        await tap(tester, find.text('Concluído'));
+        expect(find.text('Como foi?'), findsOne);
+        expect(find.textContaining('você pode contar como foi'), findsOne);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
 
-    await tap(tester, find.text('Coleções'));
-    await tap(tester, find.byType(AppInviteBand));
-    await tester.enterText(find.byType(EditableText).first, 'Férias');
-    await tap(tester, find.text('Criar coleção'));
-    await tap(tester, find.text('Férias'));
-    await tap(tester, find.text('Adicionar itens'));
-    await tap(tester, find.text('Duna'));
-    await tap(tester, find.text('Adicionar 1 item'));
+        await tap(tester, find.text('Coleções'));
+        await tap(tester, find.byType(AppInviteBand));
+        await tester.enterText(find.byType(EditableText).first, 'Férias');
+        await tap(tester, find.text('Criar coleção'));
+        await tap(tester, find.text('Férias'));
+        await tap(tester, find.text('Adicionar itens'));
+        await tap(tester, find.text('Duna'));
+        await tap(tester, find.text('Adicionar 1 item'));
 
-    await tap(tester, find.text('Criar minha primeira categoria'));
-    expect(find.byType(TutorialPage), findsNothing);
-    expect(find.byType(CategoryFormPage), findsOne);
-    expect(CategoryRepository().isEmpty, isTrue);
-    expect(ItemRepository().isEmpty, isTrue);
-    expect(CollectionRepository().isEmpty, isTrue);
-  });
+        // Nada chega à conta até a pessoa decidir.
+        expect(CategoryRepository().isEmpty, isTrue);
+        expect(ItemRepository().isEmpty, isTrue);
+        expect(CollectionRepository().isEmpty, isTrue);
+
+        await tap(
+          tester,
+          find.text(keeps ? 'Guardar o que criei' : 'Sair sem guardar'),
+        );
+        expect(find.byType(TutorialPage), findsNothing);
+        if (!keeps) {
+          expect(CategoryRepository().isEmpty, isTrue);
+          expect(ItemRepository().isEmpty, isTrue);
+          expect(CollectionRepository().isEmpty, isTrue);
+          return;
+        }
+        final item = ItemRepository().getAll().single;
+        expect(item.name, 'Duna');
+        expect(item.status, ItemStatus.done);
+        expect(item.categoryId, CategoryRepository().getAll().single.id);
+        expect(item.collectionIds, [CollectionRepository().getAll().single.id]);
+        expect(find.text('Tudo guardado na sua conta.'), findsOne);
+      },
+    );
+  }
 
   testWidgets('Abre sozinho uma vez só, mesmo para quem pula', (tester) async {
     await open(tester);

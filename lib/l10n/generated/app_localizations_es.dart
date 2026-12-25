@@ -1090,10 +1090,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get howToUse => 'Cómo usar Trovero';
 
   @override
-  String get tutorialSkip => 'Saltar';
+  String get tutorialKeep => 'Guardar lo que creé';
 
   @override
-  String get tutorialFinish => 'Finalizar';
+  String get tutorialDiscard => 'Salir sin guardar';
+
+  @override
+  String get tutorialKept => 'Todo quedó guardado en tu cuenta.';
+
+  @override
+  String get tutorialSkip => 'Saltar';
 
   @override
   String tutorialProgress(int step, int count) {
@@ -1101,11 +1107,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get tutorialStart => 'Crear mi primera categoría';
-
-  @override
   String get tutorialCreateCategory =>
-      '¿Practicamos? Nada de esto va a tu cuenta. Toca la franja para crear una categoría.';
+      '¿Practicamos? Al final, decides si guardas lo que creaste. Toca la franja para crear una categoría.';
 
   @override
   String get tutorialFillCategory =>
@@ -1160,7 +1163,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tutorialDone =>
-      '¡Listo! El ítem está en la colección y sigue en su categoría. Ahora te toca a ti.';
+      '¡Listo! El ítem está en la colección y sigue en su categoría. ¿Quieres guardar en tu cuenta lo que creaste?';
 
   @override
   String get preferences => 'Preferencias';

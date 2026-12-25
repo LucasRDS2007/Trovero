@@ -1756,17 +1756,29 @@ abstract class AppLocalizations {
   /// **'Como usar o Trovero'**
   String get howToUse;
 
+  /// No description provided for @tutorialKeep.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardar o que criei'**
+  String get tutorialKeep;
+
+  /// No description provided for @tutorialDiscard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair sem guardar'**
+  String get tutorialDiscard;
+
+  /// No description provided for @tutorialKept.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tudo guardado na sua conta.'**
+  String get tutorialKept;
+
   /// No description provided for @tutorialSkip.
   ///
   /// In pt, this message translates to:
   /// **'Pular'**
   String get tutorialSkip;
-
-  /// No description provided for @tutorialFinish.
-  ///
-  /// In pt, this message translates to:
-  /// **'Concluir'**
-  String get tutorialFinish;
 
   /// No description provided for @tutorialProgress.
   ///
@@ -1774,16 +1786,10 @@ abstract class AppLocalizations {
   /// **'Passo {step} de {count}'**
   String tutorialProgress(int step, int count);
 
-  /// No description provided for @tutorialStart.
-  ///
-  /// In pt, this message translates to:
-  /// **'Criar minha primeira categoria'**
-  String get tutorialStart;
-
   /// No description provided for @tutorialCreateCategory.
   ///
   /// In pt, this message translates to:
-  /// **'Vamos treinar? Nada daqui vai para a sua conta. Toque na faixa para criar uma categoria.'**
+  /// **'Vamos treinar? No fim, você decide se guarda o que criou. Toque na faixa para criar uma categoria.'**
   String get tutorialCreateCategory;
 
   /// No description provided for @tutorialFillCategory.
@@ -1861,7 +1867,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutorialDone.
   ///
   /// In pt, this message translates to:
-  /// **'Pronto! O item está na coleção e continua na categoria dele. Agora é com você.'**
+  /// **'Pronto! O item está na coleção e continua na categoria dele. Quer guardar na sua conta o que você criou?'**
   String get tutorialDone;
 
   /// No description provided for @preferences.

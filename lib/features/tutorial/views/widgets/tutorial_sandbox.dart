@@ -10,11 +10,13 @@ import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/tutorial/controllers/tutorial_controller.dart';
+import 'package:trovero/features/tutorial/models/training_records.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 
 /// Troca, para tudo o que está dentro, os dados da conta por outros vazios, que só
-/// existem na memória e somem ao sair.
+/// existem na memória e somem ao sair, a não ser que a pessoa guarde
+/// ([TrainingRecords]).
 class TutorialSandbox extends StatefulWidget {
   const TutorialSandbox({super.key, required this.child});
 
@@ -26,6 +28,7 @@ class TutorialSandbox extends StatefulWidget {
 
 class _TutorialSandboxState extends State<TutorialSandbox> {
   final LocalStorage _storage = LocalStorage.training();
+  late final TrainingRecords _records = TrainingRecords(_storage);
   late final Future<void> _loading = _storage.load(inMemory: true);
 
   @override
@@ -36,12 +39,7 @@ class _TutorialSandboxState extends State<TutorialSandbox> {
 
   Future<void> _discard() async {
     await _loading;
-    // As fotos escolhidas no treino são arquivos de verdade.
-    final items = ItemRepository(_storage);
-    await items.deleteAll(items.getAll());
-    final collections = CollectionRepository(_storage);
-    await collections.deleteAll(collections.getAll());
-    await _storage.close();
+    await _records.discard();
   }
 
   @override
@@ -51,12 +49,13 @@ class _TutorialSandboxState extends State<TutorialSandbox> {
       builder: (context, loading) =>
           loading.connectionState == ConnectionState.done
           ? _providers()
-          : const SizedBox.expand(),
+          : const SizedBox.shrink(),
     );
   }
 
   Widget _providers() => MultiProvider(
     providers: [
+      Provider.value(value: _records),
       Provider(create: (_) => CategoryRepository(_storage)),
       Provider(create: (_) => ItemRepository(_storage)),
       Provider(create: (_) => CollectionRepository(_storage)),

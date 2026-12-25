@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
-import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/tutorial/controllers/tutorial_controller.dart';
+import 'package:trovero/features/tutorial/models/training_records.dart';
 import 'package:trovero/features/tutorial/models/tutorial_step.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_progress.dart';
 import 'package:trovero/l10n/l10n.dart';
-import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
+import 'package:trovero/shared/widgets/app_notice.dart';
 
 /// Painel no topo do tutorial: em que parte a pessoa está e o que fazer agora.
 class TutorialGuide extends StatelessWidget {
@@ -81,7 +82,7 @@ class TutorialGuide extends StatelessWidget {
                       context,
                       step.messageIn(context.l10n, controller.name),
                     ),
-                  if (isDone) const _FinishButton(),
+                  if (isDone) const _FinishButtons(),
                 ],
               ),
             ),
@@ -120,22 +121,40 @@ class TutorialGuide extends StatelessWidget {
   }
 }
 
-/// Leva quem está começando ao formulário de verdade. Quem está revendo só sai.
-class _FinishButton extends StatelessWidget {
-  const _FinishButton();
+/// O que fazer com o que foi criado no treino.
+class _FinishButtons extends StatelessWidget {
+  const _FinishButtons();
+
+  Future<void> _keep(BuildContext context) async {
+    final route = ModalRoute.of(context)!;
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final message = context.l10n.tutorialKept;
+    await context.read<TrainingRecords>().keep();
+    // Um segundo toque não pode fechar também a tela de trás.
+    if (!route.isCurrent) return;
+    navigator.pop();
+    AppNotice.show(messenger, icon: LucideIcons.gem, message: message);
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Os providers daqui são os do treino.
-    final hasCategories = LocalStorage.instance.categories.isNotEmpty;
-
-    return AppButton(
-      label: hasCategories
-          ? context.l10n.tutorialFinish
-          : context.l10n.tutorialStart,
-      onPressed: () => hasCategories
-          ? Navigator.pop(context)
-          : Navigator.pushReplacementNamed(context, CategoryFormPage.route),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppButton(
+          label: context.l10n.tutorialKeep,
+          onPressed: () => _keep(context),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.of(context).onSecondary,
+            minimumSize: const Size.fromHeight(AppSizes.touchTarget),
+          ),
+          child: Text(context.l10n.tutorialDiscard),
+        ),
+      ],
     );
   }
 }

@@ -36,7 +36,8 @@ Fora da primeira versão: pesquisa automática de imagens e entrar como convidad
 O tutorial (`features/tutorial`) ensina o fluxo básico nas **telas de verdade** do app: criar
 uma categoria, um item, mudar o status e montar uma coleção. Um guia no topo diz o próximo
 passo, e só o alvo dele fica aceso (`TutorialSpotlight`). Não crie telas de imitação.
-- Os dados são de treino, só na memória, e somem ao sair (`TutorialSandbox`). O que ele não
+- Os dados são de treino, só na memória (`TutorialSandbox`). No fim, a pessoa escolhe guardar
+  tudo na conta ou descartar (`TrainingRecords`); quem pula descarta. O que o treino não
   troca por uma versão de treino vale para a conta de verdade; por isso o Perfil fica travado.
 - O passo é descoberto pelo que já foi criado e pela tela aberta (`TutorialController`). Mudou
   o fluxo de uma dessas telas, confira o tutorial.
