@@ -113,6 +113,10 @@ class Item extends SyncRecord<Item> {
       ? ItemReaction.fromRating(review?.rating)
       : null;
 
+  /// O que a pessoa achou. Também só aparece enquanto o item está concluído.
+  String? get reviewComment =>
+      status == ItemStatus.done ? review?.comment : null;
+
   /// Sem categoria e em uma coleção só: deixa de existir se sair dela.
   bool get isOnlyInOneCollection =>
       categoryId == null && collectionIds.length == 1;

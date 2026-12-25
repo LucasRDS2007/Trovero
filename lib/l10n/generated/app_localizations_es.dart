@@ -1041,6 +1041,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareCardFailed => 'No se pudo compartir. Inténtalo de nuevo.';
 
   @override
+  String get shareShowComment => 'Mostrar comentario';
+
+  @override
+  String quoted(String comment) {
+    return '“$comment”';
+  }
+
+  @override
+  String collectionCardMore(int count) {
+    return 'y $count más';
+  }
+
+  @override
   String journalCardTitle(String year) {
     return 'Mis joyas de $year';
   }

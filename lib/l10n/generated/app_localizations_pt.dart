@@ -1038,6 +1038,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareCardFailed => 'Não deu para compartilhar. Tente de novo.';
 
   @override
+  String get shareShowComment => 'Mostrar comentário';
+
+  @override
+  String quoted(String comment) {
+    return '“$comment”';
+  }
+
+  @override
+  String collectionCardMore(int count) {
+    return 'e mais $count';
+  }
+
+  @override
   String journalCardTitle(String year) {
     return 'Minhas joias de $year';
   }

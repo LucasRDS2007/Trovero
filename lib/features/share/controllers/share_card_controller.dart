@@ -23,6 +23,15 @@ class ShareCardController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Desligado por padrão: o comentário só sai se a pessoa quiser.
+  bool get showsComment => _showsComment;
+  bool _showsComment = false;
+
+  void setShowsComment(bool value) {
+    _showsComment = value;
+    notifyListeners();
+  }
+
   bool get isSending => _isSending;
   bool _isSending = false;
 

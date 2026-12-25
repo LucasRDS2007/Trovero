@@ -80,9 +80,13 @@ Regras dos itens:
 - Compartilhar abre a `ShareCardPage`, com a prévia de um cartão em dois formatos (em pé e
   quadrado) e o envio pela lista de apps do celular. O cartão é uma imagem feita no
   aparelho, sempre igual: tema escuro, tamanho fixo e fonte normal. Nunca leva as
-  observações; o comentário, só se a pessoa ligar na hora. Hoje existe o do ano
-  (`JournalCard`), nas cores das três categorias com mais concluídos. Uma foto só, que a
-  pessoa troca arrastando, da preferida para a que menos agradou (`JournalYear.withPhoto`).
+  observações; o comentário, só se a pessoa ligar na hora. São três:
+  - Do ano (`JournalCard`), nas cores das três categorias com mais concluídos. Uma foto só,
+    que a pessoa troca arrastando, da preferida para a que menos agradou
+    (`JournalYear.withPhoto`).
+  - Do item (`ItemCard`): a foto, o nome e a reação, ou o status se não houver reação.
+  - Da coleção (`CollectionCard`): a capa, o nome e os primeiros itens. Coleção vazia não
+    tem cartão.
 - No topo do item, da categoria e da coleção, editar, excluir e o que se usa menos ficam no
   botão "⋯" (`AppHeader.menu`). À vista ficam só voltar, sortear e ordenar.
 - Suas joias (`features/journal`) mostra, ano a ano, o que foi guardado e concluído, com as
@@ -387,6 +391,7 @@ Para criar um novo:
 - `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
 - `ShareCardFrame` e `ShareCardSignature` (em `features/share`): moldura que transforma um cartão em imagem e o símbolo do app no pé dele.
 - `ShareCardPhotos` e `ShareCardPhotoPicker` (em `features/share`): a foto do cartão, que troca ao arrastar, e as setas que contam isso fora dele.
+- `ShareCardBandClipper` e `ShareCardSideClipper` (em `features/share`): os recortes inclinados dos cartões.
 - `JournalBand` (em `features/journal`): resumo do ano no Perfil, que abre a tela Suas joias.
 - `JournalItemList` (em `features/journal`): itens concluídos em faixas, com a pedra e o dia.
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.

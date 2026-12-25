@@ -7,6 +7,7 @@ import 'package:trovero/features/collections/controllers/collections_controller.
 import 'package:trovero/features/collections/models/collection_summary.dart';
 import 'package:trovero/features/collections/views/add_items_page.dart';
 import 'package:trovero/features/collections/views/collection_form_page.dart';
+import 'package:trovero/features/collections/views/widgets/collection_card.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/item_draw_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
@@ -14,6 +15,7 @@ import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
 import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/features/items/views/widgets/item_taps.dart';
+import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -46,6 +48,15 @@ class CollectionPage extends StatelessWidget {
     ScaffoldMessenger.of(context).clearSnackBars();
     AppBandHero.skip(() => Navigator.pop(context));
     await controller.delete(summary);
+  }
+
+  void _share(BuildContext context, CollectionSummary summary) {
+    final ShareCard card = (
+      build: (format) => CollectionCard(summary: summary, format: format),
+      photoCount: 1,
+      hasComment: false,
+    );
+    Navigator.pushNamed(context, ShareCardPage.route, arguments: card);
   }
 
   @override
@@ -115,6 +126,12 @@ class CollectionPage extends StatelessWidget {
                           ),
                       ],
                       menu: [
+                        if (!isEmpty)
+                          AppSheetOption(
+                            icon: LucideIcons.share2,
+                            label: context.l10n.share,
+                            value: () => _share(context, current),
+                          ),
                         AppSheetOption(
                           icon: LucideIcons.pencil,
                           label: context.l10n.editCollection,

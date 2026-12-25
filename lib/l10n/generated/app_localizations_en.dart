@@ -1038,6 +1038,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCardFailed => 'Couldn\'t share. Try again.';
 
   @override
+  String get shareShowComment => 'Show comment';
+
+  @override
+  String quoted(String comment) {
+    return '“$comment”';
+  }
+
+  @override
+  String collectionCardMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
   String journalCardTitle(String year) {
     return 'My $year gems';
   }

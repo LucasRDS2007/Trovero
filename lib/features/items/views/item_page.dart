@@ -11,12 +11,14 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_link.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
+import 'package:trovero/features/items/views/widgets/item_card.dart';
 import 'package:trovero/features/items/views/widgets/item_progress_section.dart';
 import 'package:trovero/features/items/views/widgets/item_review_section.dart';
 import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
 import 'package:trovero/features/items/views/widgets/item_wanted_chip.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
+import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
@@ -83,6 +85,16 @@ class ItemPage extends StatelessWidget {
     );
   }
 
+  void _share(BuildContext context, Item item, Category? category) {
+    final ShareCard card = (
+      build: (format) =>
+          ItemCard(item: item, category: category, format: format),
+      photoCount: 1,
+      hasComment: item.reviewComment != null,
+    );
+    Navigator.pushNamed(context, ShareCardPage.route, arguments: card);
+  }
+
   void _changePhoto(BuildContext context, Item item, CategoryColor? color) {
     final controller = context.read<ItemsController>();
     PhotoPicker.show(
@@ -141,6 +153,11 @@ class ItemPage extends StatelessWidget {
                     style: AppHeaderStyle.hero,
                     photo: current.photo,
                     menu: [
+                      AppSheetOption(
+                        icon: LucideIcons.share2,
+                        label: context.l10n.share,
+                        value: () => _share(context, current, category),
+                      ),
                       AppSheetOption(
                         icon: LucideIcons.image,
                         label: current.photo == null

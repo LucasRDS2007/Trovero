@@ -6,6 +6,7 @@ import 'package:trovero/features/journal/models/journal.dart';
 import 'package:trovero/features/journal/views/widgets/journal_reactions.dart';
 import 'package:trovero/features/share/controllers/share_card_controller.dart';
 import 'package:trovero/features/share/models/share_card_format.dart';
+import 'package:trovero/features/share/views/widgets/share_card_clippers.dart';
 import 'package:trovero/features/share/views/widgets/share_card_photos.dart';
 import 'package:trovero/features/share/views/widgets/share_card_signature.dart';
 import 'package:trovero/l10n/l10n.dart';
@@ -72,7 +73,7 @@ class JournalCard extends StatelessWidget {
             top: 0,
             height: (_isStory ? _photoTop : _panelTop) + AppBand.slant,
             child: ClipPath(
-              clipper: const _SideClipper(),
+              clipper: const ShareCardSideClipper(),
               child: ColoredBox(color: color),
             ),
           ),
@@ -83,7 +84,9 @@ class JournalCard extends StatelessWidget {
           // Passa por trás da borda inclinada do painel.
           height: _panelTop + AppBand.slant - _photoTop,
           child: ClipPath(
-            clipper: _isStory ? const _BandClipper() : const _SideClipper(),
+            clipper: _isStory
+                ? const ShareCardBandClipper()
+                : const ShareCardSideClipper(),
             child: year.withPhoto.isEmpty
                 ? AppFacets(_withoutPhoto(context, colors))
                 : ShareCardPhotos(
@@ -114,7 +117,7 @@ class JournalCard extends StatelessWidget {
           top: _panelTop,
           bottom: 0,
           child: ClipPath(
-            clipper: const _BandClipper(),
+            clipper: const ShareCardBandClipper(),
             child: ColoredBox(
               color: AppColors.of(context).background,
               child: Padding(
@@ -317,36 +320,6 @@ class JournalCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Borda de cima inclinada, como nas faixas das listas.
-class _BandClipper extends CustomClipper<Path> {
-  const _BandClipper();
-
-  @override
-  Path getClip(Size size) => AppBand.outline(size, 0);
-
-  @override
-  bool shouldReclip(_BandClipper old) => false;
-}
-
-/// Lado esquerdo inclinado.
-class _SideClipper extends CustomClipper<Path> {
-  const _SideClipper();
-
-  static const double _lean = 44;
-
-  @override
-  Path getClip(Size size) => Path()
-    ..addPolygon([
-      const Offset(_lean, 0),
-      Offset(size.width, 0),
-      Offset(size.width, size.height),
-      Offset(0, size.height),
-    ], true);
-
-  @override
-  bool shouldReclip(_SideClipper old) => false;
 }
 
 /// Lado direito inclinado.

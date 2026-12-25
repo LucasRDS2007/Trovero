@@ -1672,6 +1672,24 @@ abstract class AppLocalizations {
   /// **'Não deu para compartilhar. Tente de novo.'**
   String get shareCardFailed;
 
+  /// No description provided for @shareShowComment.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar comentário'**
+  String get shareShowComment;
+
+  /// No description provided for @quoted.
+  ///
+  /// In pt, this message translates to:
+  /// **'“{comment}”'**
+  String quoted(String comment);
+
+  /// No description provided for @collectionCardMore.
+  ///
+  /// In pt, this message translates to:
+  /// **'e mais {count}'**
+  String collectionCardMore(int count);
+
   /// No cartão que a pessoa manda para os amigos. Tema de joias, tom leve.
   ///
   /// In pt, this message translates to:

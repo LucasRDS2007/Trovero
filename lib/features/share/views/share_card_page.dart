@@ -12,11 +12,14 @@ import 'package:trovero/shared/widgets/app_fitted_title.dart';
 import 'package:trovero/shared/widgets/app_icon_button.dart';
 import 'package:trovero/shared/widgets/app_notice.dart';
 import 'package:trovero/shared/widgets/app_segmented_picker.dart';
+import 'package:trovero/shared/widgets/app_switch_tile.dart';
 
-/// Um cartão, desenhado em cada formato, e quantas fotos ele deixa escolher.
+/// Um cartão, desenhado em cada formato, quantas fotos ele deixa escolher e se há um
+/// comentário que a pessoa pode mostrar.
 typedef ShareCard = ({
   Widget Function(ShareCardFormat format) build,
   int photoCount,
+  bool hasComment,
 });
 
 /// Prévia de um cartão, com a escolha do formato e o envio para outro app.
@@ -88,6 +91,12 @@ class _ShareCardPageState extends State<ShareCardPage> {
                 children: [
                   if (widget.card.photoCount > 1)
                     ShareCardPhotoPicker(count: widget.card.photoCount),
+                  if (widget.card.hasComment)
+                    AppSwitchTile(
+                      label: context.l10n.shareShowComment,
+                      value: controller.showsComment,
+                      onChanged: controller.setShowsComment,
+                    ),
                   AppSegmentedPicker(
                     options: [
                       for (final option in ShareCardFormat.values)

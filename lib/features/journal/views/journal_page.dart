@@ -37,6 +37,7 @@ class JournalPage extends StatelessWidget {
     final ShareCard card = (
       build: (format) => JournalCard(year: year, format: format),
       photoCount: year.withPhoto.length,
+      hasComment: false,
     );
     Navigator.pushNamed(context, ShareCardPage.route, arguments: card);
   }
