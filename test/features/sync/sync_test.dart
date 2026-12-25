@@ -321,6 +321,43 @@ void main() {
     });
   });
 
+  testWidgets('Excluir a conta apaga tudo, ou nada se a nuvem falhar', (
+    tester,
+  ) async {
+    await categories.save(books());
+    await sync.sync();
+    final id = categories.getAll().single.id;
+    await tester.pumpWidget(signedInApp(auth, cloud));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Perfil'));
+    await tester.pumpAndSettle();
+
+    Future<void> delete() async {
+      await tester.ensureVisible(find.text('Excluir conta'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Excluir conta'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Excluir para sempre'));
+      await tester.pumpAndSettle();
+    }
+
+    cloud.isOffline = true;
+    await delete();
+    expect(find.textContaining('Não foi possível excluir'), findsOneWidget);
+    expect(auth.account, isNotNull);
+    expect(categories.byId(id), isNotNull);
+    // O aviso sai de cima do botão.
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+
+    cloud.isOffline = false;
+    await delete();
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(auth.account, isNull);
+    expect(categories.isEmpty, isTrue);
+    expect(cloud.row('categories', id), isNull);
+  });
+
   testWidgets('Teclado preso não corta telas sem campos', (tester) async {
     final category = books();
     await categories.save(category);

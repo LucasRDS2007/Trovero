@@ -256,6 +256,13 @@ Para criar um novo:
 ### Conta e nuvem (Supabase)
 - A conta passa pelo `AuthRepository`, o único que fala com o login do Supabase. As
   falhas chegam como `AuthFailure`, e a tela mostra `messageIn(l10n)`.
+- Entrar com o Google usa o painel do Android (`google_sign_in`) e entrega a identidade ao
+  Supabase. No Google Cloud há um cliente "Web", cujo ID vai no `.env`, e um "Android" para
+  cada assinatura do app (SHA-1): a de testes e a da Google Play.
+- Quem cria a conta confirma o e-mail com um código (`ConfirmEmailPage`). Quem parou no meio
+  cai na mesma tela ao tentar entrar. O modelo é o `supabase/email_confirmar_conta.html`.
+- Excluir a conta, no fim do Perfil, apaga as fotos e depois a conta, pela função
+  `delete_account` do banco; os registros vão junto. Se a nuvem falhar, nada muda no aparelho.
 - Recuperar a senha tem três etapas: e-mail, código e senha nova (`RecoverStep`). O código
   abre a conta no Supabase, mas a pessoa só entra no app depois da senha nova.
 - O código é enviado por e-mail e digitado no app, em vez de um link: funciona
@@ -332,7 +339,6 @@ Para criar um novo:
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.
 - `SyncStatusTile` (em `features/sync`): diz se está tudo salvo na nuvem.
 - `SyncNotices` (em `features/sync`): em volta do app, a faixa fixa de problema de conexão e o selo rápido "Salvo na nuvem".
-- `showComingSoon`: aviso provisório de função que ainda não existe.
 - `HomeBottomBar` (em `features/home`): barra de baixo, com a faceta que desliza até a área escolhida. Fica parada entre as telas que a têm, por ser um `Hero`.
 - `HomeTabMotion` (em `features/home`): em volta do app, a posição dessa faceta, igual em todas as telas.
 - `HomeTabPages` (em `features/home`): as áreas lado a lado, que deslizam ao tocar na barra. Deslizar o dedo não troca de área: atrapalharia o gesto de voltar do Android.

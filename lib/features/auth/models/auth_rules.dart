@@ -29,7 +29,7 @@ class AuthRules {
   }
 
   static String? code(AppLocalizations l10n, String? value) =>
-      _code.hasMatch((value ?? '').trim()) ? null : l10n.recoverCodeInvalid;
+      _code.hasMatch((value ?? '').trim()) ? null : l10n.codeInvalid;
 
   static String? newPassword(AppLocalizations l10n, String? value) {
     if ((value ?? '').length < minPasswordLength) {

@@ -27,9 +27,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loading => 'Carregando';
 
   @override
-  String get comingSoon => 'Disponível em breve.';
-
-  @override
   String get logoLabel => 'Símbolo do Trovero';
 
   @override
@@ -171,8 +168,16 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nosso servidor não conseguiu concluir. Tente de novo em alguns minutos.';
 
   @override
-  String get authNeedsConfirmation =>
-      'Enviamos um link para o seu e-mail. Confirme e depois entre.';
+  String get authGoogleUnavailable =>
+      'Não foi possível entrar com o Google. Tente de novo ou use seu e-mail.';
+
+  @override
+  String get confirmEmailTitle => 'Confirmar e-mail';
+
+  @override
+  String confirmEmailNote(String email) {
+    return 'Enviamos um código para $email. Confira também o spam.';
+  }
 
   @override
   String get recoverTitle => 'Recuperar senha';
@@ -181,16 +186,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get recoverEmailTagline => 'Receba um código no seu e-mail';
 
   @override
-  String get recoverCodeTagline => 'Digite o código que você recebeu';
+  String get codeTagline => 'Digite o código que você recebeu';
 
   @override
   String get recoverPasswordTagline => 'Agora, crie uma senha nova';
 
   @override
-  String get recoverConfirmCode => 'Confirmar código';
+  String get codeConfirm => 'Confirmar código';
 
   @override
-  String get recoverConfirmingCode => 'Conferindo...';
+  String get codeConfirming => 'Conferindo...';
 
   @override
   String get recoverSendCode => 'Enviar código';
@@ -204,13 +209,13 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get recoverCodeLabel => 'Código';
+  String get codeLabel => 'Código';
 
   @override
-  String get recoverCodeHint => 'O que chegou no e-mail';
+  String get codeHint => 'O que chegou no e-mail';
 
   @override
-  String get recoverCodeInvalid => 'Digite só os números do código.';
+  String get codeInvalid => 'Digite só os números do código.';
 
   @override
   String get newPasswordLabel => 'Senha nova';
@@ -222,15 +227,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get recoverSaving => 'Salvando...';
 
   @override
-  String get recoverResend => 'Enviar outro código';
+  String get codeResend => 'Enviar outro código';
 
   @override
-  String recoverResendIn(int seconds) {
+  String codeResendIn(int seconds) {
     return 'Enviar outro código em $seconds s';
   }
 
   @override
-  String get recoverChangeEmail => 'Usar outro e-mail';
+  String get codeChangeEmail => 'Usar outro e-mail';
 
   @override
   String get authInvalidCode =>
@@ -936,6 +941,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get signOutAnyway => 'Sair mesmo assim';
+
+  @override
+  String get deleteAccount => 'Excluir conta';
+
+  @override
+  String get deletingAccount => 'Excluindo a conta...';
+
+  @override
+  String get deleteAccountTitle => 'Excluir a conta?';
+
+  @override
+  String get deleteAccountMessage =>
+      'Suas categorias, itens, coleções e fotos serão apagados do celular e da nuvem para sempre. Não dá para desfazer.';
+
+  @override
+  String get deleteAccountConfirm => 'Excluir para sempre';
+
+  @override
+  String get deleteAccountFailed =>
+      'Não foi possível excluir a conta. Confira sua internet e tente de novo.';
 
   @override
   String get syncing => 'Sincronizando...';

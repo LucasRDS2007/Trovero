@@ -72,4 +72,24 @@ class CloudRepository {
       rethrow;
     }
   }
+
+  /// Apaga para sempre a conta em uso, com tudo o que é dela na nuvem.
+  Future<void> deleteAccount(String userId) async {
+    // Primeiro as fotos: sem a conta, não daria mais para chegar até elas.
+    final photos = _client.storage.from(_bucket);
+    while (true) {
+      final files = await photos
+          .list(
+            path: userId,
+            searchOptions: const SearchOptions(limit: _pageSize),
+          )
+          .timeout(_timeout);
+      if (files.isEmpty) break;
+      final removed = await photos
+          .remove([for (final file in files) '$userId/${file.name}'])
+          .timeout(_timeout);
+      if (removed.isEmpty) throw StateError('As fotos não foram apagadas.');
+    }
+    await _client.rpc<void>('delete_account').timeout(_timeout);
+  }
 }

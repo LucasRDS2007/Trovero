@@ -9,15 +9,17 @@ enum AuthFailure implements Exception {
   invalidCode,
   emailNotAccepted,
   emailDisabled,
+
+  /// A conta existe e espera o código enviado por e-mail.
   emailNotConfirmed,
   tooManyAttempts,
   offline,
 
+  googleUnavailable,
+
   /// O servidor respondeu com erro, como ao não conseguir enviar um e-mail.
   serverError,
 
-  /// A conta foi criada e espera a confirmação do e-mail.
-  needsConfirmation,
   unknown;
 
   /// A partir do código de erro do Supabase.
@@ -47,9 +49,9 @@ enum AuthFailure implements Exception {
     emailDisabled => l10n.authEmailDisabled,
     emailNotConfirmed => l10n.authEmailNotConfirmed,
     tooManyAttempts => l10n.authTooManyAttempts,
+    googleUnavailable => l10n.authGoogleUnavailable,
     offline => l10n.authOffline,
     serverError => l10n.authServerError,
-    needsConfirmation => l10n.authNeedsConfirmation,
     unknown => l10n.authUnknown,
   };
 }

@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/sign_up_controller.dart';
 import 'package:trovero/features/auth/models/auth_rules.dart';
+import 'package:trovero/features/auth/views/auth_navigation.dart';
+import 'package:trovero/features/auth/views/widgets/auth_form_layout.dart';
 import 'package:trovero/features/auth/views/widgets/auth_submit_button.dart';
-import 'package:trovero/shared/widgets/app_coming_soon.dart';
-import 'package:trovero/features/home/views/home_page.dart';
+import 'package:trovero/features/auth/views/widgets/google_button.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
-import 'package:trovero/shared/widgets/app_button.dart';
-import 'package:trovero/shared/widgets/app_header.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
 
 /// Tela de criar conta.
@@ -17,49 +16,23 @@ class SignUpPage extends StatelessWidget {
 
   static const String route = '/sign-up';
 
-  Future<void> _signUp(BuildContext context) async {
-    final hasEntered = await context.read<SignUpController>().submit();
-    if (!hasEntered || !context.mounted) return;
-    Navigator.pushNamedAndRemoveUntil(context, HomePage.route, (_) => false);
+  Future<void> _signUp(BuildContext context) {
+    final controller = context.read<SignUpController>();
+    return AuthNavigation.submit(
+      context,
+      controller,
+      newPassword: controller.password.text,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              AppHeader(
-                title: context.l10n.signUp,
-                subtitle: context.l10n.signUpTagline,
-              ),
-              Container(
-                constraints: const BoxConstraints(
-                  maxWidth: AppSizes.maxContentWidth,
-                ),
-                padding: EdgeInsets.fromLTRB(
-                  AppSizes.page,
-                  AppSizes.xxl,
-                  AppSizes.page,
-                  AppSizes.page + MediaQuery.viewPaddingOf(context).bottom,
-                ),
-                child: _form(context),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _form(BuildContext context) {
     final controller = context.watch<SignUpController>();
 
-    return Form(
-      key: controller.formKey,
-      autovalidateMode: controller.autovalidateMode,
+    return AuthFormLayout(
+      controller: controller,
+      title: context.l10n.signUp,
+      subtitle: context.l10n.signUpTagline,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -102,11 +75,7 @@ class SignUpPage extends StatelessWidget {
             onPressed: () => _signUp(context),
           ),
           const SizedBox(height: AppSizes.sm),
-          AppButton(
-            label: context.l10n.continueWithGoogle,
-            outlined: true,
-            onPressed: () => showComingSoon(context),
-          ),
+          GoogleButton(controller),
         ],
       ),
     );

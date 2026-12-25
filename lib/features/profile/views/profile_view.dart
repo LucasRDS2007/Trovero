@@ -8,10 +8,12 @@ import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/profile/controllers/profile_controller.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
 import 'package:trovero/features/sync/views/sync_status_tile.dart';
+import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
+import 'package:trovero/shared/widgets/app_notice.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
 import 'package:trovero/shared/widgets/app_segmented_picker.dart';
 
@@ -48,6 +50,7 @@ class ProfileView extends StatelessWidget {
                 _account(context),
                 _appearance(context),
                 _language(context),
+                _deleteAccountButton(context),
               ],
             ),
           ),
@@ -72,10 +75,48 @@ class ProfileView extends StatelessWidget {
     if (!confirmed || !context.mounted) return;
 
     await context.read<ProfileController>().signOut();
-    if (!context.mounted) return;
+    if (context.mounted) _leave(context);
+  }
+
+  void _leave(BuildContext context) {
     // A próxima pessoa a entrar começa pela tela inicial.
     context.read<HomeController>().select(HomeTab.categories);
     Navigator.pushNamedAndRemoveUntil(context, LoginPage.route, (_) => false);
+  }
+
+  Future<void> _deleteAccount(BuildContext context) async {
+    final confirmed = await AppConfirmDialog.show(
+      context,
+      title: context.l10n.deleteAccountTitle,
+      message: context.l10n.deleteAccountMessage,
+      confirmLabel: context.l10n.deleteAccountConfirm,
+    );
+    if (!confirmed || !context.mounted) return;
+
+    final deleted = await context.read<ProfileController>().deleteAccount();
+    if (!context.mounted) return;
+    if (deleted) return _leave(context);
+    AppNotice.show(
+      ScaffoldMessenger.of(context),
+      icon: LucideIcons.cloudOff,
+      message: context.l10n.deleteAccountFailed,
+    );
+  }
+
+  /// Fica por último e discreto: é raro e não tem volta.
+  Widget _deleteAccountButton(BuildContext context) {
+    final isDeleting = context.watch<ProfileController>().isDeleting;
+
+    return TextButton(
+      onPressed: isDeleting ? null : () => _deleteAccount(context),
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.of(context).error,
+        minimumSize: const Size.fromHeight(AppSizes.touchTarget),
+      ),
+      child: Text(
+        isDeleting ? context.l10n.deletingAccount : context.l10n.deleteAccount,
+      ),
+    );
   }
 
   Widget _account(BuildContext context) {

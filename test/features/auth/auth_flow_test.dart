@@ -129,6 +129,57 @@ void main() {
     expect(find.byType(HomePage), findsOneWidget);
   });
 
+  testWidgets('Entra com o Google, sem preencher nada', (tester) async {
+    await openApp(tester);
+    await tapVisible(tester, find.text('Continuar com Google'));
+    expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  group('Confirmar o e-mail', () {
+    late FakeAuthRepository auth;
+    setUp(() => auth = FakeAuthRepository()..needsConfirmation = true);
+
+    Future<void> confirm(WidgetTester tester, String code) async {
+      await tester.enterText(field('O que chegou no e-mail'), code);
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Confirmar código'));
+    }
+
+    testWidgets('quem cria a conta entra com o código', (tester) async {
+      await openApp(tester, auth: auth);
+      await openSignUp(tester);
+      await tester.enterText(field('Como quer ser chamado'), 'Marina');
+      await tester.enterText(field('voce@email.com'), 'marina@email.com');
+      await tester.enterText(field('Pelo menos 8 caracteres'), 'nova-senha');
+      await tester.pumpAndSettle();
+      await tapVisible(tester, signUpButton);
+      // O código já foi ao criar a conta.
+      expect(auth.codesSentTo, isEmpty);
+
+      await confirm(tester, '999999');
+      expect(find.byType(HomePage), findsNothing);
+      await confirm(tester, FakeAuthRepository.validCode);
+      expect(find.byType(HomePage), findsOneWidget);
+      expect(auth.newPassword, 'nova-senha');
+    });
+
+    testWidgets('quem parou no meio recebe outro código ao entrar', (
+      tester,
+    ) async {
+      await openApp(tester, auth: auth);
+      await tester.enterText(field('voce@email.com'), 'marina@email.com');
+      await tester.enterText(
+        field('Sua senha'),
+        FakeAuthRepository.validPassword,
+      );
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Entrar'));
+      expect(auth.codesSentTo, ['marina@email.com']);
+      await confirm(tester, FakeAuthRepository.validCode);
+      expect(find.byType(HomePage), findsOneWidget);
+    });
+  });
+
   group('Recuperar a senha', () {
     late FakeAuthRepository auth;
 

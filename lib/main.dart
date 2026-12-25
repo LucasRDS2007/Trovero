@@ -52,6 +52,7 @@ class MainApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider.value(value: authRepository),
+        Provider.value(value: cloudRepository),
         Provider.value(value: networkMonitor),
         Provider(
           create: (_) => linkPreviewRepository ?? LinkPreviewRepository(),
@@ -63,7 +64,7 @@ class MainApp extends StatelessWidget {
         Provider(
           create: (context) => SyncRepository(
             context.read(),
-            cloudRepository,
+            context.read(),
             context.read(),
             context.read(),
             context.read(),

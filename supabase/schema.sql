@@ -123,6 +123,22 @@ create policy "Fotos: só o dono" on storage.objects for all to authenticated
     and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
+-- 5) Excluir a conta pelo app ------------------------------------------------
+-- Apaga só a conta de quem chama. Categorias, coleções e itens vão junto, pela
+-- ligação das tabelas com a conta. As fotos, o app apaga antes.
+
+create function public.delete_account()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.users where id = (select auth.uid());
+$$;
+
+revoke all on function public.delete_account() from public, anon;
+grant execute on function public.delete_account() to authenticated;
+
 commit;
 
 -- Conferência: devem aparecer três linhas, todas com "true".

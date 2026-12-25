@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
 import 'package:trovero/features/auth/models/auth_rules.dart';
+import 'package:trovero/features/auth/views/auth_navigation.dart';
 import 'package:trovero/features/auth/views/recover_password_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
 import 'package:trovero/features/auth/views/widgets/auth_submit_button.dart';
-import 'package:trovero/shared/widgets/app_coming_soon.dart';
-import 'package:trovero/features/home/views/home_page.dart';
+import 'package:trovero/features/auth/views/widgets/google_button.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
-import 'package:trovero/shared/widgets/app_button.dart';
 import 'package:trovero/shared/widgets/app_logo.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
 
@@ -27,11 +26,8 @@ class LoginPage extends StatelessWidget {
   /// Onde o conteúdo começa, logo abaixo da ponta da pedra.
   static const double _contentTop = 260;
 
-  Future<void> _signIn(BuildContext context) async {
-    final hasEntered = await context.read<LoginController>().submit();
-    if (!hasEntered || !context.mounted) return;
-    Navigator.pushNamedAndRemoveUntil(context, HomePage.route, (_) => false);
-  }
+  Future<void> _signIn(BuildContext context) =>
+      AuthNavigation.submit(context, context.read<LoginController>());
 
   @override
   Widget build(BuildContext context) {
@@ -114,11 +110,7 @@ class LoginPage extends StatelessWidget {
             onPressed: () => _signIn(context),
           ),
           const SizedBox(height: AppSizes.sm),
-          AppButton(
-            label: context.l10n.continueWithGoogle,
-            outlined: true,
-            onPressed: () => showComingSoon(context),
-          ),
+          GoogleButton(controller),
           const SizedBox(height: AppSizes.md),
           Wrap(
             alignment: WrapAlignment.spaceBetween,

@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/features/auth/controllers/confirm_email_controller.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
 import 'package:trovero/features/auth/controllers/recover_password_controller.dart';
 import 'package:trovero/features/auth/controllers/sign_up_controller.dart';
+import 'package:trovero/features/auth/views/confirm_email_page.dart';
 import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/auth/views/recover_password_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
@@ -32,6 +34,7 @@ import 'package:trovero/features/search/controllers/item_search_controller.dart'
 import 'package:trovero/features/search/views/search_page.dart';
 import 'package:trovero/features/share/views/share_receiver.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
+import 'package:trovero/l10n/l10n.dart';
 
 /// Mapa central de rotas nomeadas do app.
 ///
@@ -55,10 +58,23 @@ class AppRoutes {
       create: (context) => LoginController(context.read()),
       child: const LoginPage(),
     ),
-    SignUpPage.route: (_) => ChangeNotifierProvider(
-      create: (context) => SignUpController(context.read()),
+    SignUpPage.route: (context) => ChangeNotifierProvider(
+      create: (_) =>
+          SignUpController(context.read(), language: context.l10n.localeName),
       child: const SignUpPage(),
     ),
+    ConfirmEmailPage.route: (context) {
+      final account =
+          ModalRoute.of(context)!.settings.arguments as EmailToConfirm;
+      return ChangeNotifierProvider(
+        create: (_) => ConfirmEmailController(
+          context.read(),
+          email: account.email,
+          newPassword: account.newPassword,
+        ),
+        child: const ConfirmEmailPage(),
+      );
+    },
     RecoverPasswordPage.route: (context) => ChangeNotifierProvider(
       create: (_) => RecoverPasswordController(
         context.read(),

@@ -52,6 +52,9 @@ abstract class AuthFormController extends ChangeNotifier {
     return run(send);
   }
 
+  /// Retorna `true` se a pessoa entrou.
+  Future<bool> signInWithGoogle() => run(repository.signInWithGoogle);
+
   /// Faz [action] mostrando a espera e o erro. Retorna `true` se a pessoa entrou.
   @protected
   Future<bool> run(Future<void> Function() action) async {

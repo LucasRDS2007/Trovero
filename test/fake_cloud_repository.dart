@@ -74,6 +74,13 @@ class FakeCloudRepository implements CloudRepository {
     return photos['$userId/$fileName'];
   }
 
+  @override
+  Future<void> deleteAccount(String userId) async {
+    _checkConnection();
+    _rows.removeWhere((key, _) => key.split('/')[1] == userId);
+    photos.removeWhere((path, _) => path.startsWith('$userId/'));
+  }
+
   void _checkConnection() {
     if (isOffline) throw const SocketException('Sem internet');
   }

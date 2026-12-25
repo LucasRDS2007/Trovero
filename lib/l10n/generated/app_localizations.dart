@@ -136,12 +136,6 @@ abstract class AppLocalizations {
   /// **'Carregando'**
   String get loading;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In pt, this message translates to:
-  /// **'Disponível em breve.'**
-  String get comingSoon;
-
   /// Lido pelo leitor de tela.
   ///
   /// In pt, this message translates to:
@@ -382,11 +376,23 @@ abstract class AppLocalizations {
   /// **'Nosso servidor não conseguiu concluir. Tente de novo em alguns minutos.'**
   String get authServerError;
 
-  /// No description provided for @authNeedsConfirmation.
+  /// No description provided for @authGoogleUnavailable.
   ///
   /// In pt, this message translates to:
-  /// **'Enviamos um link para o seu e-mail. Confirme e depois entre.'**
-  String get authNeedsConfirmation;
+  /// **'Não foi possível entrar com o Google. Tente de novo ou use seu e-mail.'**
+  String get authGoogleUnavailable;
+
+  /// No description provided for @confirmEmailTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar e-mail'**
+  String get confirmEmailTitle;
+
+  /// No description provided for @confirmEmailNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviamos um código para {email}. Confira também o spam.'**
+  String confirmEmailNote(String email);
 
   /// No description provided for @recoverTitle.
   ///
@@ -400,11 +406,11 @@ abstract class AppLocalizations {
   /// **'Receba um código no seu e-mail'**
   String get recoverEmailTagline;
 
-  /// No description provided for @recoverCodeTagline.
+  /// No description provided for @codeTagline.
   ///
   /// In pt, this message translates to:
   /// **'Digite o código que você recebeu'**
-  String get recoverCodeTagline;
+  String get codeTagline;
 
   /// No description provided for @recoverPasswordTagline.
   ///
@@ -412,17 +418,17 @@ abstract class AppLocalizations {
   /// **'Agora, crie uma senha nova'**
   String get recoverPasswordTagline;
 
-  /// No description provided for @recoverConfirmCode.
+  /// No description provided for @codeConfirm.
   ///
   /// In pt, this message translates to:
   /// **'Confirmar código'**
-  String get recoverConfirmCode;
+  String get codeConfirm;
 
-  /// No description provided for @recoverConfirmingCode.
+  /// No description provided for @codeConfirming.
   ///
   /// In pt, this message translates to:
   /// **'Conferindo...'**
-  String get recoverConfirmingCode;
+  String get codeConfirming;
 
   /// No description provided for @recoverSendCode.
   ///
@@ -442,23 +448,23 @@ abstract class AppLocalizations {
   /// **'Se existir uma conta com {email}, o código chega em instantes. Confira também o spam.'**
   String recoverCodeNote(String email);
 
-  /// No description provided for @recoverCodeLabel.
+  /// No description provided for @codeLabel.
   ///
   /// In pt, this message translates to:
   /// **'Código'**
-  String get recoverCodeLabel;
+  String get codeLabel;
 
-  /// No description provided for @recoverCodeHint.
+  /// No description provided for @codeHint.
   ///
   /// In pt, this message translates to:
   /// **'O que chegou no e-mail'**
-  String get recoverCodeHint;
+  String get codeHint;
 
-  /// No description provided for @recoverCodeInvalid.
+  /// No description provided for @codeInvalid.
   ///
   /// In pt, this message translates to:
   /// **'Digite só os números do código.'**
-  String get recoverCodeInvalid;
+  String get codeInvalid;
 
   /// No description provided for @newPasswordLabel.
   ///
@@ -478,23 +484,23 @@ abstract class AppLocalizations {
   /// **'Salvando...'**
   String get recoverSaving;
 
-  /// No description provided for @recoverResend.
+  /// No description provided for @codeResend.
   ///
   /// In pt, this message translates to:
   /// **'Enviar outro código'**
-  String get recoverResend;
+  String get codeResend;
 
-  /// No description provided for @recoverResendIn.
+  /// No description provided for @codeResendIn.
   ///
   /// In pt, this message translates to:
   /// **'Enviar outro código em {seconds} s'**
-  String recoverResendIn(int seconds);
+  String codeResendIn(int seconds);
 
-  /// No description provided for @recoverChangeEmail.
+  /// No description provided for @codeChangeEmail.
   ///
   /// In pt, this message translates to:
   /// **'Usar outro e-mail'**
-  String get recoverChangeEmail;
+  String get codeChangeEmail;
 
   /// No description provided for @authInvalidCode.
   ///
@@ -1569,6 +1575,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Sair mesmo assim'**
   String get signOutAnyway;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir conta'**
+  String get deleteAccount;
+
+  /// No description provided for @deletingAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluindo a conta...'**
+  String get deletingAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir a conta?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas categorias, itens, coleções e fotos serão apagados do celular e da nuvem para sempre. Não dá para desfazer.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir para sempre'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir a conta. Confira sua internet e tente de novo.'**
+  String get deleteAccountFailed;
 
   /// No description provided for @syncing.
   ///

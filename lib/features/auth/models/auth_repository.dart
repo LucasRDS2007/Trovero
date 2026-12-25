@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:trovero/features/auth/models/auth_failure.dart';
+import 'package:trovero/shared/network/supabase_config.dart';
 
 /// Dados da conta que aparecem no app.
 typedef Account = ({String id, String name, String email});
@@ -27,20 +29,62 @@ class AuthRepository {
   Future<void> signIn({required String email, required String password}) =>
       _guard(() => _auth.signInWithPassword(email: email, password: password));
 
-  /// Cria a conta e já entra. Falha com [AuthFailure].
+  static Future<void>? _googleReady;
+
+  /// Entra com uma conta Google do celular, escolhida no painel do Android. Se a
+  /// pessoa desistir, nada acontece. Falha com [AuthFailure].
+  Future<void> signInWithGoogle() => _guard(() async {
+    try {
+      await (_googleReady ??= GoogleSignIn.instance.initialize(
+        serverClientId: SupabaseConfig.googleClientId,
+      ));
+      final user = await GoogleSignIn.instance.authenticate();
+      final idToken = user.authentication.idToken;
+      if (idToken == null) throw AuthFailure.googleUnavailable;
+      await _auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+      );
+    } on GoogleSignInException catch (error) {
+      // O Android também responde "canceled" quando falta algo no cadastro do app.
+      debugPrint('Entrar com o Google: $error');
+      if (error.code == GoogleSignInExceptionCode.canceled) return;
+      _googleReady = null;
+      throw AuthFailure.googleUnavailable;
+    }
+  });
+
+  /// Cria a conta. Falha com [AuthFailure]; se for `emailNotConfirmed`, a conta foi
+  /// criada, e falta o código que chega por e-mail, em [language].
   Future<void> signUp({
     required String name,
     required String email,
     required String password,
+    required String language,
   }) => _guard(() async {
     final response = await _auth.signUp(
       email: email,
       password: password,
-      data: {'name': name},
+      data: {'name': name, 'language': language},
     );
-    // Sem sessão, o Supabase está esperando a confirmação do e-mail.
-    if (response.session == null) throw AuthFailure.needsConfirmation;
+    if (response.session != null) return;
+    // Se a conta já existe, o Supabase responde como se desse certo, mas sem
+    // nenhuma forma de entrar.
+    if (response.user?.identities?.isEmpty ?? false) {
+      throw AuthFailure.emailInUse;
+    }
+    throw AuthFailure.emailNotConfirmed;
   });
+
+  /// Envia outro código para confirmar o e-mail. Falha com [AuthFailure].
+  Future<void> resendEmailCode(String email) =>
+      _guard(() => _auth.resend(email: email, type: OtpType.signup));
+
+  /// Confirma o e-mail e entra na conta. Falha com [AuthFailure].
+  Future<void> verifyEmailCode({required String email, required String code}) =>
+      _guard(
+        () => _auth.verifyOTP(email: email, token: code, type: OtpType.signup),
+      );
 
   /// Envia por e-mail o código para trocar a senha. Não diz se a conta existe, para
   /// ninguém descobrir quem usa o app. Falha com [AuthFailure].

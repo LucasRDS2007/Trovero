@@ -40,7 +40,8 @@ class HomePage extends StatelessWidget {
                 child: const CollectionsView(),
               ),
               ChangeNotifierProvider(
-                create: (context) => ProfileController(context.read()),
+                create: (context) =>
+                    ProfileController(context.read(), context.read()),
                 child: const ProfileView(),
               ),
             ],

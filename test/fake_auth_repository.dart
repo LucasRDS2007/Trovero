@@ -20,6 +20,7 @@ class FakeAuthRepository implements AuthRepository {
     if (password != validPassword) {
       throw AuthFailure.fromCode('invalid_credentials');
     }
+    if (needsConfirmation) throw AuthFailure.emailNotConfirmed;
     account = (id: 'marina', name: 'Marina', email: email);
   }
 
@@ -28,7 +29,24 @@ class FakeAuthRepository implements AuthRepository {
     required String name,
     required String email,
     required String password,
-  }) async => account = (id: 'marina', name: name, email: email);
+    required String language,
+  }) async {
+    if (needsConfirmation) throw AuthFailure.emailNotConfirmed;
+    account = (id: 'marina', name: name, email: email);
+  }
+
+  /// A conta espera o código do e-mail.
+  bool needsConfirmation = false;
+
+  @override
+  Future<void> resendEmailCode(String email) async => codesSentTo.add(email);
+
+  @override
+  Future<void> verifyEmailCode({required String email, required String code}) =>
+      verifyRecoveryCode(email: email, code: code);
+
+  @override
+  Future<void> signInWithGoogle() async => account = marina;
 
   static const String validCode = '123456';
 

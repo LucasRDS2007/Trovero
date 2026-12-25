@@ -1,0 +1,18 @@
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f2f36;">
+  <h2 style="margin: 0 0 16px;">Trovero</h2>
+  {{ if eq .Data.language "pt" }}
+  <p>Boas-vindas! Para confirmar seu e-mail, digite este código no app:</p>
+  {{ else if eq .Data.language "es" }}
+  <p>¡Te damos la bienvenida! Para confirmar tu correo, escribe este código en la app:</p>
+  {{ else }}
+  <p>Welcome! To confirm your email, enter this code in the app:</p>
+  {{ end }}
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; margin: 24px 0;">{{ .Token }}</p>
+  {{ if eq .Data.language "pt" }}
+  <p>Se você não criou uma conta no Trovero, ignore este e-mail.</p>
+  {{ else if eq .Data.language "es" }}
+  <p>Si no creaste una cuenta en Trovero, ignora este correo.</p>
+  {{ else }}
+  <p>If you didn't create a Trovero account, ignore this email.</p>
+  {{ end }}
+</div>
