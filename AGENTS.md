@@ -181,6 +181,8 @@ lib/
   nomes dos valores são salvos nos dados: não renomeie nem remova.
 - O topo da categoria usa as mesmas duas cores da faixa dela na tela inicial. Os
   itens alternam entre duas combinações da mesma cor (`CategoryColor.tint`).
+- Ícone do app: as camadas ficam em `assets/icon`. Depois de mudar uma, rode
+  `dart run flutter_launcher_icons`.
 - Ícones: `LucideIcons`, os mesmos das telas desenhadas.
 - Light/dark: toda cor nova deve ter valor nas duas paletas.
 - O tema é escolhido no Perfil (Sistema, Claro ou Escuro) e fica salvo no aparelho.

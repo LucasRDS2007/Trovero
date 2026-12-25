@@ -1,0 +1,11 @@
+# Ícone do app. Depois de mudar uma das imagens, rode: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/icon.png
+  # O Android recorta estas camadas no formato de cada celular.
+  adaptive_icon_background: assets/icon/background.png
+  adaptive_icon_foreground: assets/icon/foreground.png
+  # Para quem usa ícones temáticos, de uma cor só.
+  adaptive_icon_monochrome: assets/icon/monochrome.png
+  adaptive_icon_foreground_inset: 0
