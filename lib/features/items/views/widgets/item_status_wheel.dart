@@ -285,13 +285,18 @@ class ItemStatusWheelState extends State<ItemStatusWheel>
     return _centeredAt(
       center.dx,
       top: center.dy + _stone / 2 + 4,
-      child: _pill(
-        context,
-        status,
-        style: Theme.of(
+      child: GestureDetector(
+        // O leitor de tela usa a pedra.
+        excludeFromSemantics: true,
+        onTap: () => _select(status),
+        child: _pill(
           context,
-        ).textTheme.titleSmall!.copyWith(fontSize: 13, height: 1.2),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          status,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall!.copyWith(fontSize: 13, height: 1.2),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        ),
       ),
     );
   }
@@ -329,32 +334,30 @@ class ItemStatusWheelState extends State<ItemStatusWheel>
   }) {
     final colors = AppColors.of(context);
     return ExcludeSemantics(
-      child: IgnorePointer(
-        child: Opacity(
-          opacity: _opacity,
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: BorderRadius.circular(AppSizes.lg),
-              ),
-              child: Padding(
-                padding: padding,
-                child: Text(
-                  status.nameIn(context.l10n, widget.names),
-                  // O espaço entre as pedras é fixo.
-                  textScaler: MediaQuery.textScalerOf(
-                    context,
-                  ).clamp(maxScaleFactor: 1.2),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: style.copyWith(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w600,
-                  ),
+      child: Opacity(
+        opacity: _opacity,
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(AppSizes.lg),
+            ),
+            child: Padding(
+              padding: padding,
+              child: Text(
+                status.nameIn(context.l10n, widget.names),
+                // O espaço entre as pedras é fixo.
+                textScaler: MediaQuery.textScalerOf(
+                  context,
+                ).clamp(maxScaleFactor: 1.2),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: style.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
