@@ -1006,7 +1006,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get share => 'Share';
+
+  @override
   String get moreOptions => 'More options';
+
+  @override
+  String shareSwipePhoto(int index, int count) {
+    return 'Swipe the photo · $index of $count';
+  }
+
+  @override
+  String get previousPhoto => 'Previous photo';
+
+  @override
+  String get nextPhoto => 'Next photo';
+
+  @override
+  String get shareSend => 'Send';
+
+  @override
+  String get shareFormatStory => 'Portrait';
+
+  @override
+  String get shareFormatSquare => 'Square';
+
+  @override
+  String get shareCardPreview => 'Card preview';
+
+  @override
+  String get shareCardFailed => 'Couldn\'t share. Try again.';
+
+  @override
+  String journalCardTitle(String year) {
+    return 'My $year gems';
+  }
 
   @override
   String get journalUndated => 'No date';

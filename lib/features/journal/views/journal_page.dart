@@ -8,11 +8,13 @@ import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/journal/controllers/journal_controller.dart';
 import 'package:trovero/features/journal/models/journal.dart';
 import 'package:trovero/features/journal/views/widgets/journal_band.dart';
+import 'package:trovero/features/journal/views/widgets/journal_card.dart';
 import 'package:trovero/features/journal/views/widgets/journal_categories.dart';
 import 'package:trovero/features/journal/views/widgets/journal_item_list.dart';
 import 'package:trovero/features/journal/views/widgets/journal_numbers.dart';
 import 'package:trovero/features/journal/views/widgets/journal_reactions.dart';
 import 'package:trovero/features/journal/views/widgets/journal_year_picker.dart';
+import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
@@ -31,6 +33,14 @@ class JournalPage extends StatelessWidget {
     AppBandHero.skip(() => Navigator.pop(context));
   }
 
+  void _share(BuildContext context, JournalYear year) {
+    final ShareCard card = (
+      build: (format) => JournalCard(year: year, format: format),
+      photoCount: year.withPhoto.length,
+    );
+    Navigator.pushNamed(context, ShareCardPage.route, arguments: card);
+  }
+
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<JournalController>();
@@ -45,7 +55,7 @@ class JournalPage extends StatelessWidget {
         bottom: false,
         child: CustomScrollView(
           slivers: [
-            SliverToBoxAdapter(child: _header(context, journal, color)),
+            SliverToBoxAdapter(child: _header(context, journal, year, color)),
             if (journal.done.isEmpty)
               SliverToBoxAdapter(child: _invite(context))
             else ...[
@@ -83,7 +93,12 @@ class JournalPage extends StatelessWidget {
     );
   }
 
-  Widget _header(BuildContext context, Journal journal, CategoryColor? color) {
+  Widget _header(
+    BuildContext context,
+    Journal journal,
+    JournalYear year,
+    CategoryColor? color,
+  ) {
     return AppBandHero.header(
       id: JournalBand.heroId,
       child: AppHeader(
@@ -93,6 +108,14 @@ class JournalPage extends StatelessWidget {
             : context.l10n.journalTotal(journal.done.length),
         color: color,
         isLargeTitle: true,
+        actions: [
+          if (year.done.isNotEmpty)
+            (
+              icon: LucideIcons.share2,
+              tooltip: context.l10n.share,
+              onPressed: () => _share(context, year),
+            ),
+        ],
       ),
     );
   }

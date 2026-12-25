@@ -1006,7 +1006,41 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get share => 'Compartilhar';
+
+  @override
   String get moreOptions => 'Mais opções';
+
+  @override
+  String shareSwipePhoto(int index, int count) {
+    return 'Arraste a foto · $index de $count';
+  }
+
+  @override
+  String get previousPhoto => 'Foto anterior';
+
+  @override
+  String get nextPhoto => 'Próxima foto';
+
+  @override
+  String get shareSend => 'Enviar';
+
+  @override
+  String get shareFormatStory => 'Em pé';
+
+  @override
+  String get shareFormatSquare => 'Quadrado';
+
+  @override
+  String get shareCardPreview => 'Prévia do cartão';
+
+  @override
+  String get shareCardFailed => 'Não deu para compartilhar. Tente de novo.';
+
+  @override
+  String journalCardTitle(String year) {
+    return 'Minhas joias de $year';
+  }
 
   @override
   String get journalUndated => 'Sem data';

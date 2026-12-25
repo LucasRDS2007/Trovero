@@ -34,6 +34,8 @@ import 'package:trovero/features/photos/controllers/photo_crop_controller.dart';
 import 'package:trovero/features/photos/views/photo_crop_page.dart';
 import 'package:trovero/features/search/controllers/item_search_controller.dart';
 import 'package:trovero/features/search/views/search_page.dart';
+import 'package:trovero/features/share/controllers/share_card_controller.dart';
+import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/features/share/views/share_receiver.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
 import 'package:trovero/l10n/l10n.dart';
@@ -139,6 +141,12 @@ class AppRoutes {
       final item = ModalRoute.of(context)!.settings.arguments as Item;
       return ItemPage(item: item);
     },
+    ShareCardPage.route: (context) => ChangeNotifierProvider(
+      create: (_) => ShareCardController(),
+      child: ShareCardPage(
+        card: ModalRoute.of(context)!.settings.arguments as ShareCard,
+      ),
+    ),
     JournalPage.route: (_) => ChangeNotifierProvider(
       create: (context) => JournalController(context.read()),
       child: const JournalPage(),

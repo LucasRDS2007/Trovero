@@ -90,6 +90,21 @@ class JournalYear {
       if (item.reaction != null) item,
   ];
 
+  /// Concluídos com foto, na ordem em que aparecem para o cartão: dos preferidos aos
+  /// que a pessoa não curtiu.
+  late final List<Item> withPhoto = [
+    for (final reaction in const [
+      ItemReaction.loved,
+      ItemReaction.liked,
+      null,
+      ItemReaction.ok,
+      ItemReaction.disliked,
+      ItemReaction.hated,
+    ])
+      for (final item in done)
+        if (item.reaction == reaction && item.photo != null) item,
+  ];
+
   int countOf(ItemReaction reaction) =>
       withReaction.where((item) => item.reaction == reaction).length;
 

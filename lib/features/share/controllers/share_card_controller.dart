@@ -1,0 +1,61 @@
+import 'dart:developer';
+
+import 'package:flutter/foundation.dart';
+import 'package:trovero/features/share/models/image_share_repository.dart';
+import 'package:trovero/features/share/models/share_card_format.dart';
+
+/// Formato escolhido e envio de um cartão.
+class ShareCardController extends ChangeNotifier {
+  ShareCardController([this._images = const ImageShareRepository()]);
+
+  final ImageShareRepository _images;
+
+  ShareCardFormat get format => _format;
+  ShareCardFormat _format = ShareCardFormat.story;
+
+  /// Qual das fotos aparece, nos cartões que têm mais de uma.
+  int get photoIndex => _photoIndex;
+  int _photoIndex = 0;
+
+  void selectPhoto(int index) {
+    if (index == _photoIndex) return;
+    _photoIndex = index;
+    notifyListeners();
+  }
+
+  bool get isSending => _isSending;
+  bool _isSending = false;
+
+  void selectFormat(ShareCardFormat format) {
+    _format = format;
+    notifyListeners();
+  }
+
+  /// Desenha a imagem com [draw] e abre a lista de apps. Devolve `false` se falhar.
+  Future<bool> send(Future<Uint8List> Function() draw) async {
+    if (_isSending) return true;
+    _setSending(true);
+    try {
+      await _images.send(await draw());
+      return true;
+    } catch (error) {
+      log('Falha ao compartilhar o cartão: $error');
+      return false;
+    } finally {
+      _setSending(false);
+    }
+  }
+
+  void _setSending(bool value) {
+    _isSending = value;
+    if (!_isDisposed) notifyListeners();
+  }
+
+  bool _isDisposed = false;
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
+  }
+}

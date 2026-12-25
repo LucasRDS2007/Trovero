@@ -1612,11 +1612,71 @@ abstract class AppLocalizations {
   /// **'{day}'**
   String journalDay(DateTime day);
 
+  /// No description provided for @share.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar'**
+  String get share;
+
   /// No description provided for @moreOptions.
   ///
   /// In pt, this message translates to:
   /// **'Mais opções'**
   String get moreOptions;
+
+  /// No description provided for @shareSwipePhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arraste a foto · {index} de {count}'**
+  String shareSwipePhoto(int index, int count);
+
+  /// No description provided for @previousPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto anterior'**
+  String get previousPhoto;
+
+  /// No description provided for @nextPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima foto'**
+  String get nextPhoto;
+
+  /// No description provided for @shareSend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar'**
+  String get shareSend;
+
+  /// No description provided for @shareFormatStory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em pé'**
+  String get shareFormatStory;
+
+  /// No description provided for @shareFormatSquare.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadrado'**
+  String get shareFormatSquare;
+
+  /// No description provided for @shareCardPreview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Prévia do cartão'**
+  String get shareCardPreview;
+
+  /// No description provided for @shareCardFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu para compartilhar. Tente de novo.'**
+  String get shareCardFailed;
+
+  /// No cartão que a pessoa manda para os amigos. Tema de joias, tom leve.
+  ///
+  /// In pt, this message translates to:
+  /// **'Minhas joias de {year}'**
+  String journalCardTitle(String year);
 
   /// No description provided for @journalUndated.
   ///
