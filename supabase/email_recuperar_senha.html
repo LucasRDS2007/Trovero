@@ -1,6 +1,18 @@
 <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #0f2f36;">
   <h2 style="margin: 0 0 16px;">Trovero</h2>
+  {{ if eq .Data.language "pt" }}
   <p>Você pediu para trocar a senha da sua conta. Digite este código no app:</p>
+  {{ else if eq .Data.language "es" }}
+  <p>Pediste cambiar la contraseña de tu cuenta. Escribe este código en la app:</p>
+  {{ else }}
+  <p>You asked to change your account password. Enter this code in the app:</p>
+  {{ end }}
   <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; margin: 24px 0;">{{ .Token }}</p>
+  {{ if eq .Data.language "pt" }}
   <p>Se não foi você, ignore este e-mail. Sua senha continua a mesma.</p>
+  {{ else if eq .Data.language "es" }}
+  <p>Si no fuiste tú, ignora este correo. Tu contraseña sigue siendo la misma.</p>
+  {{ else }}
+  <p>If this wasn't you, ignore this email. Your password stays the same.</p>
+  {{ end }}
 </div>

@@ -54,6 +54,12 @@ class FakeAuthRepository implements AuthRepository {
     newPassword = password;
   }
 
+  /// O idioma guardado na conta.
+  String? language;
+
+  @override
+  Future<void> saveLanguage(String language) async => this.language = language;
+
   @override
   Future<void> signOut() async => account = null;
 }

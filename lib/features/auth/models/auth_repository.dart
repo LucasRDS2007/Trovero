@@ -59,6 +59,18 @@ class AuthRepository {
   Future<void> changePassword(String password) =>
       _guard(() => _auth.updateUser(UserAttributes(password: password)));
 
+  /// Guarda na conta o idioma dos e-mails. Se falhar, fica para a próxima vez que o
+  /// app abrir.
+  Future<void> saveLanguage(String language) async {
+    final user = _auth.currentUser;
+    if (user == null || user.userMetadata?['language'] == language) return;
+    try {
+      await _auth.updateUser(UserAttributes(data: {'language': language}));
+    } on AuthException catch (error) {
+      debugPrint('Idioma da conta não foi salvo: $error');
+    }
+  }
+
   /// Sai da conta neste aparelho, também sem internet.
   Future<void> signOut() async {
     try {

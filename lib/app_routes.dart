@@ -6,6 +6,7 @@ import 'package:trovero/features/auth/controllers/sign_up_controller.dart';
 import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/auth/views/recover_password_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
+import 'package:trovero/features/auth/views/widgets/account_language.dart';
 import 'package:trovero/features/categories/controllers/category_form_controller.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_summary.dart';
@@ -71,7 +72,7 @@ class AppRoutes {
       lazy: false,
       create: (context) =>
           SyncController(context.read(), context.read(), context.read()),
-      child: const ShareReceiver(child: HomePage()),
+      child: const AccountLanguage(child: ShareReceiver(child: HomePage())),
     ),
     ItemDrawPage.route: (context) {
       final items = ModalRoute.of(context)!.settings.arguments as List<Item>;

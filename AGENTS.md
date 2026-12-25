@@ -261,6 +261,8 @@ Para criar um novo:
 - O código é enviado por e-mail e digitado no app, em vez de um link: funciona
   mesmo com o e-mail aberto em outro aparelho. O texto do e-mail está em
   `supabase/email_recuperar_senha.html` e é colado no painel do Supabase.
+- Os e-mails saem no idioma guardado na conta (`AccountLanguage` o mantém em dia); sem ele,
+  em inglês. O texto dos três idiomas fica no mesmo modelo, e o assunto é um só.
 - A sessão fica salva no aparelho: quem já entrou abre direto na Home, também sem
   internet.
 - `SyncRepository` envia os registros pendentes (a foto antes) e baixa os que mudaram;

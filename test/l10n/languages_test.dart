@@ -20,6 +20,7 @@ import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 
+import '../fake_auth_repository.dart';
 import '../signed_in_app.dart';
 
 void main() {
@@ -80,8 +81,12 @@ void main() {
     setUp(() => LocalStorage.instance.load(inMemory: true));
     tearDown(Hive.close);
 
-    Future<void> open(WidgetTester tester, Locale phone) async {
-      final app = signedInApp();
+    Future<void> open(
+      WidgetTester tester,
+      Locale phone, [
+      FakeAuthRepository? auth,
+    ]) async {
+      final app = signedInApp(auth);
       tester.platformDispatcher.localesTestValue = [phone];
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
@@ -100,7 +105,9 @@ void main() {
     testWidgets('Escolhe no Perfil, lembra e volta a seguir o celular', (
       tester,
     ) async {
-      await open(tester, const Locale('pt'));
+      final auth = FakeAuthRepository(account: FakeAuthRepository.marina);
+      await open(tester, const Locale('pt'), auth);
+      expect(auth.language, 'pt');
       await tester.tap(find.text('Perfil'));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Español'));
@@ -108,6 +115,8 @@ void main() {
       await tester.tap(find.text('Español'));
       await tester.pumpAndSettle();
       expect(find.text('Cerrar sesión'), findsOneWidget);
+      // A conta acompanha, para os e-mails chegarem no mesmo idioma.
+      expect(auth.language, 'es');
 
       // Sair da conta não muda o idioma.
       await SettingsRepository().clearAccountSettings();
