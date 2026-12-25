@@ -10,6 +10,7 @@ import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/main.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 
 import '../../l10n_pt.dart';
@@ -23,6 +24,8 @@ void main() {
 
   setUp(() async {
     await LocalStorage.instance.load(inMemory: true);
+    // Com a conta vazia, o tutorial abriria por cima da Home.
+    await SettingsRepository().saveTutorialSeen();
     folder = Directory.systemTemp.createTempSync('trovero_auth');
     await ImageStorage.instance.load(folder: folder);
   });

@@ -38,7 +38,10 @@ import 'package:trovero/features/share/controllers/share_card_controller.dart';
 import 'package:trovero/features/share/views/share_card_page.dart';
 import 'package:trovero/features/share/views/share_receiver.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
+import 'package:trovero/features/tutorial/views/tutorial_launcher.dart';
+import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/l10n/l10n.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
 
 /// Mapa central de rotas nomeadas do app.
 ///
@@ -90,10 +93,21 @@ class AppRoutes {
     // ela.
     HomePage.route: (_) => ChangeNotifierProvider(
       lazy: false,
-      create: (context) =>
-          SyncController(context.read(), context.read(), context.read()),
-      child: const AccountLanguage(child: ShareReceiver(child: HomePage())),
+      create: (context) => SyncController(
+        context.read(),
+        context.read(),
+        context.read(),
+        context.read(),
+      ),
+      child: const AccountLanguage(
+        child: ShareReceiver(child: TutorialLauncher(child: HomePage())),
+      ),
     ),
+    TutorialPage.route: (context) {
+      // Ao abrir, e não no fim: quem pula também não quer ver de novo.
+      context.read<SettingsRepository>().saveTutorialSeen();
+      return const TutorialPage();
+    },
     ItemDrawPage.route: (context) {
       final items = ModalRoute.of(context)!.settings.arguments as List<Item>;
       return ChangeNotifierProvider(

@@ -1,0 +1,171 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/categories/models/category.dart';
+import 'package:trovero/features/categories/views/category_form_page.dart';
+import 'package:trovero/features/categories/views/category_page.dart';
+import 'package:trovero/features/collections/controllers/collections_controller.dart';
+import 'package:trovero/features/collections/models/item_collection.dart';
+import 'package:trovero/features/collections/views/add_items_page.dart';
+import 'package:trovero/features/collections/views/collection_form_page.dart';
+import 'package:trovero/features/collections/views/collection_page.dart';
+import 'package:trovero/features/home/controllers/home_controller.dart';
+import 'package:trovero/features/home/views/home_page.dart';
+import 'package:trovero/features/items/controllers/items_controller.dart';
+import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/items/views/item_form_page.dart';
+import 'package:trovero/features/tutorial/models/tutorial_step.dart';
+
+/// Descobre o próximo passo pelo que já foi criado e pela tela aberta. Assim, quem
+/// volta ou se adianta nunca fica perdido.
+class TutorialController extends ChangeNotifier {
+  TutorialController(
+    this._categories,
+    this._items,
+    this._collections,
+    this._home,
+  ) {
+    _app.addListener(_update);
+    _routes = _RouteObserver(() => scheduleMicrotask(_update));
+  }
+
+  final CategoriesController _categories;
+  final ItemsController _items;
+  final CollectionsController _collections;
+  final HomeController _home;
+  late final Listenable _app = Listenable.merge([
+    _categories,
+    _items,
+    _collections,
+    _home,
+  ]);
+
+  /// Acompanha as telas abertas no treino.
+  NavigatorObserver get observer => _routes;
+  late final _RouteObserver _routes;
+
+  TutorialStep get step => _step;
+  TutorialStep _step = TutorialStep.createCategory;
+
+  ItemStatus? _firstStatus;
+  bool _hasChosenStatus = false;
+  bool _isDisposed = false;
+
+  // As listas começam pelo mais recente; o tutorial segue o primeiro criado.
+  Category? get _category => _item == null
+      ? _categories.summaries.lastOrNull?.category
+      : _categories.byId(_item!.categoryId)?.category;
+  Item? get _item => _items.items.lastOrNull;
+  ItemCollection? get _collection =>
+      _collections.summaries.lastOrNull?.collection;
+
+  /// Tela de cima, ou `null` com um painel aberto sobre ela.
+  Route<dynamic>? get openRoute =>
+      _routes.routes.lastOrNull is PageRoute ? _routes.routes.last : null;
+
+  /// Id da faixa que a pessoa deve tocar.
+  String? get bandId => switch (_step) {
+    TutorialStep.openCategory => _category?.id,
+    TutorialStep.openCollection => _collection?.id,
+    _ => null,
+  };
+
+  /// Nome do que a pessoa deve tocar.
+  String get name =>
+      switch (_step) {
+        TutorialStep.openCategory => _category?.name,
+        TutorialStep.openCollection => _collection?.name,
+        TutorialStep.pickItem => _item?.name,
+        _ => null,
+      } ??
+      '';
+
+  void _update() {
+    if (_isDisposed) return;
+    final status = _item?.status;
+    _firstStatus ??= status;
+    _hasChosenStatus |= status != _firstStatus;
+
+    final step = _findStep();
+    if (step != _step) _step = step;
+    // Também quando só a tela muda: o destaque depende dela.
+    notifyListeners();
+  }
+
+  TutorialStep _findStep() {
+    if (_routes.routes.lastOrNull is PopupRoute) {
+      final isReview =
+          _hasChosenStatus &&
+          _item?.status == ItemStatus.done &&
+          _collection == null;
+      return isReview ? TutorialStep.review : _step;
+    }
+
+    final page = _routes.routes.lastOrNull?.settings.name;
+    return switch (page) {
+      CategoryFormPage.route => TutorialStep.fillCategory,
+      ItemFormPage.route => TutorialStep.fillItem,
+      CollectionFormPage.route => TutorialStep.fillCollection,
+      AddItemsPage.route => TutorialStep.pickItem,
+      HomePage.route ||
+      CategoryPage.route ||
+      CollectionPage.route => _nextFrom(page!),
+      // Outra tela, como a de ajustar a foto: o passo continua o mesmo.
+      _ => _step,
+    };
+  }
+
+  TutorialStep _nextFrom(String page) {
+    if (_category == null) return TutorialStep.createCategory;
+    if (_item == null || !_hasChosenStatus) {
+      if (page != CategoryPage.route) return TutorialStep.openCategory;
+      return _item == null ? TutorialStep.addItem : TutorialStep.chooseStatus;
+    }
+    if (_items.items.any((item) => item.collectionIds.isNotEmpty)) {
+      return TutorialStep.done;
+    }
+    if (page == CollectionPage.route) return TutorialStep.addToCollection;
+    if (page != HomePage.route || _home.tab != HomeTab.collections) {
+      return TutorialStep.openCollections;
+    }
+    return _collection == null
+        ? TutorialStep.createCollection
+        : TutorialStep.openCollection;
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    _app.removeListener(_update);
+    super.dispose();
+  }
+}
+
+class _RouteObserver extends NavigatorObserver {
+  _RouteObserver(this._onChange);
+
+  final VoidCallback _onChange;
+
+  /// As telas e os painéis abertos, do primeiro ao de cima.
+  final List<Route<dynamic>> routes = [];
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    routes.add(route);
+    _onChange();
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    routes.remove(route);
+    _onChange();
+  }
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    routes.remove(route);
+    _onChange();
+  }
+}

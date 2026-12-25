@@ -41,7 +41,8 @@ class CollectionsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (context.watch<SyncController>().isFirstLoad) {
+    // No tutorial não há sincronização.
+    if (context.watch<SyncController?>()?.isFirstLoad ?? false) {
       return FirstLoadView(title: context.l10n.collections);
     }
     final isEmpty = context.watch<CollectionsController>().summaries.isEmpty;

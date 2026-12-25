@@ -61,11 +61,11 @@ class SyncRepository {
       _items.pending.length;
 
   /// O aparelho está vazio e os dados da conta ainda não chegaram.
-  bool get needsFirstLoad =>
-      !_account.hasLoaded &&
-      _categories.isEmpty &&
-      _collections.isEmpty &&
-      _items.isEmpty;
+  bool get needsFirstLoad => !_account.hasLoaded && isAccountEmpty;
+
+  /// A conta nunca teve nada, nem o que já foi excluído neste aparelho.
+  bool get isAccountEmpty =>
+      _categories.isEmpty && _collections.isEmpty && _items.isEmpty;
 
   /// Falha se faltar internet ou se a nuvem recusar. O que já foi feito fica.
   ///

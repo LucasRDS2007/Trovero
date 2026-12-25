@@ -16,6 +16,7 @@ import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/search/views/search_page.dart';
+import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
@@ -179,6 +180,7 @@ void main() {
           await visit(CategoryFormPage.route);
           await visit(CollectionFormPage.route);
           await visit(SearchPage.route);
+          await visit(TutorialPage.route);
           await visit(
             ItemFormPage.route,
             arguments: (

@@ -1750,6 +1750,120 @@ abstract class AppLocalizations {
   /// **'Conta'**
   String get account;
 
+  /// No description provided for @howToUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Como usar o Trovero'**
+  String get howToUse;
+
+  /// No description provided for @tutorialSkip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get tutorialSkip;
+
+  /// No description provided for @tutorialFinish.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluir'**
+  String get tutorialFinish;
+
+  /// No description provided for @tutorialProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Passo {step} de {count}'**
+  String tutorialProgress(int step, int count);
+
+  /// No description provided for @tutorialStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar minha primeira categoria'**
+  String get tutorialStart;
+
+  /// No description provided for @tutorialCreateCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos treinar? Nada daqui vai para a sua conta. Toque na faixa para criar uma categoria.'**
+  String get tutorialCreateCategory;
+
+  /// No description provided for @tutorialFillCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome, como Filmes, e escolha o ícone e a cor. Depois, toque em Criar categoria.'**
+  String get tutorialFillCategory;
+
+  /// No description provided for @tutorialOpenCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em {name} para abrir a categoria.'**
+  String tutorialOpenCategory(String name);
+
+  /// No description provided for @tutorialAddItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aqui ficam os itens desta categoria. Toque em Novo item para guardar o primeiro.'**
+  String get tutorialAddItem;
+
+  /// No description provided for @tutorialFillItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreva o nome de algo que você quer curtir. O resto é opcional. Depois, toque em Salvar item.'**
+  String get tutorialFillItem;
+
+  /// No description provided for @tutorialChooseStatus.
+  ///
+  /// In pt, this message translates to:
+  /// **'A pedra mostra o status do item. Toque nela e escolha outro.'**
+  String get tutorialChooseStatus;
+
+  /// No description provided for @tutorialReview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao concluir algo, você pode contar como foi. Preencha o que quiser e salve, ou só feche.'**
+  String get tutorialReview;
+
+  /// No description provided for @tutorialOpenCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora, as coleções: elas juntam itens de categorias diferentes. Toque em Coleções, na barra de baixo.'**
+  String get tutorialOpenCollections;
+
+  /// No description provided for @tutorialCreateCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque na faixa para criar uma coleção.'**
+  String get tutorialCreateCollection;
+
+  /// No description provided for @tutorialFillCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dê um nome, como Férias, e toque em Criar coleção.'**
+  String get tutorialFillCollection;
+
+  /// No description provided for @tutorialOpenCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em {name} para abrir a coleção.'**
+  String tutorialOpenCollection(String name);
+
+  /// No description provided for @tutorialAddToCollection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em Adicionar itens para escolher o que entra nela.'**
+  String get tutorialAddToCollection;
+
+  /// No description provided for @tutorialPickItem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em {name} para marcar e confirme no botão de baixo.'**
+  String tutorialPickItem(String name);
+
+  /// No description provided for @tutorialDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronto! O item está na coleção e continua na categoria dele. Agora é com você.'**
+  String get tutorialDone;
+
   /// No description provided for @preferences.
   ///
   /// In pt, this message translates to:

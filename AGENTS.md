@@ -31,9 +31,17 @@ lugares, cursos...), sem ficar preso a categorias predefinidas.
 - **Identificador do app:** `com.trovero.app`. Não pode mudar depois da publicação.
 - **Custo:** nenhum gasto até a publicação, incluindo hospedagem e banco.
 
-Fora da primeira versão: pesquisa automática de imagens e entrar como convidado. O tutorial inicial entra antes da publicação, quando as
-funções pararem de mudar, e deve ensinar os gestos das listas: mudar o
-status e marcar Quero muito.
+Fora da primeira versão: pesquisa automática de imagens e entrar como convidado.
+
+O tutorial (`features/tutorial`) ensina o fluxo básico nas **telas de verdade** do app: criar
+uma categoria, um item, mudar o status e montar uma coleção. Um guia no topo diz o próximo
+passo, e só o alvo dele fica aceso (`TutorialSpotlight`). Não crie telas de imitação.
+- Os dados são de treino, só na memória, e somem ao sair (`TutorialSandbox`). O que ele não
+  troca por uma versão de treino vale para a conta de verdade; por isso o Perfil fica travado.
+- O passo é descoberto pelo que já foi criado e pela tela aberta (`TutorialController`). Mudou
+  o fluxo de uma dessas telas, confira o tutorial.
+- Abre sozinho uma vez, com a conta vazia, e de novo pelo Perfil. Atalhos e funções extras não
+  entram nele: vão ficar em uma lista para consultar, também no Perfil.
 
 Regras dos itens:
 - Todo item tem uma categoria, com uma exceção: o item criado só para uma coleção
@@ -353,6 +361,7 @@ Para criar um novo:
 - `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.
 - `AppSwitchTile`: opção de ligar e desligar, com uma explicação.
 - `AppChoiceTile`: preferência em uma linha, com a escolha atual; tocar abre as opções.
+- `AppLinkTile`: linha que abre outra tela, com ícone e valor opcional; a base do `AppChoiceTile`.
 - `AppPhoto`: foto que preenche o espaço a partir do recorte escolhido, leve para listas.
 - `PhotoPicker` (em `features/photos`): escolher, ajustar, trocar ou remover uma foto; abre a `PhotoCropPage`.
 - `AppLogo`: símbolo do Trovero.
@@ -402,3 +411,7 @@ Para criar um novo:
 - `JournalBand` (em `features/journal`): resumo do ano no Perfil, que abre a tela Suas joias.
 - `JournalItemList` (em `features/journal`): itens concluídos em faixas, com a pedra e o dia.
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.
+- `TutorialGuide` e `TutorialProgress` (em `features/tutorial`): o guia do tutorial e as facetas que contam as partes.
+- `TutorialSpotlight` (em `features/tutorial`): escurece o app e deixa tocável só o alvo do passo.
+- `TutorialSandbox` (em `features/tutorial`): troca os dados da conta por outros de treino.
+- `TutorialLauncher` (em `features/tutorial`): em volta da Home, abre o tutorial para quem está começando.

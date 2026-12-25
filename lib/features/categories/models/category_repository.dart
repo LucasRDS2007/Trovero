@@ -4,6 +4,6 @@ import 'package:trovero/shared/storage/local_storage.dart';
 
 /// Acesso às categorias salvas.
 class CategoryRepository extends LocalRepository<Category> {
-  CategoryRepository()
-    : super(LocalStorage.instance.categories, Category.fromMap);
+  CategoryRepository([LocalStorage? storage])
+    : super((storage ?? LocalStorage.instance).categories, Category.fromMap);
 }

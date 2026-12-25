@@ -1,3 +1,4 @@
+import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:trovero/shared/widgets/app_button.dart';
 import 'package:trovero/shared/widgets/app_choice_tile.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_notice.dart';
+import 'package:trovero/shared/widgets/app_link_tile.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
 
 /// Área Perfil da `HomePage`: o resumo do ano, a conta e as preferências.
@@ -60,6 +62,11 @@ class ProfileView extends StatelessWidget {
               children: [
                 _account(context),
                 _preferences(context),
+                AppLinkTile(
+                  icon: LucideIcons.graduationCap,
+                  label: context.l10n.howToUse,
+                  onTap: () => Navigator.pushNamed(context, TutorialPage.route),
+                ),
                 _deleteAccountButton(context),
               ],
             ),

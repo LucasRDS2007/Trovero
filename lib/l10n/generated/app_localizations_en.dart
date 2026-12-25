@@ -1084,6 +1084,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Account';
 
   @override
+  String get howToUse => 'How to use Trovero';
+
+  @override
+  String get tutorialSkip => 'Skip';
+
+  @override
+  String get tutorialFinish => 'Finish';
+
+  @override
+  String tutorialProgress(int step, int count) {
+    return 'Step $step of $count';
+  }
+
+  @override
+  String get tutorialStart => 'Create my first category';
+
+  @override
+  String get tutorialCreateCategory =>
+      'Ready to practice? Nothing here goes to your account. Tap the band to create a category.';
+
+  @override
+  String get tutorialFillCategory =>
+      'Give it a name, like Movies, and pick an icon and a color. Then tap Create category.';
+
+  @override
+  String tutorialOpenCategory(String name) {
+    return 'Tap $name to open the category.';
+  }
+
+  @override
+  String get tutorialAddItem =>
+      'This is where the items in this category live. Tap New item to save the first one.';
+
+  @override
+  String get tutorialFillItem =>
+      'Type the name of something you want to enjoy. The rest is optional. Then tap Save item.';
+
+  @override
+  String get tutorialChooseStatus =>
+      'The gem shows the item\'s status. Tap it and pick another one.';
+
+  @override
+  String get tutorialReview =>
+      'When you finish something, you can say how it was. Fill in what you like and save, or just close.';
+
+  @override
+  String get tutorialOpenCollections =>
+      'Now, collections: they bring together items from different categories. Tap Collections in the bottom bar.';
+
+  @override
+  String get tutorialCreateCollection => 'Tap the band to create a collection.';
+
+  @override
+  String get tutorialFillCollection =>
+      'Give it a name, like Vacation, and tap Create collection.';
+
+  @override
+  String tutorialOpenCollection(String name) {
+    return 'Tap $name to open the collection.';
+  }
+
+  @override
+  String get tutorialAddToCollection =>
+      'Tap Add items to choose what goes in it.';
+
+  @override
+  String tutorialPickItem(String name) {
+    return 'Tap $name to select it, then confirm with the button below.';
+  }
+
+  @override
+  String get tutorialDone =>
+      'Done! The item is in the collection and still in its category. Now it\'s your turn.';
+
+  @override
   String get preferences => 'Preferences';
 
   @override

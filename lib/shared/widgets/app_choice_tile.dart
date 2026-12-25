@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:trovero/shared/theme/app_colors.dart';
-import 'package:trovero/shared/theme/app_sizes.dart';
+import 'package:trovero/shared/widgets/app_link_tile.dart';
 import 'package:trovero/shared/widgets/app_options_sheet.dart';
 
 /// Preferência em uma linha: mostra só a escolha atual, e tocar abre as opções.
@@ -39,50 +37,16 @@ class AppChoiceTile<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
-    final texts = Theme.of(context).textTheme;
     final current = options.firstWhere(
       (option) => option.value == selected,
       orElse: () => options.first,
     );
 
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        child: InkWell(
-          onTap: () => _choose(context),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
-            child: Row(
-              spacing: AppSizes.md,
-              children: [
-                Icon(current.icon, color: colors.textSecondary),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    spacing: AppSizes.md,
-                    children: [
-                      Flexible(child: Text(label, style: texts.titleMedium)),
-                      Flexible(
-                        child: Text(
-                          current.label,
-                          style: texts.bodyMedium,
-                          textAlign: TextAlign.end,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  LucideIcons.chevronRight,
-                  size: 20,
-                  color: colors.textSecondary,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return AppLinkTile(
+      icon: current.icon,
+      label: label,
+      value: current.label,
+      onTap: () => _choose(context),
     );
   }
 }

@@ -1,0 +1,112 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:trovero/features/categories/models/category.dart';
+import 'package:trovero/features/categories/models/category_repository.dart';
+import 'package:trovero/features/categories/views/category_form_page.dart';
+import 'package:trovero/features/collections/models/collection_repository.dart';
+import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/items/views/widgets/item_status_button.dart';
+import 'package:trovero/features/tutorial/views/tutorial_page.dart';
+import 'package:trovero/shared/storage/local_storage.dart';
+import 'package:trovero/shared/widgets/app_invite_band.dart';
+
+import '../../signed_in_app.dart';
+
+void main() {
+  setUp(() => LocalStorage.instance.load(inMemory: true));
+  tearDown(Hive.close);
+
+  Future<void> open(WidgetTester tester) async {
+    await tester.pumpWidget(signedInApp(null, null, null, null, true));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tap(WidgetTester tester, Finder target) async {
+    await tester.tap(target.last);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> createCategory(WidgetTester tester) async {
+    await tap(tester, find.byType(AppInviteBand));
+    await tester.enterText(find.byType(EditableText).first, 'Filmes');
+    await tap(tester, find.text('Criar categoria'));
+  }
+
+  testWidgets('Percorre as telas do app sem gravar nada na conta', (
+    tester,
+  ) async {
+    await open(tester);
+    await createCategory(tester);
+
+    // Só o que o passo pede responde ao toque.
+    await tester.tap(find.text('Perfil').last, warnIfMissed: false);
+    await tester.tap(find.byTooltip('Nova categoria'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Toque em Filmes para abrir a categoria.'), findsOne);
+
+    await tap(tester, find.text('Filmes'));
+    await tap(tester, find.text('Novo item'));
+    await tester.enterText(find.byType(EditableText).first, 'Duna');
+    await tap(tester, find.text('Salvar item'));
+
+    await tap(tester, find.byType(ItemStatusButton));
+    await tap(tester, find.text('Concluído'));
+    expect(find.text('Como foi?'), findsOne);
+    expect(find.textContaining('você pode contar como foi'), findsOne);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tap(tester, find.text('Coleções'));
+    await tap(tester, find.byType(AppInviteBand));
+    await tester.enterText(find.byType(EditableText).first, 'Férias');
+    await tap(tester, find.text('Criar coleção'));
+    await tap(tester, find.text('Férias'));
+    await tap(tester, find.text('Adicionar itens'));
+    await tap(tester, find.text('Duna'));
+    await tap(tester, find.text('Adicionar 1 item'));
+
+    await tap(tester, find.text('Criar minha primeira categoria'));
+    expect(find.byType(TutorialPage), findsNothing);
+    expect(find.byType(CategoryFormPage), findsOne);
+    expect(CategoryRepository().isEmpty, isTrue);
+    expect(ItemRepository().isEmpty, isTrue);
+    expect(CollectionRepository().isEmpty, isTrue);
+  });
+
+  testWidgets('Abre sozinho uma vez só, mesmo para quem pula', (tester) async {
+    await open(tester);
+    await tap(tester, find.text('Pular'));
+    expect(find.byType(TutorialPage), findsNothing);
+
+    await open(tester);
+    expect(find.byType(TutorialPage), findsNothing);
+  });
+
+  testWidgets('Quem já tem algo salvo não vê', (tester) async {
+    await CategoryRepository().save(
+      Category.create(name: 'Livros', iconKey: 'book', colorKey: 'green'),
+    );
+    await open(tester);
+    expect(find.byType(TutorialPage), findsNothing);
+  });
+
+  testWidgets('O voltar anda pelas telas do treino, e o guia acompanha', (
+    tester,
+  ) async {
+    await open(tester);
+    await createCategory(tester);
+    await tap(tester, find.text('Filmes'));
+    // O leitor de tela também alcança o guia.
+    expect(find.semantics.byLabel('Pular'), findsOne);
+    expect(find.textContaining('Toque em Novo item para guardar'), findsOne);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Toque em Filmes para abrir a categoria.'), findsOne);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(TutorialPage), findsNothing);
+  });
+}

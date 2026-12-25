@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:trovero/features/sync/controllers/sync_notice_controller.dart';
 import 'package:trovero/features/sync/models/sync_repository.dart';
 import 'package:trovero/shared/network/network_monitor.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
 
 enum SyncStatus { syncing, synced, waiting }
 
@@ -11,7 +12,7 @@ enum SyncStatus { syncing, synced, waiting }
 /// para ele, quando a rede volta e depois de cada alteração. Se falhar, tenta de
 /// novo sozinho.
 class SyncController extends ChangeNotifier with WidgetsBindingObserver {
-  SyncController(this._repository, this._network, this._notice)
+  SyncController(this._repository, this._network, this._notice, this._settings)
     : _isFirstLoad = _repository.needsFirstLoad {
     _repository.changes.addListener(_onChange);
     WidgetsBinding.instance.addObserver(this);
@@ -23,6 +24,7 @@ class SyncController extends ChangeNotifier with WidgetsBindingObserver {
   final SyncRepository _repository;
   final NetworkMonitor _network;
   final SyncNoticeController _notice;
+  final SettingsRepository _settings;
   late final StreamSubscription<bool> _networkChanges;
 
   /// Junta alterações seguidas em um envio só.
@@ -45,6 +47,10 @@ class SyncController extends ChangeNotifier with WidgetsBindingObserver {
   /// todos os registros chegaram; as fotos aparecem depois, uma a uma.
   bool get isFirstLoad => _isFirstLoad;
   bool _isFirstLoad;
+
+  /// Está começando agora e ainda não viu o tutorial.
+  bool get isNewcomer =>
+      _repository.isAccountEmpty && !_settings.hasSeenTutorial;
 
   int get pendingCount => _repository.pendingCount;
 

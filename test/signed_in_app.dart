@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/initializer.dart';
 import 'package:trovero/main.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
 
 import 'fake_auth_repository.dart';
 import 'fake_cloud_repository.dart';
@@ -23,8 +24,11 @@ Widget signedInApp([
   FakeCloudRepository? cloud,
   FakeNetworkMonitor? network,
   FakeLinkPreviewRepository? previews,
+  bool showsTutorial = false,
 ]) {
   usePortuguese();
+  // Só abriria por cima do que cada teste confere.
+  if (!showsTutorial) SettingsRepository().saveTutorialSeen();
   final initialRoute = Initializer.instance.initialRoute;
   Initializer.instance.initialRoute = HomePage.route;
   addTearDown(() => Initializer.instance.initialRoute = initialRoute);

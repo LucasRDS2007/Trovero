@@ -5,7 +5,8 @@ import 'package:trovero/shared/storage/local_storage.dart';
 
 /// Acesso aos itens salvos.
 class ItemRepository extends LocalPhotoRepository<Item> {
-  ItemRepository() : super(LocalStorage.instance.items, Item.fromMap);
+  ItemRepository([LocalStorage? storage])
+    : super((storage ?? LocalStorage.instance).items, Item.fromMap);
 
   @override
   ImageRef? imageOf(Item record) => record.image;

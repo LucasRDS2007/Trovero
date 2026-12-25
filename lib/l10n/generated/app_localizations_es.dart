@@ -1087,6 +1087,82 @@ class AppLocalizationsEs extends AppLocalizations {
   String get account => 'Cuenta';
 
   @override
+  String get howToUse => 'Cómo usar Trovero';
+
+  @override
+  String get tutorialSkip => 'Saltar';
+
+  @override
+  String get tutorialFinish => 'Finalizar';
+
+  @override
+  String tutorialProgress(int step, int count) {
+    return 'Paso $step de $count';
+  }
+
+  @override
+  String get tutorialStart => 'Crear mi primera categoría';
+
+  @override
+  String get tutorialCreateCategory =>
+      '¿Practicamos? Nada de esto va a tu cuenta. Toca la franja para crear una categoría.';
+
+  @override
+  String get tutorialFillCategory =>
+      'Ponle un nombre, como Películas, y elige el ícono y el color. Después, toca Crear categoría.';
+
+  @override
+  String tutorialOpenCategory(String name) {
+    return 'Toca $name para abrir la categoría.';
+  }
+
+  @override
+  String get tutorialAddItem =>
+      'Aquí están los ítems de esta categoría. Toca Nuevo ítem para guardar el primero.';
+
+  @override
+  String get tutorialFillItem =>
+      'Escribe el nombre de algo que quieras disfrutar. Lo demás es opcional. Después, toca Guardar ítem.';
+
+  @override
+  String get tutorialChooseStatus =>
+      'La piedra muestra el estado del ítem. Tócala y elige otro.';
+
+  @override
+  String get tutorialReview =>
+      'Al terminar algo, puedes contar qué te pareció. Completa lo que quieras y guarda, o solo cierra.';
+
+  @override
+  String get tutorialOpenCollections =>
+      'Ahora, las colecciones: juntan ítems de categorías distintas. Toca Colecciones, en la barra de abajo.';
+
+  @override
+  String get tutorialCreateCollection =>
+      'Toca la franja para crear una colección.';
+
+  @override
+  String get tutorialFillCollection =>
+      'Ponle un nombre, como Vacaciones, y toca Crear colección.';
+
+  @override
+  String tutorialOpenCollection(String name) {
+    return 'Toca $name para abrir la colección.';
+  }
+
+  @override
+  String get tutorialAddToCollection =>
+      'Toca Agregar ítems para elegir qué va en ella.';
+
+  @override
+  String tutorialPickItem(String name) {
+    return 'Toca $name para marcarlo y confirma con el botón de abajo.';
+  }
+
+  @override
+  String get tutorialDone =>
+      '¡Listo! El ítem está en la colección y sigue en su categoría. Ahora te toca a ti.';
+
+  @override
   String get preferences => 'Preferencias';
 
   @override

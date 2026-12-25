@@ -102,6 +102,7 @@ class HomeBottomBar extends StatelessWidget {
     final selection = (1 - (position - tab.index).abs()).clamp(0.0, 1.0);
 
     return Semantics(
+      key: ValueKey(tab),
       container: true,
       button: true,
       selected: isSelected,
