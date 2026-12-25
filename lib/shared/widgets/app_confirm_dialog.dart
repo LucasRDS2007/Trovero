@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
@@ -20,18 +22,22 @@ class AppConfirmDialog extends StatelessWidget {
     required this.title,
     required this.message,
     required this.confirmLabel,
+    required this.waitSeconds,
   });
 
   final String title;
   final String message;
   final String confirmLabel;
+  final int waitSeconds;
 
-  /// Retorna `true` só se a pessoa confirmou.
+  /// Retorna `true` só se a pessoa confirmou. Com [waitSeconds], o botão de confirmar
+  /// começa travado, para o que é grave demais para um toque por impulso.
   static Future<bool> show(
     BuildContext context, {
     required String title,
     required String message,
     required String confirmLabel,
+    int waitSeconds = 0,
   }) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -41,6 +47,7 @@ class AppConfirmDialog extends StatelessWidget {
         title: title,
         message: message,
         confirmLabel: confirmLabel,
+        waitSeconds: waitSeconds,
       ),
     );
     return confirmed ?? false;
@@ -77,11 +84,7 @@ class AppConfirmDialog extends StatelessWidget {
             ),
             Text(message, style: texts.bodyMedium, textAlign: TextAlign.center),
             const SizedBox(height: 2),
-            AppButton(
-              label: confirmLabel,
-              destructive: true,
-              onPressed: () => Navigator.pop(context, true),
-            ),
+            _ConfirmButton(label: confirmLabel, waitSeconds: waitSeconds),
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               style: TextButton.styleFrom(
@@ -95,6 +98,51 @@ class AppConfirmDialog extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Conta os segundos e só então aceita o toque.
+class _ConfirmButton extends StatefulWidget {
+  const _ConfirmButton({required this.label, required this.waitSeconds});
+
+  final String label;
+  final int waitSeconds;
+
+  @override
+  State<_ConfirmButton> createState() => _ConfirmButtonState();
+}
+
+class _ConfirmButtonState extends State<_ConfirmButton> {
+  late int _remaining = widget.waitSeconds;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_remaining > 0) {
+      _timer = Timer.periodic(const Duration(seconds: 1), _tick);
+    }
+  }
+
+  void _tick(Timer timer) {
+    setState(() => _remaining--);
+    if (_remaining == 0) timer.cancel();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isWaiting = _remaining > 0;
+    return AppButton(
+      label: isWaiting ? context.l10n.confirmWait(_remaining) : widget.label,
+      destructive: true,
+      onPressed: isWaiting ? null : () => Navigator.pop(context, true),
     );
   }
 }

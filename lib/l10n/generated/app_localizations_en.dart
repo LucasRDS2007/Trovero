@@ -15,6 +15,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
+  String confirmWait(int seconds) {
+    return 'Wait $seconds s';
+  }
+
+  @override
   String get close => 'Close';
 
   @override
@@ -899,13 +904,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchNoItems => 'You don\'t have any items to search yet.';
 
   @override
+  String get journalTitle => 'Your gems';
+
+  @override
+  String get journalBandEmpty => 'Finish your first item to get started';
+
+  @override
+  String journalDoneInYear(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'done in $year',
+      one: 'done in $year',
+      zero: 'Nothing done in $year yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count done in total',
+      one: '$count done in total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'saved',
+      one: 'saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journalEnjoying => 'enjoying';
+
+  @override
+  String journalDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'done',
+      one: 'done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journalReactions => 'Your reactions';
+
+  @override
+  String get journalByCategory => 'By category';
+
+  @override
+  String journalMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.MMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String journalDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get journalUndated => 'No date';
+
+  @override
+  String get journalUndatedHint => 'Tap to say when it was.';
+
+  @override
+  String get journalNothingInYear => 'Nothing done this year.';
+
+  @override
+  String get journalEmptyTitle => 'Your first gem is on its way';
+
+  @override
+  String get journalEmptyMessage =>
+      'When you finish an item, it shows up here with the day and your reaction.';
+
+  @override
+  String get previousYear => 'Previous year';
+
+  @override
+  String get nextYear => 'Next year';
+
+  @override
   String get profile => 'Profile';
 
   @override
   String get account => 'Account';
 
   @override
-  String get appearance => 'Appearance';
+  String get preferences => 'Preferences';
+
+  @override
+  String get theme => 'Theme';
 
   @override
   String get themeSystem => 'System';

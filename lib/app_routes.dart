@@ -28,6 +28,8 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/items/views/item_page.dart';
+import 'package:trovero/features/journal/controllers/journal_controller.dart';
+import 'package:trovero/features/journal/views/journal_page.dart';
 import 'package:trovero/features/photos/controllers/photo_crop_controller.dart';
 import 'package:trovero/features/photos/views/photo_crop_page.dart';
 import 'package:trovero/features/search/controllers/item_search_controller.dart';
@@ -137,6 +139,10 @@ class AppRoutes {
       final item = ModalRoute.of(context)!.settings.arguments as Item;
       return ItemPage(item: item);
     },
+    JournalPage.route: (_) => ChangeNotifierProvider(
+      create: (context) => JournalController(context.read()),
+      child: const JournalPage(),
+    ),
     SearchPage.route: (_) => ChangeNotifierProvider(
       create: (context) => ItemSearchController(context.read()),
       child: const SearchPage(),

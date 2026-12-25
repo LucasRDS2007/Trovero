@@ -337,6 +337,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Excluir conta'));
       await tester.pumpAndSettle();
+      // O botão começa travado, para ninguém excluir por impulso.
+      await tester.tap(find.textContaining('Espere'));
+      await tester.pumpAndSettle();
+      expect(find.text('Excluir a conta?'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
       await tester.tap(find.text('Excluir para sempre'));
       await tester.pumpAndSettle();
     }

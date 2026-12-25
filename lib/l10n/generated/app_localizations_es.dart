@@ -15,6 +15,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
+  String confirmWait(int seconds) {
+    return 'Espera $seconds s';
+  }
+
+  @override
   String get close => 'Cerrar';
 
   @override
@@ -902,13 +907,114 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchNoItems => 'Todavía no tienes ítems para buscar.';
 
   @override
+  String get journalTitle => 'Tus joyas';
+
+  @override
+  String get journalBandEmpty => 'Termina tu primer ítem para empezar';
+
+  @override
+  String journalDoneInYear(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'terminados en $year',
+      one: 'terminado en $year',
+      zero: 'Nada terminado en $year todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count terminados en total',
+      one: '$count terminado en total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'guardados',
+      one: 'guardado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journalEnjoying => 'disfrutando';
+
+  @override
+  String journalDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'terminados',
+      one: 'terminado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journalReactions => 'Tus reacciones';
+
+  @override
+  String get journalByCategory => 'Por categoría';
+
+  @override
+  String journalMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.MMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String journalDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get journalUndated => 'Sin fecha';
+
+  @override
+  String get journalUndatedHint => 'Toca para decir cuándo fue.';
+
+  @override
+  String get journalNothingInYear => 'Nada terminado en este año.';
+
+  @override
+  String get journalEmptyTitle => 'Tu primera joya está en camino';
+
+  @override
+  String get journalEmptyMessage =>
+      'Cuando termines un ítem, aparecerá aquí con el día y tu reacción.';
+
+  @override
+  String get previousYear => 'Año anterior';
+
+  @override
+  String get nextYear => 'Año siguiente';
+
+  @override
   String get profile => 'Perfil';
 
   @override
   String get account => 'Cuenta';
 
   @override
-  String get appearance => 'Apariencia';
+  String get preferences => 'Preferencias';
+
+  @override
+  String get theme => 'Tema';
 
   @override
   String get themeSystem => 'Sistema';

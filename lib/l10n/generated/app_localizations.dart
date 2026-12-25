@@ -112,6 +112,12 @@ abstract class AppLocalizations {
   /// **'Cancelar'**
   String get cancel;
 
+  /// No botão, enquanto ele está travado: conta de 5 até 1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espere {seconds} s'**
+  String confirmWait(int seconds);
+
   /// No description provided for @close.
   ///
   /// In pt, this message translates to:
@@ -1492,6 +1498,114 @@ abstract class AppLocalizations {
   /// **'Você ainda não tem itens para buscar.'**
   String get searchNoItems;
 
+  /// Tela com o que a pessoa concluiu, ano a ano. Tema de joias, tom leve.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas joias'**
+  String get journalTitle;
+
+  /// No description provided for @journalBandEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conclua o primeiro item para começar'**
+  String get journalBandEmpty;
+
+  /// O número aparece grande, ao lado: 12 | concluídos em 2026.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nada concluído em {year} ainda} =1{concluído em {year}} other{concluídos em {year}}}'**
+  String journalDoneInYear(int count, String year);
+
+  /// No description provided for @journalTotal.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{{count} concluído ao todo} other{{count} concluídos ao todo}}'**
+  String journalTotal(int count);
+
+  /// Embaixo de um número: itens criados no ano.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{guardado} other{guardados}}'**
+  String journalSaved(int count);
+
+  /// Embaixo de um número: itens em andamento hoje.
+  ///
+  /// In pt, this message translates to:
+  /// **'curtindo'**
+  String get journalEnjoying;
+
+  /// Embaixo de um número: itens concluídos no ano.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{concluído} other{concluídos}}'**
+  String journalDone(int count);
+
+  /// No description provided for @journalReactions.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suas reações'**
+  String get journalReactions;
+
+  /// No description provided for @journalByCategory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por categoria'**
+  String get journalByCategory;
+
+  /// No description provided for @journalMonth.
+  ///
+  /// In pt, this message translates to:
+  /// **'{month}'**
+  String journalMonth(DateTime month);
+
+  /// No description provided for @journalDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'{day}'**
+  String journalDay(DateTime day);
+
+  /// No description provided for @journalUndated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem data'**
+  String get journalUndated;
+
+  /// No description provided for @journalUndatedHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para dizer quando foi.'**
+  String get journalUndatedHint;
+
+  /// No description provided for @journalNothingInYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada concluído neste ano.'**
+  String get journalNothingInYear;
+
+  /// Ainda não há nada concluído. Tema de joias, tom leve.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua primeira joia vem aí'**
+  String get journalEmptyTitle;
+
+  /// No description provided for @journalEmptyMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quando você concluir um item, ele aparece aqui com o dia e a sua reação.'**
+  String get journalEmptyMessage;
+
+  /// No description provided for @previousYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano anterior'**
+  String get previousYear;
+
+  /// No description provided for @nextYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo ano'**
+  String get nextYear;
+
   /// No description provided for @profile.
   ///
   /// In pt, this message translates to:
@@ -1504,11 +1618,17 @@ abstract class AppLocalizations {
   /// **'Conta'**
   String get account;
 
-  /// No description provided for @appearance.
+  /// No description provided for @preferences.
   ///
   /// In pt, this message translates to:
-  /// **'Aparência'**
-  String get appearance;
+  /// **'Preferências'**
+  String get preferences;
+
+  /// No description provided for @theme.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema'**
+  String get theme;
 
   /// O app segue o tema do celular.
   ///

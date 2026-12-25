@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
+import 'package:trovero/features/journal/views/widgets/journal_band.dart';
 import 'package:trovero/features/profile/controllers/profile_controller.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
 import 'package:trovero/features/sync/views/sync_status_tile.dart';
@@ -12,21 +13,29 @@ import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
+import 'package:trovero/shared/widgets/app_choice_tile.dart';
 import 'package:trovero/shared/widgets/app_confirm_dialog.dart';
 import 'package:trovero/shared/widgets/app_notice.dart';
 import 'package:trovero/shared/widgets/app_page_title.dart';
-import 'package:trovero/shared/widgets/app_segmented_picker.dart';
 
-/// Área Perfil da `HomePage`: a conta, a aparência e o idioma do app.
+/// Área Perfil da `HomePage`: o resumo do ano, a conta e as preferências.
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
-  static List<(ThemeMode, String, IconData)> _themesIn(AppLocalizations l10n) =>
-      [
-        (ThemeMode.system, l10n.themeSystem, LucideIcons.smartphone),
-        (ThemeMode.light, l10n.themeLight, LucideIcons.sun),
-        (ThemeMode.dark, l10n.themeDark, LucideIcons.moon),
-      ];
+  /// Tempo para ler o aviso antes de poder excluir a conta.
+  static const int _deleteWaitSeconds = 5;
+
+  static List<({ThemeMode value, String label, IconData icon})> _themesIn(
+    AppLocalizations l10n,
+  ) => [
+    (
+      value: ThemeMode.system,
+      label: l10n.themeSystem,
+      icon: LucideIcons.smartphone,
+    ),
+    (value: ThemeMode.light, label: l10n.themeLight, icon: LucideIcons.sun),
+    (value: ThemeMode.dark, label: l10n.themeDark, icon: LucideIcons.moon),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +47,8 @@ class ProfileView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppPageTitle(title: context.l10n.profile),
+          const JournalBand(),
+          const SizedBox(height: AppSizes.page),
           Container(
             constraints: const BoxConstraints(
               maxWidth: AppSizes.maxContentWidth,
@@ -48,8 +59,7 @@ class ProfileView extends StatelessWidget {
               spacing: AppSizes.page,
               children: [
                 _account(context),
-                _appearance(context),
-                _language(context),
+                _preferences(context),
                 _deleteAccountButton(context),
               ],
             ),
@@ -90,6 +100,7 @@ class ProfileView extends StatelessWidget {
       title: context.l10n.deleteAccountTitle,
       message: context.l10n.deleteAccountMessage,
       confirmLabel: context.l10n.deleteAccountConfirm,
+      waitSeconds: _deleteWaitSeconds,
     );
     if (!confirmed || !context.mounted) return;
 
@@ -156,55 +167,37 @@ class ProfileView extends StatelessWidget {
     );
   }
 
-  Widget _appearance(BuildContext context) {
-    final controller = context.watch<ThemeController>();
+  Widget _preferences(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = context.watch<ThemeController>();
+    final language = context.watch<LocaleController>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSizes.sm,
       children: [
-        _sectionTitle(context, context.l10n.appearance),
-        AppSegmentedPicker(
-          selected: controller.mode,
-          onSelected: controller.setMode,
-          options: [
-            for (final (mode, label, icon) in _themesIn(context.l10n))
-              (
-                value: mode,
-                label: label,
-                icon: (color, size) => Icon(icon, color: color, size: size),
-              ),
-          ],
+        _sectionTitle(context, l10n.preferences),
+        AppChoiceTile(
+          label: l10n.theme,
+          selected: theme.mode,
+          onSelected: theme.setMode,
+          options: _themesIn(l10n),
         ),
-      ],
-    );
-  }
-
-  Widget _language(BuildContext context) {
-    final controller = context.watch<LocaleController>();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSizes.sm,
-      children: [
-        _sectionTitle(context, context.l10n.language),
-        AppSegmentedPicker<Locale?>(
-          selected: controller.locale,
-          onSelected: controller.setLocale,
+        AppChoiceTile<Locale?>(
+          label: l10n.language,
+          selected: language.locale,
+          onSelected: language.setLocale,
           options: [
             (
               value: null,
-              label: context.l10n.languageSystem,
-              icon: (color, size) =>
-                  Icon(LucideIcons.smartphone, color: color, size: size),
+              label: l10n.languageSystem,
+              icon: LucideIcons.languages,
             ),
             // Cada idioma aparece escrito nele mesmo.
             for (final locale in AppLocalizations.supportedLocales)
               (
                 value: locale,
                 label: lookupAppLocalizations(locale).languageName,
-                icon: (color, size) =>
-                    Icon(LucideIcons.languages, color: color, size: size),
+                icon: LucideIcons.languages,
               ),
           ],
         ),

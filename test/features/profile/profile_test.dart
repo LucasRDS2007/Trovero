@@ -19,6 +19,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> chooseTheme(WidgetTester tester, String theme) async {
+    await tester.ensureVisible(find.text('Tema'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tema'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(theme).last);
+    await tester.pumpAndSettle();
+  }
+
   Brightness brightness(WidgetTester tester) =>
       Theme.of(tester.element(find.byType(AppPageTitle))).brightness;
 
@@ -28,8 +37,7 @@ void main() {
     await openProfile(tester);
     expect(brightness(tester), Brightness.light);
 
-    await tester.tap(find.text('Escuro'));
-    await tester.pumpAndSettle();
+    await chooseTheme(tester, 'Escuro');
     expect(brightness(tester), Brightness.dark);
 
     await openProfile(tester);
@@ -37,8 +45,7 @@ void main() {
     expect(SettingsRepository().themeMode, ThemeMode.dark);
 
     // Em Sistema, volta a acompanhar o aparelho.
-    await tester.tap(find.text('Sistema').first);
-    await tester.pumpAndSettle();
+    await chooseTheme(tester, 'Sistema');
     expect(brightness(tester), Brightness.light);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     await tester.pumpAndSettle();
@@ -57,6 +64,7 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       await openProfile(tester);
+      await chooseTheme(tester, 'Escuro');
       expect(find.text('Escuro'), findsOneWidget);
     });
   }

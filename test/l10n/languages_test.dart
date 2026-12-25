@@ -38,7 +38,8 @@ void main() {
 
     /// Os nomes entre chaves, sem os textos dentro do plural.
     Set<String> placeholders(String text) => {
-      for (final match in RegExp(r'\{(\w+)[,}]').allMatches(text)) match[1]!,
+      for (final match in RegExp(r'(?<!\w)\{(\w+)[,}]').allMatches(text))
+        match[1]!,
     };
 
     for (final code in codes) {
@@ -110,7 +111,9 @@ void main() {
       expect(auth.language, 'pt');
       await tester.tap(find.text('Perfil'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Español'));
+      await tester.ensureVisible(find.text('Idioma'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Idioma'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Español'));
       await tester.pumpAndSettle();
@@ -125,7 +128,9 @@ void main() {
 
       await tester.tap(find.text('Perfil'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Sistema').last);
+      await tester.ensureVisible(find.text('Idioma'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Idioma'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Sistema').last);
       await tester.pumpAndSettle();

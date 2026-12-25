@@ -67,6 +67,11 @@ Regras dos itens:
   ou de tudo. O dado só aparece com dois ou mais. Todos têm a mesma chance, e nenhum repete
   até passar por todos (`ItemDrawController`). A animação sempre pode ser pulada, pelo botão
   Pular ou com um toque nas faixas.
+- Suas joias (`features/journal`) mostra, ano a ano, o que foi guardado e concluído, com as
+  reações, as categorias e uma linha do tempo por mês. A faixa no Perfil resume o ano atual e
+  usa a cor da categoria com mais concluídos. O ano vem do dia do "Como foi?"; concluído sem dia
+  fica em "Sem data", no ano atual, e tocar nele abre o painel. É uma lembrança, não uma
+  cobrança: sem metas nem sequência de dias.
 - Excluir uma categoria exclui os itens dela.
 - Excluir uma coleção exclui só os itens sem categoria que não estão em outra
   coleção; os demais continuam.
@@ -258,11 +263,13 @@ Para criar um novo:
   falhas chegam como `AuthFailure`, e a tela mostra `messageIn(l10n)`.
 - Entrar com o Google usa o painel do Android (`google_sign_in`) e entrega a identidade ao
   Supabase. No Google Cloud há um cliente "Web", cujo ID vai no `.env`, e um "Android" para
-  cada assinatura do app (SHA-1): a de testes e a da Google Play.
+  cada assinatura do app (SHA-1): a de testes e a da Google Play. Use sempre o
+  painel completo (`authenticate`): o discreto só mostra uma conta.
 - Quem cria a conta confirma o e-mail com um código (`ConfirmEmailPage`). Quem parou no meio
   cai na mesma tela ao tentar entrar. O modelo é o `supabase/email_confirmar_conta.html`.
 - Excluir a conta, no fim do Perfil, apaga as fotos e depois a conta, pela função
   `delete_account` do banco; os registros vão junto. Se a nuvem falhar, nada muda no aparelho.
+  O botão de confirmar fica travado por 5 segundos (`waitSeconds`), contra o toque por impulso.
 - Recuperar a senha tem três etapas: e-mail, código e senha nova (`RecoverStep`). O código
   abre a conta no Supabase, mas a pessoa só entra no app depois da senha nova.
 - O código é enviado por e-mail e digitado no app, em vez de um link: funciona
@@ -315,6 +322,7 @@ Para criar um novo:
 - `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo` ou `coverColors`, a foto ou as cores ficam no topo.
 - `AppFormPage`: estrutura das telas de formulário, com fechar, prévia e botão fixo.
 - `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.
+- `AppChoiceTile`: preferência em uma linha, com a escolha atual; tocar abre as opções.
 - `AppPhoto`: foto que preenche o espaço a partir do recorte escolhido, leve para listas.
 - `PhotoPicker` (em `features/photos`): escolher, ajustar, trocar ou remover uma foto; abre a `PhotoCropPage`.
 - `AppLogo`: símbolo do Trovero.
@@ -332,8 +340,9 @@ Para criar um novo:
 - `AppFloatingButton`: em volta de uma lista, o botão de adicionar acima da barra de baixo; ao descer a lista, fica só o "+".
 - `AppNotice`: aviso rápido embaixo da tela, com ícone e uma ação opcional. Use sempre ele, nunca um `SnackBar` direto.
 - `AppFacetPlate`: placa inclinada com o ícone em uma faceta, a forma do botão de adicionar e dos avisos.
+- `AppFacetCircle`: círculo com um ícone e uma faceta no canto, para mostrar que uma faixa abre outra tela.
 - `AppIconButton`: botão só com ícone.
-- `AppConfirmDialog`: confirmação antes de excluir uma categoria ou coleção, ou sair da conta.
+- `AppConfirmDialog`: confirmação antes de excluir uma categoria ou coleção, ou sair da conta. Com `waitSeconds`, o botão começa travado.
 - `AppOptionsSheet`: painel de baixo com uma lista de opções.
 - `AppChip`: opção em pílula, para filtros e escolhas.
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.
@@ -355,4 +364,6 @@ Para criar um novo:
 - `GemBurstPainter` (em `features/items`): raios e brilhos dos momentos especiais, como a Joia rara e o sorteio.
 - `ItemCategoryPicker` (em `features/items`): escolha da categoria, com atalho para criar outra.
 - `ItemTile` (em `features/items`): linha compacta de um item, na busca e na escolha de itens (`isSelected`).
+- `JournalBand` (em `features/journal`): resumo do ano no Perfil, que abre a tela Suas joias.
+- `JournalItemList` (em `features/journal`): itens concluídos em faixas, com a pedra e o dia.
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.
