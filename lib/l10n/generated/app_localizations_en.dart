@@ -77,6 +77,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordLabel => 'Password';
 
   @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
   String get passwordHint => 'Your password';
 
   @override
@@ -160,8 +166,78 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'re offline. Check your internet and try again.';
 
   @override
+  String get authServerError =>
+      'Our server couldn\'t finish this. Try again in a few minutes.';
+
+  @override
   String get authNeedsConfirmation =>
       'We sent a link to your email. Confirm it, then sign in.';
+
+  @override
+  String get recoverTitle => 'Reset password';
+
+  @override
+  String get recoverEmailTagline => 'We\'ll email you a code';
+
+  @override
+  String get recoverCodeTagline => 'Enter the code you received';
+
+  @override
+  String get recoverPasswordTagline => 'Now create a new password';
+
+  @override
+  String get recoverConfirmCode => 'Confirm code';
+
+  @override
+  String get recoverConfirmingCode => 'Checking...';
+
+  @override
+  String get recoverSendCode => 'Send code';
+
+  @override
+  String get recoverSendingCode => 'Sending...';
+
+  @override
+  String recoverCodeNote(String email) {
+    return 'If there\'s an account for $email, the code will arrive shortly. Check your spam folder too.';
+  }
+
+  @override
+  String get recoverCodeLabel => 'Code';
+
+  @override
+  String get recoverCodeHint => 'The one in your email';
+
+  @override
+  String get recoverCodeInvalid => 'Enter only the numbers in the code.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get recoverSave => 'Save new password';
+
+  @override
+  String get recoverSaving => 'Saving...';
+
+  @override
+  String get recoverResend => 'Send another code';
+
+  @override
+  String recoverResendIn(int seconds) {
+    return 'Send another code in ${seconds}s';
+  }
+
+  @override
+  String get recoverChangeEmail => 'Use another email';
+
+  @override
+  String get authInvalidCode =>
+      'Wrong or expired code. Check it or ask for another one.';
+
+  @override
+  String get authSamePassword =>
+      'Your new password must be different from the current one.';
 
   @override
   String get categories => 'Categories';

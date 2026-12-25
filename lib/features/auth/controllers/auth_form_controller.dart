@@ -3,7 +3,7 @@ import 'package:trovero/features/auth/models/auth_failure.dart';
 import 'package:trovero/features/auth/models/auth_repository.dart';
 import 'package:trovero/shared/storage/account_storage.dart';
 
-/// O que as telas de entrar e de criar conta têm em comum: campos, validação,
+/// O que as telas da conta têm em comum: campos, validação,
 /// espera e erro.
 abstract class AuthFormController extends ChangeNotifier {
   AuthFormController(this.repository);
@@ -34,6 +34,13 @@ abstract class AuthFormController extends ChangeNotifier {
   @protected
   Future<void> send();
 
+  /// Se a pessoa já pode ir para o app.
+  @protected
+  bool get hasEntered => repository.account != null;
+
+  @protected
+  bool get isDisposed => _isDisposed;
+
   /// Valida e envia. Retorna `true` se a pessoa entrou.
   Future<bool> submit() async {
     if (_isBusy) return false;
@@ -42,15 +49,21 @@ abstract class AuthFormController extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+    return run(send);
+  }
 
+  /// Faz [action] mostrando a espera e o erro. Retorna `true` se a pessoa entrou.
+  @protected
+  Future<bool> run(Future<void> Function() action) async {
+    if (_isBusy) return false;
     _isBusy = true;
     _error = null;
     notifyListeners();
     try {
-      await send();
+      await action();
       // Antes de abrir o app, para não mostrar dados de outra conta.
-      final account = repository.account;
-      if (account != null) await AccountStorage().claim(account.id);
+      if (!hasEntered) return false;
+      await AccountStorage().claim(repository.account!.id);
       return true;
     } on AuthFailure catch (failure) {
       _error = failure;
@@ -60,6 +73,14 @@ abstract class AuthFormController extends ChangeNotifier {
       // A tela pode ter sido fechada durante a espera.
       if (!_isDisposed) notifyListeners();
     }
+  }
+
+  /// Em uma tela com etapas, a seguinte começa sem erros à mostra.
+  @protected
+  void startStep() {
+    _autovalidateMode = AutovalidateMode.disabled;
+    _error = null;
+    notifyListeners();
   }
 
   @override

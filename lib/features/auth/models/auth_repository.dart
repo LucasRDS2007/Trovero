@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:trovero/features/auth/models/auth_failure.dart';
 
@@ -41,6 +42,23 @@ class AuthRepository {
     if (response.session == null) throw AuthFailure.needsConfirmation;
   });
 
+  /// Envia por e-mail o código para trocar a senha. Não diz se a conta existe, para
+  /// ninguém descobrir quem usa o app. Falha com [AuthFailure].
+  Future<void> sendRecoveryCode(String email) =>
+      _guard(() => _auth.resetPasswordForEmail(email));
+
+  /// Entra na conta com o código recebido. Falha com [AuthFailure].
+  Future<void> verifyRecoveryCode({
+    required String email,
+    required String code,
+  }) => _guard(
+    () => _auth.verifyOTP(email: email, token: code, type: OtpType.recovery),
+  );
+
+  /// Troca a senha da conta em uso. Falha com [AuthFailure].
+  Future<void> changePassword(String password) =>
+      _guard(() => _auth.updateUser(UserAttributes(password: password)));
+
   /// Sai da conta neste aparelho, também sem internet.
   Future<void> signOut() async {
     try {
@@ -53,8 +71,11 @@ class AuthRepository {
   Future<void> _guard(Future<void> Function() action) async {
     try {
       await action();
-    } on AuthRetryableFetchException {
-      throw AuthFailure.offline;
+    } on AuthRetryableFetchException catch (error) {
+      // Sem código de resposta, o pedido nem chegou ao servidor.
+      if (error.statusCode == null) throw AuthFailure.offline;
+      debugPrint('Falha no servidor de contas: $error');
+      throw AuthFailure.serverError;
     } on AuthException catch (error) {
       throw AuthFailure.fromCode(error.code);
     }

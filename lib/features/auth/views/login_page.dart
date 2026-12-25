@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
 import 'package:trovero/features/auth/models/auth_rules.dart';
+import 'package:trovero/features/auth/views/recover_password_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
 import 'package:trovero/features/auth/views/widgets/auth_submit_button.dart';
 import 'package:trovero/shared/widgets/app_coming_soon.dart';
@@ -131,7 +132,11 @@ class LoginPage extends StatelessWidget {
               _link(
                 context,
                 label: context.l10n.forgotPassword,
-                onPressed: () => showComingSoon(context),
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  RecoverPasswordPage.route,
+                  arguments: controller.email.text.trim(),
+                ),
               ),
             ],
           ),

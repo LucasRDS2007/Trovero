@@ -214,6 +214,18 @@ abstract class AppLocalizations {
   /// **'Senha'**
   String get passwordLabel;
 
+  /// No description provided for @showPassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar senha'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocultar senha'**
+  String get hidePassword;
+
   /// No description provided for @passwordHint.
   ///
   /// In pt, this message translates to:
@@ -364,11 +376,137 @@ abstract class AppLocalizations {
   /// **'Sem conexão. Confira sua internet e tente de novo.'**
   String get authOffline;
 
+  /// No description provided for @authServerError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nosso servidor não conseguiu concluir. Tente de novo em alguns minutos.'**
+  String get authServerError;
+
   /// No description provided for @authNeedsConfirmation.
   ///
   /// In pt, this message translates to:
   /// **'Enviamos um link para o seu e-mail. Confirme e depois entre.'**
   String get authNeedsConfirmation;
+
+  /// No description provided for @recoverTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recuperar senha'**
+  String get recoverTitle;
+
+  /// No description provided for @recoverEmailTagline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receba um código no seu e-mail'**
+  String get recoverEmailTagline;
+
+  /// No description provided for @recoverCodeTagline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite o código que você recebeu'**
+  String get recoverCodeTagline;
+
+  /// No description provided for @recoverPasswordTagline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora, crie uma senha nova'**
+  String get recoverPasswordTagline;
+
+  /// No description provided for @recoverConfirmCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar código'**
+  String get recoverConfirmCode;
+
+  /// No description provided for @recoverConfirmingCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conferindo...'**
+  String get recoverConfirmingCode;
+
+  /// No description provided for @recoverSendCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar código'**
+  String get recoverSendCode;
+
+  /// No description provided for @recoverSendingCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviando...'**
+  String get recoverSendingCode;
+
+  /// No description provided for @recoverCodeNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se existir uma conta com {email}, o código chega em instantes. Confira também o spam.'**
+  String recoverCodeNote(String email);
+
+  /// No description provided for @recoverCodeLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código'**
+  String get recoverCodeLabel;
+
+  /// No description provided for @recoverCodeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que chegou no e-mail'**
+  String get recoverCodeHint;
+
+  /// No description provided for @recoverCodeInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite só os números do código.'**
+  String get recoverCodeInvalid;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha nova'**
+  String get newPasswordLabel;
+
+  /// No description provided for @recoverSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar senha nova'**
+  String get recoverSave;
+
+  /// No description provided for @recoverSaving.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvando...'**
+  String get recoverSaving;
+
+  /// No description provided for @recoverResend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar outro código'**
+  String get recoverResend;
+
+  /// No description provided for @recoverResendIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar outro código em {seconds} s'**
+  String recoverResendIn(int seconds);
+
+  /// No description provided for @recoverChangeEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar outro e-mail'**
+  String get recoverChangeEmail;
+
+  /// No description provided for @authInvalidCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código errado ou vencido. Confira ou peça outro.'**
+  String get authInvalidCode;
+
+  /// No description provided for @authSamePassword.
+  ///
+  /// In pt, this message translates to:
+  /// **'A senha nova precisa ser diferente da atual.'**
+  String get authSamePassword;
 
   /// No description provided for @categories.
   ///

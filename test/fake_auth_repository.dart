@@ -30,6 +30,30 @@ class FakeAuthRepository implements AuthRepository {
     required String password,
   }) async => account = (id: 'marina', name: name, email: email);
 
+  static const String validCode = '123456';
+
+  /// E-mails para onde um código foi enviado.
+  final List<String> codesSentTo = [];
+  String? newPassword;
+
+  @override
+  Future<void> sendRecoveryCode(String email) async => codesSentTo.add(email);
+
+  @override
+  Future<void> verifyRecoveryCode({
+    required String email,
+    required String code,
+  }) async {
+    if (code != validCode) throw AuthFailure.fromCode('otp_expired');
+    account = (id: 'marina', name: 'Marina', email: email);
+  }
+
+  @override
+  Future<void> changePassword(String password) async {
+    if (password == validPassword) throw AuthFailure.fromCode('same_password');
+    newPassword = password;
+  }
+
   @override
   Future<void> signOut() async => account = null;
 }

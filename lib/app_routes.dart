@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
+import 'package:trovero/features/auth/controllers/recover_password_controller.dart';
 import 'package:trovero/features/auth/controllers/sign_up_controller.dart';
 import 'package:trovero/features/auth/views/login_page.dart';
+import 'package:trovero/features/auth/views/recover_password_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
 import 'package:trovero/features/categories/controllers/category_form_controller.dart';
 import 'package:trovero/features/categories/models/category.dart';
@@ -55,6 +57,13 @@ class AppRoutes {
     SignUpPage.route: (_) => ChangeNotifierProvider(
       create: (context) => SignUpController(context.read()),
       child: const SignUpPage(),
+    ),
+    RecoverPasswordPage.route: (context) => ChangeNotifierProvider(
+      create: (_) => RecoverPasswordController(
+        context.read(),
+        email: ModalRoute.of(context)!.settings.arguments as String? ?? '',
+      ),
+      child: const RecoverPasswordPage(),
     ),
     // A Home fica aberta enquanto alguém está na conta, e a sincronização, com
     // ela.

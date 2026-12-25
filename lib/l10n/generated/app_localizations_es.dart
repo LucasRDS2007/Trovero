@@ -77,6 +77,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get passwordLabel => 'Contraseña';
 
   @override
+  String get showPassword => 'Mostrar contraseña';
+
+  @override
+  String get hidePassword => 'Ocultar contraseña';
+
+  @override
   String get passwordHint => 'Tu contraseña';
 
   @override
@@ -162,8 +168,78 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin conexión. Revisa tu internet y vuelve a intentarlo.';
 
   @override
+  String get authServerError =>
+      'Nuestro servidor no pudo completar la acción. Inténtalo de nuevo en unos minutos.';
+
+  @override
   String get authNeedsConfirmation =>
       'Te enviamos un enlace a tu correo. Confírmalo y luego inicia sesión.';
+
+  @override
+  String get recoverTitle => 'Recuperar contraseña';
+
+  @override
+  String get recoverEmailTagline => 'Te enviaremos un código por correo';
+
+  @override
+  String get recoverCodeTagline => 'Escribe el código que recibiste';
+
+  @override
+  String get recoverPasswordTagline => 'Ahora crea una contraseña nueva';
+
+  @override
+  String get recoverConfirmCode => 'Confirmar código';
+
+  @override
+  String get recoverConfirmingCode => 'Verificando...';
+
+  @override
+  String get recoverSendCode => 'Enviar código';
+
+  @override
+  String get recoverSendingCode => 'Enviando...';
+
+  @override
+  String recoverCodeNote(String email) {
+    return 'Si existe una cuenta con $email, el código llegará en unos instantes. Revisa también el spam.';
+  }
+
+  @override
+  String get recoverCodeLabel => 'Código';
+
+  @override
+  String get recoverCodeHint => 'El que llegó a tu correo';
+
+  @override
+  String get recoverCodeInvalid => 'Escribe solo los números del código.';
+
+  @override
+  String get newPasswordLabel => 'Contraseña nueva';
+
+  @override
+  String get recoverSave => 'Guardar contraseña nueva';
+
+  @override
+  String get recoverSaving => 'Guardando...';
+
+  @override
+  String get recoverResend => 'Enviar otro código';
+
+  @override
+  String recoverResendIn(int seconds) {
+    return 'Enviar otro código en $seconds s';
+  }
+
+  @override
+  String get recoverChangeEmail => 'Usar otro correo';
+
+  @override
+  String get authInvalidCode =>
+      'Código incorrecto o vencido. Revísalo o pide otro.';
+
+  @override
+  String get authSamePassword =>
+      'La contraseña nueva debe ser diferente de la actual.';
 
   @override
   String get categories => 'Categorías';

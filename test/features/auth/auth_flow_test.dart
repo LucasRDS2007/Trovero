@@ -34,6 +34,7 @@ void main() {
   Future<void> openApp(
     WidgetTester tester, {
     Size size = const Size(390, 844),
+    FakeAuthRepository? auth,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -41,7 +42,7 @@ void main() {
     usePortuguese();
     await tester.pumpWidget(
       MainApp(
-        authRepository: FakeAuthRepository(),
+        authRepository: auth ?? FakeAuthRepository(),
         cloudRepository: FakeCloudRepository(),
         networkMonitor: FakeNetworkMonitor(),
       ),
@@ -126,6 +127,104 @@ void main() {
 
     await tapVisible(tester, signUpButton);
     expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  group('Recuperar a senha', () {
+    late FakeAuthRepository auth;
+
+    Future<void> askCode(WidgetTester tester, {Size? size}) async {
+      auth = FakeAuthRepository();
+      await openApp(tester, auth: auth, size: size ?? const Size(390, 844));
+      await tester.enterText(field('voce@email.com'), 'marina@email.com');
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Esqueci minha senha'));
+      // O e-mail já digitado vem junto.
+      await tapVisible(tester, find.text('Enviar código'));
+      expect(auth.codesSentTo, ['marina@email.com']);
+    }
+
+    Future<void> confirm(WidgetTester tester, String code) async {
+      await tester.enterText(field('O que chegou no e-mail'), code);
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Confirmar código'));
+    }
+
+    Future<void> save(WidgetTester tester, String password) async {
+      await tester.enterText(field('Pelo menos 8 caracteres'), password);
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('Salvar senha nova'));
+    }
+
+    testWidgets('com o código, troca a senha e entra', (tester) async {
+      await askCode(tester);
+      await confirm(tester, '');
+      expect(find.text('Digite só os números do código.'), findsOneWidget);
+      await confirm(tester, '999999');
+      expect(
+        find.text('Código errado ou vencido. Confira ou peça outro.'),
+        findsOneWidget,
+      );
+      expect(field('Pelo menos 8 caracteres'), findsNothing);
+
+      await confirm(tester, FakeAuthRepository.validCode);
+      // O código sozinho não entra no app.
+      expect(find.byType(HomePage), findsNothing);
+      await save(tester, 'nova-senha');
+      expect(auth.newPassword, 'nova-senha');
+      expect(find.byType(HomePage), findsOneWidget);
+    });
+
+    testWidgets('desistir da senha nova não deixa dentro da conta', (
+      tester,
+    ) async {
+      await askCode(tester);
+      await confirm(tester, FakeAuthRepository.validCode);
+      await save(tester, FakeAuthRepository.validPassword);
+      expect(
+        find.text('A senha nova precisa ser diferente da atual.'),
+        findsOneWidget,
+      );
+
+      await tapVisible(tester, find.byTooltip('Voltar'));
+      expect(auth.account, isNull);
+      expect(find.byType(LoginPage), findsOneWidget);
+    });
+
+    testWidgets('pede outro código depois da espera, ou muda o e-mail', (
+      tester,
+    ) async {
+      await askCode(tester);
+      await tapVisible(tester, find.textContaining('Enviar outro código em'));
+      expect(auth.codesSentTo, hasLength(1));
+      for (var i = 0; i < 61; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      await tapVisible(tester, find.text('Enviar outro código'));
+      expect(auth.codesSentTo, hasLength(2));
+
+      await tapVisible(tester, find.text('Usar outro e-mail'));
+      expect(find.text('Enviar código'), findsOneWidget);
+    });
+
+    testWidgets('cabe em celular pequeno com fonte grande', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await askCode(tester, size: const Size(320, 568));
+      await confirm(tester, FakeAuthRepository.validCode);
+      expect(find.text('Salvar senha nova'), findsOneWidget);
+    });
+  });
+
+  testWidgets('O olho mostra e esconde a senha', (tester) async {
+    await openApp(tester);
+    final password = find.byWidgetPredicate(
+      (widget) => widget is EditableText && widget.obscureText,
+    );
+    expect(password, findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Mostrar senha'));
+    expect(password, findsNothing);
+    await tapVisible(tester, find.byTooltip('Ocultar senha'));
+    expect(password, findsOneWidget);
   });
 
   testWidgets('O rótulo do campo é lido por leitores de tela', (tester) async {

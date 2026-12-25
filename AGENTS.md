@@ -256,6 +256,11 @@ Para criar um novo:
 ### Conta e nuvem (Supabase)
 - A conta passa pelo `AuthRepository`, o único que fala com o login do Supabase. As
   falhas chegam como `AuthFailure`, e a tela mostra `messageIn(l10n)`.
+- Recuperar a senha tem três etapas: e-mail, código e senha nova (`RecoverStep`). O código
+  abre a conta no Supabase, mas a pessoa só entra no app depois da senha nova.
+- O código é enviado por e-mail e digitado no app, em vez de um link: funciona
+  mesmo com o e-mail aberto em outro aparelho. O texto do e-mail está em
+  `supabase/email_recuperar_senha.html` e é colado no painel do Supabase.
 - A sessão fica salva no aparelho: quem já entrou abre direto na Home, também sem
   internet.
 - `SyncRepository` envia os registros pendentes (a foto antes) e baixa os que mudaram;
@@ -297,7 +302,7 @@ Para criar um novo:
 ## Componentes existentes
 
 - `AppButton`: botão em pílula, preenchido ou `outlined`.
-- `AppTextField`: campo com o rótulo dentro da caixa, validação opcional e várias linhas (`maxLines`).
+- `AppTextField`: campo com o rótulo dentro da caixa, validação opcional e várias linhas (`maxLines`). Com `obscureText`, é um campo de senha, com o olho para mostrar.
 - `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo` ou `coverColors`, a foto ou as cores ficam no topo.
 - `AppFormPage`: estrutura das telas de formulário, com fechar, prévia e botão fixo.
 - `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.

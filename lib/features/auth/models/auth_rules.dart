@@ -8,6 +8,9 @@ class AuthRules {
 
   static const int minPasswordLength = 8;
 
+  /// Quantos números o Supabase manda, conforme a configuração do projeto.
+  static final RegExp _code = RegExp(r'^\d{6,10}$');
+
   static String? name(AppLocalizations l10n, String? value) {
     if ((value ?? '').trim().isEmpty) return l10n.personNameRequired;
     return null;
@@ -24,6 +27,9 @@ class AuthRules {
     if ((value ?? '').isEmpty) return l10n.passwordRequired;
     return null;
   }
+
+  static String? code(AppLocalizations l10n, String? value) =>
+      _code.hasMatch((value ?? '').trim()) ? null : l10n.recoverCodeInvalid;
 
   static String? newPassword(AppLocalizations l10n, String? value) {
     if ((value ?? '').length < minPasswordLength) {
