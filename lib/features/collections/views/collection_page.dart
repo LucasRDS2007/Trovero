@@ -9,11 +9,11 @@ import 'package:trovero/features/collections/views/add_items_page.dart';
 import 'package:trovero/features/collections/views/collection_form_page.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/item_draw_controller.dart';
-import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/models/item.dart';
-import 'package:trovero/features/items/views/item_page.dart';
+import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
 import 'package:trovero/features/items/views/widgets/item_status_area.dart';
+import 'package:trovero/features/items/views/widgets/item_taps.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -204,8 +204,7 @@ class CollectionPage extends StatelessWidget {
       facetColor: colors.facet,
       photo: photo,
       height: photo == null ? null : ItemBandContent.photoBandHeightOf(context),
-      onTap: () =>
-          Navigator.pushNamed(context, ItemPage.route, arguments: item),
+      onTap: () => ItemTaps.tap(context, item),
       child: ItemBandContent(
         item: item,
         ink: colors.ink,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/collections/views/widgets/item_collections_section.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
@@ -10,16 +11,18 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_link.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
+import 'package:trovero/features/items/views/widgets/item_progress_section.dart';
 import 'package:trovero/features/items/views/widgets/item_review_section.dart';
 import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
+import 'package:trovero/features/items/views/widgets/item_wanted_chip.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band_hero.dart';
-import 'package:trovero/shared/widgets/app_notice.dart';
 import 'package:trovero/shared/widgets/app_header.dart';
+import 'package:trovero/shared/widgets/app_notice.dart';
 
 /// Detalhes de um item.
 class ItemPage extends StatelessWidget {
@@ -42,14 +45,25 @@ class ItemPage extends StatelessWidget {
     if (status == ItemStatus.done && item.status != status) {
       await ItemReviewSheet.show(context, items.byId(item.id) ?? item);
     }
-    if (!showHint || !context.mounted) return;
-    AppNotice.show(
-      ScaffoldMessenger.of(context),
-      icon: LucideIcons.lightbulb,
-      message: context.l10n.statusShortcutTip,
-      duration: const Duration(seconds: 6),
-    );
+    if (showHint && context.mounted) {
+      _showTip(context, context.l10n.statusShortcutTip);
+    }
   }
+
+  Future<void> _setWanted(BuildContext context, Item item, bool value) async {
+    final items = context.read<ItemsController>();
+    final showHint = await items.setWantedFromDetails(item, value);
+    if (showHint && context.mounted) {
+      _showTip(context, context.l10n.wantedShortcutTip);
+    }
+  }
+
+  void _showTip(BuildContext context, String message) => AppNotice.show(
+    ScaffoldMessenger.of(context),
+    icon: LucideIcons.lightbulb,
+    message: message,
+    duration: const Duration(seconds: 6),
+  );
 
   /// Sem confirmação: em vez dela, dá para desfazer.
   Future<void> _delete(BuildContext context, Item item) async {
@@ -156,12 +170,7 @@ class ItemPage extends StatelessWidget {
                     AppSizes.xl,
                     0,
                   ),
-                  child: _details(
-                    context,
-                    current,
-                    color,
-                    category?.statusNames,
-                  ),
+                  child: _details(context, current, color, category),
                 ),
               ],
             ),
@@ -175,8 +184,9 @@ class ItemPage extends StatelessWidget {
     BuildContext context,
     Item item,
     CategoryColor? color,
-    List<String>? statusNames,
+    Category? category,
   ) {
+    final statusNames = category?.statusNames;
     final ink = color?.inkOnPage(context) ?? AppColors.of(context).textPrimary;
 
     return Column(
@@ -190,6 +200,15 @@ class ItemPage extends StatelessWidget {
           color: ink,
           onColor: AppColors.of(context).surface,
         ),
+        if (item.status == ItemStatus.onList)
+          ItemWantedChip(
+            isOn: item.isWanted,
+            color: color,
+            onChanged: (value) => _setWanted(context, item, value),
+          ),
+        if (item.status == ItemStatus.enjoying &&
+            (category?.tracksProgress ?? false))
+          ItemProgressSection(item: item, ink: ink),
         if (item.status == ItemStatus.done)
           ItemReviewSection(
             item: item,

@@ -22,6 +22,8 @@ class Item extends SyncRecord<Item> {
     this.link,
     this.image,
     this.review,
+    this.progress,
+    this.isWanted = false,
     this.collectionIds = const [],
   }) : assert(
          categoryId != null || collectionIds.length > 0,
@@ -37,6 +39,7 @@ class Item extends SyncRecord<Item> {
     String? notes,
     String? link,
     ImageRef? image,
+    bool isWanted = false,
     List<String> collectionIds = const [],
   }) => Item(
     id: const Uuid().v4(),
@@ -49,6 +52,7 @@ class Item extends SyncRecord<Item> {
     link: link,
     image: image,
     review: _reviewWhen(statusId),
+    isWanted: isWanted,
     collectionIds: collectionIds,
   );
 
@@ -66,6 +70,8 @@ class Item extends SyncRecord<Item> {
       link: map['link'] as String?,
       review: review == null ? null : ItemReview.fromMap(review),
       image: image == null ? null : ImageRef.fromMap(image),
+      progress: map['progress'] as String?,
+      isWanted: map['isWanted'] as bool? ?? false,
       collectionIds: (map['collectionIds'] as List).cast<String>(),
     );
   }
@@ -88,9 +94,19 @@ class Item extends SyncRecord<Item> {
 
   /// Continua guardado se o item sair de Concluído.
   final ItemReview? review;
+
+  /// Onde a pessoa parou, como "T2 E5". Só aparece com o item em andamento, em
+  /// categorias que guardam isso (`Category.tracksProgress`).
+  final String? progress;
+
+  /// Marcado com Quero muito. Continua guardado se o item sair de Na lista.
+  final bool isWanted;
   final List<String> collectionIds;
 
   ItemStatus get status => ItemStatus.fromId(statusId);
+
+  /// Quero muito só aparece enquanto o item está na lista.
+  bool get isMostWanted => isWanted && status == ItemStatus.onList;
 
   /// Só aparece enquanto o item está concluído.
   ItemReaction? get reaction => status == ItemStatus.done
@@ -121,6 +137,7 @@ class Item extends SyncRecord<Item> {
     required String? description,
     required String? notes,
     required String? link,
+    bool? isWanted,
   }) => Item(
     id: id,
     sync: sync,
@@ -132,6 +149,8 @@ class Item extends SyncRecord<Item> {
     link: link,
     image: image,
     review: _reviewWhen(statusId, before: this.statusId, review: review),
+    progress: progress,
+    isWanted: isWanted ?? this.isWanted,
     collectionIds: collectionIds,
   );
 
@@ -146,6 +165,8 @@ class Item extends SyncRecord<Item> {
     link: link,
     image: image,
     review: review,
+    progress: progress,
+    isWanted: isWanted,
     collectionIds: collectionIds,
   );
 
@@ -178,6 +199,8 @@ class Item extends SyncRecord<Item> {
     link: link,
     image: image,
     review: review,
+    progress: progress,
+    isWanted: isWanted,
     collectionIds: collectionIds.toList(),
   );
 
@@ -195,6 +218,40 @@ class Item extends SyncRecord<Item> {
     link: link,
     image: image,
     review: review,
+    progress: progress,
+    isWanted: isWanted,
+    collectionIds: collectionIds,
+  );
+
+  Item withProgress(String? progress) => Item(
+    id: id,
+    sync: sync,
+    name: name,
+    categoryId: categoryId,
+    statusId: statusId,
+    description: description,
+    notes: notes,
+    link: link,
+    image: image,
+    review: review,
+    progress: _clean(progress),
+    isWanted: isWanted,
+    collectionIds: collectionIds,
+  );
+
+  Item withWanted(bool isWanted) => Item(
+    id: id,
+    sync: sync,
+    name: name,
+    categoryId: categoryId,
+    statusId: statusId,
+    description: description,
+    notes: notes,
+    link: link,
+    image: image,
+    review: review,
+    progress: progress,
+    isWanted: isWanted,
     collectionIds: collectionIds,
   );
 
@@ -227,6 +284,8 @@ class Item extends SyncRecord<Item> {
     link: link,
     image: image,
     review: review,
+    progress: progress,
+    isWanted: isWanted,
     collectionIds: collectionIds,
   );
 
@@ -242,6 +301,8 @@ class Item extends SyncRecord<Item> {
     'link': link,
     'image': image?.toMap(),
     'review': review?.toMap(),
+    'progress': progress,
+    'isWanted': isWanted,
     'collectionIds': collectionIds,
   };
 }

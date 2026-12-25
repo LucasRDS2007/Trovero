@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
+import 'package:trovero/shared/widgets/app_facet_circle.dart';
 
 /// Convite para uma ação em uma área vazia, como criar o primeiro registro.
 class AppInviteBand extends StatelessWidget {
@@ -61,14 +62,11 @@ class AppInviteBand extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: colors.primary,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 28, color: colors.onPrimary),
+          AppFacetCircle(
+            icon: icon,
+            color: colors.primary,
+            iconColor: colors.onPrimary,
+            size: 56,
           ),
         ],
       ),

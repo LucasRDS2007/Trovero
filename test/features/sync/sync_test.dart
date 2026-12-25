@@ -149,6 +149,7 @@ void main() {
       iconKey: category.iconKey,
       colorKey: category.colorKey,
       statusNames: category.statusNames,
+      tracksProgress: category.tracksProgress,
     );
     final category = books();
     await categories.save(category);

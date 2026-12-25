@@ -6,7 +6,7 @@ class SettingsRepository {
   static const String _themeModeKey = 'themeMode';
   static const String _localeKey = 'locale';
   static const String _itemOrderKey = 'itemOrder';
-  static const String _statusChangesKey = 'statusChangesInDetails';
+  static const String _hintKey = 'changesUntilHint';
 
   /// Sem nada salvo, segue o sistema.
   ThemeMode get themeMode {
@@ -37,21 +37,21 @@ class SettingsRepository {
   Future<void> saveItemOrder(String categoryId, String order) =>
       LocalStorage.instance.settings.put('$_itemOrderKey.$categoryId', order);
 
-  /// Quantas vezes o status foi mudado pela tela do item, até a dica de mudar
-  /// pela lista.
-  int get statusChangesInDetails =>
-      LocalStorage.instance.settings.get(_statusChangesKey, defaultValue: 0)
-          as int;
+  /// Quantas mudanças pela tela do item faltam para a dica de um atalho, se a conta
+  /// já começou.
+  int? changesUntilHint(String hint) =>
+      LocalStorage.instance.settings.get('$_hintKey.$hint') as int?;
 
-  Future<void> saveStatusChangesInDetails(int count) =>
-      LocalStorage.instance.settings.put(_statusChangesKey, count);
+  Future<void> saveChangesUntilHint(String hint, int count) =>
+      LocalStorage.instance.settings.put('$_hintKey.$hint', count);
 
   /// Apaga o que é de quem usa a conta. O tema e o idioma ficam.
   Future<void> clearAccountSettings() {
     final settings = LocalStorage.instance.settings;
-    final orders = settings.keys.where(
-      (key) => '$key'.startsWith(_itemOrderKey),
-    );
-    return settings.deleteAll([...orders, _statusChangesKey]);
+    return settings.deleteAll([
+      for (final key in settings.keys)
+        if ('$key'.startsWith(_itemOrderKey) || '$key'.startsWith(_hintKey))
+          key,
+    ]);
   }
 }

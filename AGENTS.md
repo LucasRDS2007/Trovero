@@ -31,9 +31,9 @@ lugares, cursos...), sem ficar preso a categorias predefinidas.
 - **Identificador do app:** `com.trovero.app`. Não pode mudar depois da publicação.
 - **Custo:** nenhum gasto até a publicação, incluindo hospedagem e banco.
 
-Fora da primeira versão: pesquisa automática de imagens, prioridade dos itens
-e entrar como convidado. O tutorial inicial entra antes da publicação, quando as
-funções pararem de mudar, e deve ensinar o gesto de mudar o status pela lista.
+Fora da primeira versão: pesquisa automática de imagens e entrar como convidado. O tutorial inicial entra antes da publicação, quando as
+funções pararem de mudar, e deve ensinar os gestos das listas: mudar o
+status e marcar Quero muito.
 
 Regras dos itens:
 - Todo item tem uma categoria, com uma exceção: o item criado só para uma coleção
@@ -48,8 +48,18 @@ Regras dos itens:
   categoria usa os nomes padrão.
 - O status muda direto nas listas de itens (categoria, coleção e busca): tocar na
   pedra ou segurar o item abre a meia-lua. A pedra tem um fundo redondo para parecer
-  tocável, pois ninguém adivinha o gesto. Uma dica aparece uma única vez, na terceira
-  mudança pela tela do item, só para quem ainda não usou o atalho.
+  tocável, pois ninguém adivinha o gesto.
+- Quero muito (`Item.isWanted`) é uma marca só, sem níveis, para o que está Na lista. O
+  símbolo é um anel com rubi, ao lado do nome, sempre nas mesmas cores. Marca-se no
+  formulário, nos detalhes ou com dois toques no item da lista (`ItemTaps`); por isso, só
+  itens Na lista esperam um instante antes de abrir. Se o item sair de Na lista, a marca
+  some, mas continua guardada (`Item.isMostWanted`).
+- As dicas dos atalhos (status e Quero muito) aparecem na terceira mudança pela tela do
+  item e voltam a cada cinco. Usar o atalho recomeça a conta.
+- Onde parei (`Item.progress`) é uma anotação curta, como "T2 E5". Só existe nas categorias
+  com "Guardar onde parei" ligado (`Category.tracksProgress`, desligado por padrão) e só
+  aparece em item Curtindo; na categoria aberta, entra no lugar da descrição. Desligar a
+  opção esconde as anotações, sem apagar.
 - Ao virar Concluído, o item guarda o dia e abre o painel "Como foi?", com
   reação, comentário e data. Tudo é opcional, e fechar não desfaz o status. Fica em
   `Item.review`, separado das observações, e continua guardado se o item sair de
@@ -58,7 +68,7 @@ Regras dos itens:
   Gostei e Joia rara, salvas de 1 a 5. Na lista, a pedra da reação entra no lugar da do
   status, e o nome do status continua. Os desenhos têm poucas faces grandes, como o
   símbolo do app, e se distinguem só pela silhueta.
-- Em uma categoria, a ordem padrão é: Curtindo, Na lista e Concluído. O usuário pode
+- Em uma categoria, a ordem padrão é: Curtindo, Na lista (Quero muito primeiro) e Concluído. O usuário pode
   trocar para reação (da melhor para a pior), mais recentes ou nome (`ItemOrder`); a escolha vale só para aquela
   categoria e fica no aparelho.
 - A busca olha nome e descrição de todos os itens, sem diferenciar acentos nem
@@ -322,6 +332,7 @@ Para criar um novo:
 - `AppHeader`: cabeçalho colorido com voltar, título e subtítulo; `style` muda a base (`slanted`, `flat`) ou deixa mais alto (`hero`); com `photo` ou `coverColors`, a foto ou as cores ficam no topo.
 - `AppFormPage`: estrutura das telas de formulário, com fechar, prévia e botão fixo.
 - `AppSegmentedPicker`: escolha entre poucas opções, lado a lado.
+- `AppSwitchTile`: opção de ligar e desligar, com uma explicação.
 - `AppChoiceTile`: preferência em uma linha, com a escolha atual; tocar abre as opções.
 - `AppPhoto`: foto que preenche o espaço a partir do recorte escolhido, leve para listas.
 - `PhotoPicker` (em `features/photos`): escolher, ajustar, trocar ou remover uma foto; abre a `PhotoCropPage`.
@@ -356,6 +367,8 @@ Para criar um novo:
 - `ItemStatusArea` (em `features/items`): em volta de um item da lista, abre a meia-lua ao segurar.
 - `ItemStatusButton` (em `features/items`): pedra do status que abre a meia-lua com um toque, dentro da `ItemStatusArea`.
 - `ItemStatusWheel` (em `features/items`): a meia-lua com os três status.
+- `ItemWantedIcon`, `ItemWantedMark` e `ItemWantedChip` (em `features/items`): o anel de Quero muito, sozinho, ao lado do nome e como botão de marcar.
+- `ItemProgressSection` e `ItemProgressSheet` (em `features/items`): Onde parei nos detalhes e o painel para anotar.
 - `ItemReactionIcon` (em `features/items`): desenho das cinco pedras; com `isVivid`, colorido, para tamanhos grandes.
 - `ItemReactionStone` e `ItemReactionPicker` (em `features/items`): pedra grande que muda de forma e faixa de facetas para arrastar.
 - `ItemReviewSheet` e `ItemReviewSection` (em `features/items`): painel "Como foi?" e o resumo dele nos detalhes.

@@ -9,6 +9,7 @@ import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
+import 'package:trovero/features/items/views/widgets/item_taps.dart';
 import 'package:trovero/shared/models/image_ref.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
@@ -146,6 +147,7 @@ void main() {
     await tester.tap(find.text('Livros'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Item de Livros'));
+    await tester.pump(ItemTaps.doubleTapWindow);
     await start(tester);
     expect(flight, findsOne);
     await tester.pumpAndSettle();

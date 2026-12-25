@@ -28,6 +28,7 @@ class ItemFormController extends ChangeNotifier {
       collection = arguments.collection,
       _categoryId = arguments.item?.categoryId ?? arguments.categoryId,
       _status = arguments.item?.status ?? ItemStatus.onList,
+      _isWanted = arguments.item?.isWanted ?? false,
       _photo = arguments.item?.photo,
       name = TextEditingController(
         text: arguments.item?.name ?? arguments.shared?.name,
@@ -64,6 +65,9 @@ class ItemFormController extends ChangeNotifier {
 
   ItemStatus get status => _status;
   ItemStatus _status;
+
+  bool get isWanted => _isWanted;
+  bool _isWanted;
 
   /// Só vai para a pasta do app ao salvar.
   Photo? get photo => _photo;
@@ -134,6 +138,11 @@ class ItemFormController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setWanted(bool value) {
+    _isWanted = value;
+    notifyListeners();
+  }
+
   void selectPhoto(Photo? photo) {
     _photo = photo;
     _photoChanged = true;
@@ -170,6 +179,7 @@ class ItemFormController extends ChangeNotifier {
           description: description.text,
           notes: notes.text,
           link: ItemLink.parse(link.text),
+          isWanted: _isWanted,
         ) ??
         Item.create(
           name: name.text,
@@ -178,6 +188,7 @@ class ItemFormController extends ChangeNotifier {
           description: description.text,
           notes: notes.text,
           link: ItemLink.parse(link.text),
+          isWanted: _isWanted,
           collectionIds: [?collection?.id],
         );
     try {

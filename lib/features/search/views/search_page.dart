@@ -7,8 +7,8 @@ import 'package:trovero/features/collections/controllers/collections_controller.
 import 'package:trovero/features/collections/models/collection_summary.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_status.dart';
-import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/items/views/widgets/item_status_icon.dart';
+import 'package:trovero/features/items/views/widgets/item_taps.dart';
 import 'package:trovero/features/items/views/widgets/item_tile.dart';
 import 'package:trovero/features/search/controllers/item_search_controller.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -154,7 +154,7 @@ class SearchPage extends StatelessWidget {
       onTap: () {
         // Senão, o teclado reabre ao voltar.
         FocusManager.instance.primaryFocus?.unfocus();
-        Navigator.pushNamed(context, ItemPage.route, arguments: item);
+        ItemTaps.tap(context, item);
       },
     );
   }

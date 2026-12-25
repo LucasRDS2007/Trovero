@@ -11,6 +11,7 @@ class Category extends SyncRecord<Category> {
     required this.iconKey,
     required this.colorKey,
     this.statusNames,
+    this.tracksProgress = false,
   });
 
   /// Categoria nova, com id próprio.
@@ -19,6 +20,7 @@ class Category extends SyncRecord<Category> {
     required String iconKey,
     required String colorKey,
     List<String>? statusNames,
+    bool tracksProgress = false,
   }) => Category(
     id: const Uuid().v4(),
     sync: SyncInfo.now(),
@@ -26,6 +28,7 @@ class Category extends SyncRecord<Category> {
     iconKey: iconKey,
     colorKey: colorKey,
     statusNames: statusNames,
+    tracksProgress: tracksProgress,
   );
 
   factory Category.fromMap(Map<dynamic, dynamic> map) => Category(
@@ -35,6 +38,7 @@ class Category extends SyncRecord<Category> {
     iconKey: map['iconKey'] as String,
     colorKey: map['colorKey'] as String,
     statusNames: (map['statusNames'] as List?)?.cast<String>(),
+    tracksProgress: map['tracksProgress'] as bool? ?? false,
   );
 
   final String name;
@@ -49,12 +53,16 @@ class Category extends SyncRecord<Category> {
   /// Um nome vazio, ou a lista `null`, vale o padrão.
   final List<String>? statusNames;
 
+  /// Os itens em andamento guardam onde a pessoa parou (`Item.progress`).
+  final bool tracksProgress;
+
   /// Cópia com os dados do formulário.
   Category edited({
     required String name,
     required String iconKey,
     required String colorKey,
     required List<String>? statusNames,
+    required bool tracksProgress,
   }) => Category(
     id: id,
     sync: sync,
@@ -62,6 +70,7 @@ class Category extends SyncRecord<Category> {
     iconKey: iconKey,
     colorKey: colorKey,
     statusNames: statusNames,
+    tracksProgress: tracksProgress,
   );
 
   @override
@@ -72,6 +81,7 @@ class Category extends SyncRecord<Category> {
     iconKey: iconKey,
     colorKey: colorKey,
     statusNames: statusNames,
+    tracksProgress: tracksProgress,
   );
 
   @override
@@ -82,5 +92,6 @@ class Category extends SyncRecord<Category> {
     'iconKey': iconKey,
     'colorKey': colorKey,
     'statusNames': statusNames,
+    'tracksProgress': tracksProgress,
   };
 }

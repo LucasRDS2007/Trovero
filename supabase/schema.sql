@@ -18,6 +18,8 @@ create table public.categories (
   color_key text not null,
   -- Nomes dos três status. Nulo: os nomes padrão.
   status_names text[] check (cardinality(status_names) = 3),
+  -- Os itens guardam onde a pessoa parou.
+  tracks_progress boolean not null default false,
   created_at timestamptz not null,
   updated_at timestamptz not null,
   deleted_at timestamptz,
@@ -51,6 +53,10 @@ create table public.items (
   image jsonb,
   -- Nota, comentário e dia em que foi concluído.
   review jsonb,
+  -- Onde a pessoa parou, como "T2 E5".
+  progress text,
+  -- Quero muito: sobe na lista.
+  is_wanted boolean not null default false,
   collection_ids uuid[] not null default '{}',
   created_at timestamptz not null,
   updated_at timestamptz not null,

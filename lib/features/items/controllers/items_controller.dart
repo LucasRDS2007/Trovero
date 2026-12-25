@@ -36,25 +36,58 @@ class ItemsController extends ChangeNotifier {
     if (item.status != status) await save(item.withStatus(status));
   }
 
-  /// Muda o status pela lista. Quem já conhece o atalho não precisa da dica.
+  /// Muda o status pela lista. Quem usa o atalho demora mais a ver a dica.
   Future<void> setStatusFromList(Item item, ItemStatus status) async {
-    await _settings.saveStatusChangesInDetails(_changesBeforeHint);
+    await _usedShortcut(_statusHint);
     await setStatus(item, status);
   }
 
-  /// Muda o status pela tela do item. Devolve `true` uma única vez, quando é hora
-  /// de contar que dá para mudar pela lista.
+  /// Muda o status pela tela do item. Devolve `true` quando é hora de contar que dá
+  /// para mudar pela lista.
   Future<bool> setStatusFromDetails(Item item, ItemStatus status) async {
     if (item.status == status) return false;
     await setStatus(item, status);
-
-    final changes = _settings.statusChangesInDetails;
-    if (changes >= _changesBeforeHint) return false;
-    await _settings.saveStatusChangesInDetails(changes + 1);
-    return changes + 1 == _changesBeforeHint;
+    return _isHintTime(_statusHint);
   }
 
-  static const int _changesBeforeHint = 3;
+  /// Marca ou desmarca Quero muito com dois toques na lista.
+  Future<void> toggleWantedFromList(Item item) async {
+    await _usedShortcut(_wantedHint);
+    final current = byId(item.id) ?? item;
+    await save(current.withWanted(!current.isWanted));
+  }
+
+  /// Marca ou desmarca Quero muito pela tela do item. Devolve `true` quando é hora
+  /// de contar que dá para fazer isso pela lista.
+  Future<bool> setWantedFromDetails(Item item, bool isWanted) async {
+    await save(item.withWanted(isWanted));
+    return _isHintTime(_wantedHint);
+  }
+
+  /// Salva onde a pessoa parou, sem perder o que mudou no item enquanto isso.
+  Future<void> setProgress(Item item, String? progress) =>
+      save((byId(item.id) ?? item).withProgress(progress));
+
+  static const String _statusHint = 'status';
+  static const String _wantedHint = 'wanted';
+
+  /// A dica de um atalho aparece na terceira mudança pela tela do item e volta de
+  /// tempos em tempos, porque gesto se esquece.
+  static const int _changesBeforeFirstHint = 3;
+  static const int _changesBetweenHints = 5;
+
+  Future<bool> _isHintTime(String hint) async {
+    final left =
+        (_settings.changesUntilHint(hint) ?? _changesBeforeFirstHint) - 1;
+    await _settings.saveChangesUntilHint(
+      hint,
+      left == 0 ? _changesBetweenHints : left,
+    );
+    return left == 0;
+  }
+
+  Future<void> _usedShortcut(String hint) =>
+      _settings.saveChangesUntilHint(hint, _changesBetweenHints);
 
   /// Salva como foi um item concluído, sem perder o que mudou nele enquanto isso.
   Future<void> setReview(Item item, ItemReview review) =>

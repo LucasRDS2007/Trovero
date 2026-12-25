@@ -16,6 +16,7 @@ class CategoryFormController extends ChangeNotifier {
       _color = _category == null
           ? _firstUnusedColor(_categories)
           : CategoryColor.fromKey(_category.colorKey),
+      _tracksProgress = _category?.tracksProgress ?? false,
       statusNames = [
         for (final status in ItemStatus.defaults)
           TextEditingController(
@@ -43,6 +44,10 @@ class CategoryFormController extends ChangeNotifier {
   CategoryColor get color => _color;
   CategoryColor _color;
 
+  /// Os itens guardam onde a pessoa parou.
+  bool get tracksProgress => _tracksProgress;
+  bool _tracksProgress;
+
   bool _isSaving = false;
 
   void selectIcon(CategoryIcon icon) {
@@ -52,6 +57,11 @@ class CategoryFormController extends ChangeNotifier {
 
   void selectColor(CategoryColor color) {
     _color = color;
+    notifyListeners();
+  }
+
+  void setTracksProgress(bool value) {
+    _tracksProgress = value;
     notifyListeners();
   }
 
@@ -101,12 +111,14 @@ class CategoryFormController extends ChangeNotifier {
           iconKey: _icon.key,
           colorKey: _color.key,
           statusNames: _customStatusNames(l10n),
+          tracksProgress: _tracksProgress,
         ) ??
         Category.create(
           name: name.text,
           iconKey: _icon.key,
           colorKey: _color.key,
           statusNames: _customStatusNames(l10n),
+          tracksProgress: _tracksProgress,
         );
     try {
       await _categories.save(category);

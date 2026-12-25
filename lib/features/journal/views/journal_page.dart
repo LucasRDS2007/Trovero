@@ -102,7 +102,7 @@ class JournalPage extends StatelessWidget {
     child: AppInviteBand(
       title: context.l10n.journalEmptyTitle,
       message: context.l10n.journalEmptyMessage,
-      icon: LucideIcons.arrowRight,
+      icon: LucideIcons.chevronRight,
       closed: true,
       onTap: () => _openCategories(context),
     ),

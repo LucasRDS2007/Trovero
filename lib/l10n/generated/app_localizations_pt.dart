@@ -513,6 +513,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get changeStatusHint => 'mudar o status';
 
   @override
+  String get tracksProgress => 'Guardar onde parei';
+
+  @override
+  String get tracksProgressHelp =>
+      'Para séries, livros e jogos: anote o episódio, a página ou a fase.';
+
+  @override
   String get statusNamesTitle => 'Status (opcional)';
 
   @override
@@ -657,6 +664,25 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get statusShortcutTip =>
       'Dica: segure o item na lista para mudar mais rápido.';
+
+  @override
+  String get wanted => 'Quero muito';
+
+  @override
+  String get wantedShortcutTip =>
+      'Dica: na lista, toque duas vezes no item para marcar Quero muito.';
+
+  @override
+  String get progress => 'Onde parei';
+
+  @override
+  String get addProgress => 'Anotar onde parei';
+
+  @override
+  String get progressQuestion => 'Onde você parou?';
+
+  @override
+  String get progressHint => 'T2 E5, página 120, fase 3';
 
   @override
   String get reviewTitle => 'Como foi?';

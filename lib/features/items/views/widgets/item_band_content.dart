@@ -1,8 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/widgets/item_status_button.dart';
+import 'package:trovero/features/items/views/widgets/item_wanted_mark.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
@@ -15,6 +18,7 @@ class ItemBandContent extends StatelessWidget {
     required this.ink,
     this.subtitle,
     this.statusNames,
+    this.showProgress = false,
   });
 
   final Item item;
@@ -25,6 +29,9 @@ class ItemBandContent extends StatelessWidget {
 
   /// Nomes dos status na categoria (ver `ItemStatus.nameIn`).
   final List<String>? statusNames;
+
+  /// Em andamento, mostra onde a pessoa parou no lugar da descrição.
+  final bool showProgress;
 
   static const double _minBandHeight = 116;
   static const double _gap = 2;
@@ -38,6 +45,8 @@ class ItemBandContent extends StatelessWidget {
 
   /// Quanto da largura um nome de status comprido pode ocupar.
   static const double _maxStatusShare = .42;
+
+  static const double _progressIconSize = 15;
 
   static TextStyle _nameStyle(BuildContext context) => Theme.of(
     context,
@@ -75,7 +84,10 @@ class ItemBandContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasPhoto = item.photo != null;
     final small = _small(context).copyWith(color: ink);
-    final description = subtitle ?? item.descriptionPreview;
+    final progress = showProgress && item.status == ItemStatus.enjoying
+        ? item.progress
+        : null;
+    final description = progress ?? subtitle ?? item.descriptionPreview;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -91,19 +103,39 @@ class ItemBandContent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: _gap,
                 children: [
-                  AppFittedTitle(
-                    item.name,
-                    style: _nameStyle(context).copyWith(color: ink),
-                    maxLines: _nameLines,
-                    minFontSize: 20,
-                    isHeader: false,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: AppFittedTitle(
+                          item.name,
+                          style: _nameStyle(context).copyWith(color: ink),
+                          maxLines: _nameLines,
+                          minFontSize: 20,
+                          isHeader: false,
+                        ),
+                      ),
+                      ItemWantedMark(item: item),
+                    ],
                   ),
                   if (description != null)
-                    Text(
-                      description,
-                      style: small,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      spacing: 5,
+                      children: [
+                        if (progress != null)
+                          Icon(
+                            LucideIcons.circlePlay,
+                            size: _progressIconSize,
+                            color: ink,
+                          ),
+                        Expanded(
+                          child: Text(
+                            description,
+                            style: small,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
                     ),
                   if (hasPhoto) _status(small),
                 ],

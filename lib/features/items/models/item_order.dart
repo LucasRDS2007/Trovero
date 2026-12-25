@@ -6,8 +6,8 @@ import 'package:trovero/shared/utils.dart';
 /// Ordem dos itens em uma categoria. Os nomes dos valores são salvos: não
 /// renomeie nem remova.
 enum ItemOrder {
-  /// O que a pessoa está curtindo, depois o que está na lista e, por fim, os
-  /// concluídos.
+  /// O que a pessoa está curtindo, depois o que está na lista, com os Quero muito
+  /// na frente, e, por fim, os concluídos.
   status,
   recent,
   name,
@@ -22,8 +22,12 @@ enum ItemOrder {
         ItemStatus.enjoying,
         ItemStatus.onList,
         ItemStatus.done,
-      ])
-        ...items.where((item) => item.status == status),
+      ]) ...[
+        for (final isWanted in const [true, false])
+          ...items.where(
+            (item) => item.status == status && item.isMostWanted == isWanted,
+          ),
+      ],
     ],
     reaction => [
       for (final reaction in ItemReaction.values.reversed)

@@ -8,9 +8,11 @@ import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/collections/models/item_collection.dart';
 import 'package:trovero/features/items/controllers/item_form_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
+import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/widgets/item_category_picker.dart';
 import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
 import 'package:trovero/features/items/views/widgets/item_status_picker.dart';
+import 'package:trovero/features/items/views/widgets/item_wanted_chip.dart';
 import 'package:trovero/features/photos/views/photo_picker.dart';
 import 'package:trovero/features/share/models/shared_content.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -140,6 +142,11 @@ class ItemFormPage extends StatelessWidget {
                       .statusNames,
                   onSelected: controller.selectStatus,
                 ),
+                if (controller.status == ItemStatus.onList)
+                  ItemWantedChip(
+                    isOn: controller.isWanted,
+                    onChanged: controller.setWanted,
+                  ),
               ],
             ),
             AppTextField(

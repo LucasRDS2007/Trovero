@@ -874,6 +874,18 @@ abstract class AppLocalizations {
   /// **'mudar o status'**
   String get changeStatusHint;
 
+  /// No description provided for @tracksProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardar onde parei'**
+  String get tracksProgress;
+
+  /// No description provided for @tracksProgressHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para séries, livros e jogos: anote o episódio, a página ou a fase.'**
+  String get tracksProgressHelp;
+
   /// No description provided for @statusNamesTitle.
   ///
   /// In pt, this message translates to:
@@ -1137,6 +1149,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Dica: segure o item na lista para mudar mais rápido.'**
   String get statusShortcutTip;
+
+  /// Marca do que a pessoa mais quer curtir, entre os itens que ainda não começou.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quero muito'**
+  String get wanted;
+
+  /// No description provided for @wantedShortcutTip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dica: na lista, toque duas vezes no item para marcar Quero muito.'**
+  String get wantedShortcutTip;
+
+  /// O episódio, a página ou a fase em que a pessoa está.
+  ///
+  /// In pt, this message translates to:
+  /// **'Onde parei'**
+  String get progress;
+
+  /// No description provided for @addProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anotar onde parei'**
+  String get addProgress;
+
+  /// No description provided for @progressQuestion.
+  ///
+  /// In pt, this message translates to:
+  /// **'Onde você parou?'**
+  String get progressQuestion;
+
+  /// No description provided for @progressHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'T2 E5, página 120, fase 3'**
+  String get progressHint;
 
   /// O que a pessoa achou do item que acabou de concluir.
   ///

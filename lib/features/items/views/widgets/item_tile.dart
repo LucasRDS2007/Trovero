@@ -5,6 +5,7 @@ import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/features/items/views/widgets/item_status_button.dart';
+import 'package:trovero/features/items/views/widgets/item_wanted_mark.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/theme/category_icon.dart';
@@ -74,14 +75,21 @@ class ItemTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 2,
                   children: [
-                    Text(
-                      item.name,
-                      style: texts.bodyLarge!.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.25,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            item.name,
+                            style: texts.bodyLarge!.copyWith(
+                              fontWeight: FontWeight.w600,
+                              height: 1.25,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        ItemWantedMark(item: item, size: 20),
+                      ],
                     ),
                     Text(
                       isSelected != null

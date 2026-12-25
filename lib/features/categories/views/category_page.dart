@@ -3,18 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
+import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/home/views/home_bottom_bar.dart';
 import 'package:trovero/features/items/controllers/item_draw_controller.dart';
-import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_order.dart';
+import 'package:trovero/features/items/views/item_draw_page.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
-import 'package:trovero/features/items/views/item_page.dart';
 import 'package:trovero/features/items/views/widgets/item_band_content.dart';
 import 'package:trovero/features/items/views/widgets/item_status_area.dart';
+import 'package:trovero/features/items/views/widgets/item_taps.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
@@ -195,7 +196,7 @@ class CategoryPage extends StatelessWidget {
         bottomInset: AppFloatingButton.clearanceOf(context),
         bands: [
           for (final (index, item) in summary.itemsIn(order).indexed)
-            _band(context, item, index, color, summary.category.statusNames),
+            _band(context, item, index, color, summary.category),
         ],
       ),
     );
@@ -206,8 +207,9 @@ class CategoryPage extends StatelessWidget {
     Item item,
     int index,
     CategoryColor color,
-    List<String>? statusNames,
+    Category category,
   ) {
+    final statusNames = category.statusNames;
     final tint = color.tint(context, index);
     final photo = item.photo;
     return AppBandData(
@@ -218,10 +220,10 @@ class CategoryPage extends StatelessWidget {
       facetColor: tint.facet,
       photo: photo,
       height: photo == null ? null : ItemBandContent.photoBandHeightOf(context),
-      onTap: () =>
-          Navigator.pushNamed(context, ItemPage.route, arguments: item),
+      onTap: () => ItemTaps.tap(context, item),
       child: ItemBandContent(
         item: item,
+        showProgress: category.tracksProgress,
         ink: color.inkOnPage(context),
         statusNames: statusNames,
       ),

@@ -513,6 +513,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeStatusHint => 'change the status';
 
   @override
+  String get tracksProgress => 'Keep where I left off';
+
+  @override
+  String get tracksProgressHelp =>
+      'For series, books and games: note the episode, page or level.';
+
+  @override
   String get statusNamesTitle => 'Statuses (optional)';
 
   @override
@@ -658,6 +665,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get statusShortcutTip =>
       'Tip: hold an item in the list to change its status faster.';
+
+  @override
+  String get wanted => 'Most wanted';
+
+  @override
+  String get wantedShortcutTip =>
+      'Tip: double-tap an item in the list to mark it as Most wanted.';
+
+  @override
+  String get progress => 'Where I left off';
+
+  @override
+  String get addProgress => 'Note where I left off';
+
+  @override
+  String get progressQuestion => 'Where did you leave off?';
+
+  @override
+  String get progressHint => 'S2 E5, page 120, level 3';
 
   @override
   String get reviewTitle => 'How was it?';

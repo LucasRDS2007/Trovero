@@ -7,10 +7,12 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_page.dart';
+import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/features/items/views/widgets/item_status_button.dart';
 import 'package:trovero/features/items/views/widgets/item_status_wheel.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 
+import '../../open_item.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -81,7 +83,9 @@ void main() {
   );
 
   Finder button(String name) => find.descendant(
-    of: find.ancestor(of: find.text(name), matching: find.byType(Row)).first,
+    of: find
+        .ancestor(of: find.text(name), matching: find.byType(ItemStatusArea))
+        .first,
     matching: find.byType(ItemStatusButton),
   );
 
@@ -183,46 +187,46 @@ void main() {
     expect(find.text('Livros · Lendo'), findsOneWidget);
   });
 
-  testWidgets('A dica aparece uma vez, na terceira mudança pelo item', (
+  /// Muda o status pela tela do item e diz se a dica apareceu.
+  Future<bool> changeInDetails(WidgetTester tester, String name) async {
+    await tester.tap(find.text(name));
+    await tester.pumpAndSettle();
+    await closeReview(tester);
+    final appeared = find.text(hint).evaluate().isNotEmpty;
+    await tester.pump(const Duration(seconds: 7));
+    await tester.pumpAndSettle();
+    return appeared;
+  }
+
+  testWidgets('A dica aparece na terceira mudança e volta a cada cinco', (
     tester,
   ) async {
     await openCategory(tester);
-    await tester.tap(find.text('Duna'));
-    await tester.pumpAndSettle();
-
-    for (final name in ['Lendo', 'Lido']) {
-      await tester.tap(find.text(name));
-      await tester.pumpAndSettle();
-      await closeReview(tester);
-      expect(find.text(hint), findsNothing);
-    }
-    await tester.tap(find.text('Lendo'));
-    await tester.pumpAndSettle();
-    expect(find.text(hint), findsOneWidget);
-
-    await tester.pump(const Duration(seconds: 7));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Lido'));
-    await tester.pumpAndSettle();
-    await closeReview(tester);
-    expect(find.text(hint), findsNothing);
+    await openItem(tester, 'Duna');
+    final appeared = [
+      for (var i = 0; i < 13; i++)
+        await changeInDetails(tester, i.isEven ? 'Lendo' : 'Quero ler'),
+    ];
+    expect(
+      [
+        for (final (i, didAppear) in appeared.indexed)
+          if (didAppear) i + 1,
+      ],
+      [3, 8, 13],
+    );
   });
 
-  testWidgets('Quem já usou a pedra não vê a dica', (tester) async {
+  testWidgets('Usar a pedra adia a dica', (tester) async {
     await openCategory(tester);
     await tester.tap(button('Duna'));
     await tester.pumpAndSettle();
-    await tester.tap(stone('Lido'));
+    await tester.tap(stone('Lendo'));
     await tester.pumpAndSettle();
-    await closeReview(tester);
-    await tester.tap(find.text('Duna'));
-    await tester.pumpAndSettle();
-    for (final name in ['Lendo', 'Lido', 'Lendo', 'Lido']) {
-      await tester.tap(find.text(name));
-      await tester.pumpAndSettle();
-      await closeReview(tester);
-      expect(find.text(hint), findsNothing);
+    await openItem(tester, 'Duna');
+    for (final name in ['Quero ler', 'Lendo', 'Quero ler', 'Lendo']) {
+      expect(await changeInDetails(tester, name), isFalse);
     }
+    expect(await changeInDetails(tester, 'Quero ler'), isTrue);
   });
 
   for (final (size, scale) in [

@@ -9,6 +9,7 @@ import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_band.dart';
 import 'package:trovero/shared/widgets/app_fitted_title.dart';
 import 'package:trovero/shared/widgets/app_form_page.dart';
+import 'package:trovero/shared/widgets/app_switch_tile.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
 
 /// Tela de criar ou editar uma categoria. Ao salvar, fecha devolvendo a
@@ -61,6 +62,12 @@ class CategoryFormPage extends StatelessWidget {
             CategoryColorPicker(
               selected: controller.color,
               onSelected: controller.selectColor,
+            ),
+            AppSwitchTile(
+              label: context.l10n.tracksProgress,
+              help: context.l10n.tracksProgressHelp,
+              value: controller.tracksProgress,
+              onChanged: controller.setTracksProgress,
             ),
             CategoryStatusFields(
               controllers: controller.statusNames,
