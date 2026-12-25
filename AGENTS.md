@@ -308,6 +308,9 @@ Para criar um novo:
   isso ao abrir o app, ao voltar para ele e 2 segundos depois de cada alteração.
 - Cada resposta da nuvem demora: peça tudo de uma vez, não em fila. As fotos são
   baixadas depois dos registros, e o `AppPhoto` mostra cada uma quando ela chega.
+- Uma vez por semana, depois de sincronizar, `SyncRepository.cleanPhotos` apaga da nuvem as
+  fotos que nenhum registro usa. As de menos de um dia ficam, porque o registro delas pode
+  ainda estar a caminho. Um registro novo com foto precisa entrar nessa conta.
 - Sem rede, ou se a nuvem falhar duas vezes seguidas, uma faixa fica no topo de todas
   as telas até sincronizar. Ao salvar na nuvem, aparece um selo rápido. Quem decide é
   o `SyncController`, pelo `SyncNoticeController`; a rede vem do `NetworkMonitor`.

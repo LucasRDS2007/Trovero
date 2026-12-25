@@ -74,6 +74,27 @@ class FakeCloudRepository implements CloudRepository {
     return photos['$userId/$fileName'];
   }
 
+  /// As que ainda não têm um dia na nuvem.
+  final Set<String> recentPhotos = {};
+
+  @override
+  Future<List<String>> photosBefore(String userId, DateTime before) async {
+    _checkConnection();
+    return [
+      for (final path in photos.keys)
+        if (path.startsWith('$userId/') && !recentPhotos.contains(path))
+          path.split('/').last,
+    ];
+  }
+
+  @override
+  Future<void> deletePhotos(String userId, List<String> fileNames) async {
+    _checkConnection();
+    for (final name in fileNames) {
+      photos.remove('$userId/$name');
+    }
+  }
+
   @override
   Future<void> deleteAccount(String userId) async {
     _checkConnection();

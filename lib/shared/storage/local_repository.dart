@@ -55,6 +55,9 @@ abstract class LocalRepository<T extends SyncRecord<T>> {
       if (_isNewer(record)) record.id: record.toMap(),
   });
 
+  /// Lê um registro sem gravar.
+  T read(Map<dynamic, dynamic> map) => _fromMap(map);
+
   T? _saved(String id) {
     final map = _box.get(id);
     return map == null ? null : _fromMap(map);

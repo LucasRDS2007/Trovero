@@ -78,6 +78,7 @@ class SyncController extends ChangeNotifier with WidgetsBindingObserver {
       _onSuccess(hadPending: hadPending);
       // Algo pode ter mudado durante o envio.
       if (pendingCount > 0) _schedule(_delay);
+      await _cleanPhotos();
     } catch (error) {
       // Quase sempre é falta de internet. Nada se perde: continua pendente.
       debugPrint('Sincronização adiada: $error');
@@ -85,6 +86,15 @@ class SyncController extends ChangeNotifier with WidgetsBindingObserver {
       _failures++;
       _schedule(_failures == 1 ? _firstRetryDelay : _retryDelay);
       _showProblem();
+    }
+  }
+
+  /// Se falhar, tenta na próxima vez: não atrapalha a pessoa em nada.
+  Future<void> _cleanPhotos() async {
+    try {
+      await _repository.cleanPhotos();
+    } catch (error) {
+      debugPrint('Limpeza das fotos adiada: $error');
     }
   }
 

@@ -73,6 +73,39 @@ class CloudRepository {
     }
   }
 
+  /// Fotos da conta que chegaram à nuvem antes de [before].
+  Future<List<String>> photosBefore(String userId, DateTime before) async {
+    final names = <String>[];
+    for (var offset = 0; ; offset += _pageSize) {
+      final files = await _client.storage
+          .from(_bucket)
+          .list(
+            path: userId,
+            searchOptions: SearchOptions(limit: _pageSize, offset: offset),
+          )
+          .timeout(_timeout);
+      for (final file in files) {
+        final createdAt = DateTime.tryParse(file.createdAt ?? '');
+        if (createdAt != null && createdAt.isBefore(before)) {
+          names.add(file.name);
+        }
+      }
+      if (files.length < _pageSize) return names;
+    }
+  }
+
+  Future<void> deletePhotos(String userId, List<String> fileNames) async {
+    for (var start = 0; start < fileNames.length; start += _pageSize) {
+      await _client.storage
+          .from(_bucket)
+          .remove([
+            for (final name in fileNames.skip(start).take(_pageSize))
+              '$userId/$name',
+          ])
+          .timeout(_timeout);
+    }
+  }
+
   /// Apaga para sempre a conta em uso, com tudo o que é dela na nuvem.
   Future<void> deleteAccount(String userId) async {
     // Primeiro as fotos: sem a conta, não daria mais para chegar até elas.

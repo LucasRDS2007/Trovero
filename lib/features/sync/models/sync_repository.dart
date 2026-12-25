@@ -42,6 +42,12 @@ class SyncRepository {
   /// pode ter aparecido depois. Repetir não muda nada.
   static const Duration _overlap = Duration(minutes: 1);
 
+  /// De quanto em quanto tempo a nuvem é limpa.
+  static const Duration _cleaningInterval = Duration(days: 7);
+
+  /// Uma foto recente pode ser de um registro que ainda está sendo enviado.
+  static const Duration _photoGrace = Duration(days: 1);
+
   late final Listenable changes = Listenable.merge([
     _categories.changes,
     _collections.changes,
@@ -107,6 +113,47 @@ class SyncRepository {
     await _eachPhoto(_collections, _collections.getAll(), download);
     await _eachPhoto(_items, _items.getAll(), download);
   }
+
+  /// Apaga da nuvem as fotos que nenhum registro usa mais, uma vez por semana. Chame
+  /// depois de [sync]. Na dúvida, a foto fica.
+  Future<void> cleanPhotos() async {
+    final userId = _auth.account?.id;
+    if (userId == null) return;
+    final now = DateTime.now();
+    final last = _account.photosCleanedAt;
+    if (last != null && now.difference(last) < _cleaningInterval) return;
+
+    // As fotos antes dos registros: uma que comece a ser usada agora aparece neles.
+    final photos = await _cloud.photosBefore(userId, now.subtract(_photoGrace));
+    if (photos.isNotEmpty) {
+      // O que a nuvem diz e o que está aqui: basta um dos dois usar.
+      final [collections, items] = await Future.wait([
+        _cloud.pull('collections'),
+        _cloud.pull('items'),
+      ]);
+      _checkAccount(userId);
+      final inUse = {
+        ..._photosIn(_collections, collections),
+        ..._photosIn(_items, items),
+      };
+      final unused = photos.where((name) => !inUse.contains(name)).toList();
+      if (unused.isNotEmpty) await _cloud.deletePhotos(userId, unused);
+      debugPrint('Fotos sem uso apagadas da nuvem: ${unused.length}');
+    }
+    _checkAccount(userId);
+    await _account.savePhotosCleaned(now);
+  }
+
+  Set<String> _photosIn<T extends SyncRecord<T>>(
+    LocalPhotoRepository<T> local,
+    List<Map<String, dynamic>> rows,
+  ) => {
+    for (final record in [
+      ...rows.map((row) => local.read(CloudRow.toRecord(row))),
+      ...local.getAll(),
+    ])
+      ?local.imageOf(record)?.fileName,
+  };
 
   Future<void> _push<T extends SyncRecord<T>>(
     String table,

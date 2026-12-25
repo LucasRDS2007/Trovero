@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/sync/models/sync_repository.dart';
+import 'package:trovero/shared/models/image_ref.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/storage/account_storage.dart';
 import 'package:trovero/shared/storage/image_storage.dart';
@@ -222,6 +224,44 @@ void main() {
     cloud.duringPush = () async => auth.account = null;
     await expectLater(sync.sync(), throwsStateError);
     expect(sync.pendingCount, 1);
+  });
+
+  test('A limpeza apaga da nuvem só as fotos sem uso', () async {
+    final photo = File('${folder.path}/galeria')..writeAsStringSync('foto');
+    ImageRef copy() =>
+        ImageStorage.instance.saveFromGallery((file: photo, crop: null));
+    String pathOf(ImageRef image) => 'marina/${image.fileName}';
+
+    final [replaced, current, cover] = [copy(), copy(), copy()];
+    final item = Item.create(
+      name: 'Duna',
+      categoryId: 'livros',
+      image: replaced,
+    );
+    await items.save(item);
+    await collections.save(
+      ItemCollection.create(name: 'Férias').withCover(cover),
+    );
+    await sync.sync();
+    await items.save(item.withImage(current));
+    await sync.sync();
+    // De um registro que outro aparelho ainda está enviando.
+    cloud.photos['marina/nova.jpg'] = Uint8List(1);
+    cloud.recentPhotos.add('marina/nova.jpg');
+
+    // Em outro aparelho, que nem tem os registros ainda.
+    await openDevice();
+    await sync.cleanPhotos();
+    expect(cloud.photos.keys, {
+      pathOf(current),
+      pathOf(cover),
+      'marina/nova.jpg',
+    });
+
+    // Só uma vez por semana.
+    cloud.photos['marina/solta.jpg'] = Uint8List(1);
+    await sync.cleanPhotos();
+    expect(cloud.photos, contains('marina/solta.jpg'));
   });
 
   testWidgets('A lista aparece sem esperar as fotos', (tester) async {

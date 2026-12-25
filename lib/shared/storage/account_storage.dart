@@ -7,6 +7,7 @@ class AccountStorage {
   static const String _ownerKey = 'ownerId';
   static const String _cursorKey = 'syncedAt';
   static const String _loadedKey = 'hasLoaded';
+  static const String _cleanedKey = 'photosCleanedAt';
 
   LocalStorage get _storage => LocalStorage.instance;
 
@@ -31,13 +32,27 @@ class AccountStorage {
     final cursors = _storage.settings.keys.where(
       (key) => '$key'.startsWith(_cursorKey),
     );
-    await _storage.settings.deleteAll([...cursors, _loadedKey, _ownerKey]);
+    await _storage.settings.deleteAll([
+      ...cursors,
+      _loadedKey,
+      _cleanedKey,
+      _ownerKey,
+    ]);
   }
 
   /// Os dados da conta já chegaram inteiros a este aparelho alguma vez.
   bool get hasLoaded => _storage.settings.get(_loadedKey) == true;
 
   Future<void> markLoaded() => _storage.settings.put(_loadedKey, true);
+
+  /// Última limpeza das fotos sem uso na nuvem, por este aparelho.
+  DateTime? get photosCleanedAt {
+    final saved = _storage.settings.get(_cleanedKey) as String?;
+    return saved == null ? null : DateTime.parse(saved);
+  }
+
+  Future<void> savePhotosCleaned(DateTime when) =>
+      _storage.settings.put(_cleanedKey, when.toIso8601String());
 
   /// Hora, no servidor, da última mudança baixada de [table].
   DateTime? cursorOf(String table) {
