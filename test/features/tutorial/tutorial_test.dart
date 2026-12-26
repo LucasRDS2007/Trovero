@@ -6,9 +6,12 @@ import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/items/models/item_status.dart';
+import 'package:trovero/features/items/views/widgets/item_status_area.dart';
 import 'package:trovero/features/items/views/widgets/item_status_button.dart';
+import 'package:trovero/features/items/views/widgets/item_status_wheel.dart';
 import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
+import 'package:trovero/shared/widgets/app_button.dart';
 import 'package:trovero/shared/widgets/app_invite_band.dart';
 
 import '../../signed_in_app.dart';
@@ -153,8 +156,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Toque em Filmes'), findsOne);
 
+    // Sair agora perderia o que ela já criou.
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+    await tap(tester, find.text('Cancelar'));
+    expect(find.text('Toque em Filmes'), findsOne);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tap(tester, find.widgetWithText(AppButton, 'Sair do tutorial'));
     expect(find.byType(TutorialPage), findsNothing);
+  });
+
+  testWidgets('Com o item em outra categoria, o guia leva até ele', (
+    tester,
+  ) async {
+    await open(tester);
+    await createCategory(tester);
+    await tap(tester, find.text('Filmes'));
+    await tap(tester, find.text('Novo item'));
+    await tester.enterText(find.byType(EditableText).first, 'Duna');
+    await tap(tester, find.text('Livros'));
+    await tap(tester, find.text('Salvar item'));
+
+    await tap(tester, find.text('Categorias'));
+    await tap(tester, find.text('Livros'));
+    expect(find.text('Toque na pedra'), findsOne);
+
+    Finder stoneOf(String name) => find.descendant(
+      of: find.ancestor(
+        of: find.text(name),
+        matching: find.byType(ItemStatusArea),
+      ),
+      matching: find.byType(ItemStatusButton),
+    );
+    // O item de exemplo, que vem antes na lista, não conta.
+    await tester.tap(stoneOf('O Pequeno Príncipe'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemStatusWheel), findsNothing);
+    await tap(tester, stoneOf('Duna'));
+    await tap(tester, find.text('Concluído'));
+    expect(find.text('Toque em Coleções'), findsOne);
   });
 }

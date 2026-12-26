@@ -4,6 +4,7 @@ import 'package:trovero/app_routes.dart';
 import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/features/home/views/widgets/home_tab_motion.dart';
 import 'package:trovero/features/tutorial/controllers/tutorial_controller.dart';
+import 'package:trovero/features/tutorial/views/widgets/tutorial_exit.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_guide.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_intro.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_sandbox.dart';
@@ -56,7 +57,7 @@ class _TrainingAppState extends State<_TrainingApp> {
   /// O voltar do celular vale para o treino; na primeira tela dele, sai.
   Future<void> _onBack() async {
     final wasHandled = await _navigator.currentState!.maybePop();
-    if (!wasHandled && mounted) Navigator.pop(context);
+    if (!wasHandled && mounted) await TutorialExit.leave(context);
   }
 
   Route<void> _routeFor(RouteSettings settings) => MaterialPageRoute(

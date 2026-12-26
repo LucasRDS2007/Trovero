@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category.dart';
+import 'package:trovero/features/categories/models/category_summary.dart';
 import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/categories/views/category_page.dart';
 import 'package:trovero/features/collections/controllers/collections_controller.dart';
@@ -72,6 +73,12 @@ class TutorialController extends ChangeNotifier {
   ItemCollection? get _collection =>
       _collections.summaries.lastOrNull?.collection;
 
+  /// O item que a pessoa criou primeiro, o que o tutorial acompanha.
+  String? get itemId => _item?.id;
+
+  /// Já há algo da pessoa a perder.
+  bool get hasCreated => _category != null;
+
   Iterable<Item> get _collected =>
       _items.items.where((item) => item.collectionIds.isNotEmpty);
 
@@ -89,7 +96,7 @@ class TutorialController extends ChangeNotifier {
 
   /// Id da faixa que a pessoa deve tocar.
   String? get bandId => switch (_step) {
-    TutorialStep.openCategory => _category?.id,
+    TutorialStep.openCategory || TutorialStep.openItemCategory => _category?.id,
     TutorialStep.openCollection => _collection?.id,
     _ => null,
   };
@@ -97,7 +104,8 @@ class TutorialController extends ChangeNotifier {
   /// Nome do que a pessoa deve tocar.
   String get name =>
       switch (_step) {
-        TutorialStep.openCategory => _category?.name,
+        TutorialStep.openCategory ||
+        TutorialStep.openItemCategory => _category?.name,
         TutorialStep.openCollection => _collection?.name,
         _ => null,
       } ??
@@ -145,11 +153,25 @@ class TutorialController extends ChangeNotifier {
     };
   }
 
+  String? get _openCategoryId =>
+      switch (_routes.routes.lastOrNull?.settings.arguments) {
+        CategorySummary(:final category) => category.id,
+        _ => null,
+      };
+
   TutorialStep _nextFrom(String page) {
     if (_category == null) return TutorialStep.createCategory;
-    if (_item == null || !_hasChosenStatus) {
-      if (page != CategoryPage.route) return TutorialStep.openCategory;
-      return _item == null ? TutorialStep.addItem : TutorialStep.chooseStatus;
+    if (_item == null) {
+      return page == CategoryPage.route
+          ? TutorialStep.addItem
+          : TutorialStep.openCategory;
+    }
+    if (!_hasChosenStatus) {
+      if (page == HomePage.route) return TutorialStep.openItemCategory;
+      // No formulário, a pessoa pode ter posto o item em outra categoria.
+      return _openCategoryId == _item!.categoryId
+          ? TutorialStep.chooseStatus
+          : TutorialStep.backToCategories;
     }
     if (missingItems <= 0) return TutorialStep.done;
     if (page == CollectionPage.route) {

@@ -7,6 +7,8 @@ enum TutorialStep {
   openCategory(1),
   addItem(1),
   fillItem(1),
+  backToCategories(1),
+  openItemCategory(1),
   chooseStatus(2),
   openCollections(3),
   createCollection(3),
@@ -30,7 +32,10 @@ enum TutorialStep {
   String actionIn(AppLocalizations l10n, String name) => switch (this) {
     createCategory || createCollection => l10n.tutorialTapBand,
     fillCategory => l10n.tutorialFillCategory,
-    openCategory || openCollection => l10n.tutorialTapName(name),
+    openCategory ||
+    openItemCategory ||
+    openCollection => l10n.tutorialTapName(name),
+    backToCategories => l10n.tutorialBackToCategories,
     addItem => l10n.tutorialAddItem,
     fillItem => l10n.tutorialFillItem,
     chooseStatus => l10n.tutorialChooseStatus,
@@ -49,6 +54,8 @@ enum TutorialStep {
     openCategory => l10n.tutorialOpenCategoryDetail,
     addItem => l10n.tutorialAddItemDetail,
     fillItem => l10n.tutorialFillItemDetail,
+    backToCategories => l10n.tutorialBackToCategoriesDetail,
+    openItemCategory => l10n.tutorialOpenItemCategoryDetail,
     chooseStatus => l10n.tutorialChooseStatusDetail,
     openCollections => l10n.tutorialOpenCollectionsDetail,
     createCollection => l10n.tutorialCreateCollectionDetail,

@@ -2152,6 +2152,42 @@ abstract class AppLocalizations {
   /// **'Escolha itens de categorias diferentes. Depois, confirme no botão de baixo.'**
   String get tutorialPickItemDetail;
 
+  /// No description provided for @tutorialBackToCategories.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em Categorias'**
+  String get tutorialBackToCategories;
+
+  /// No description provided for @tutorialBackToCategoriesDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você colocou o item em outra categoria. Vamos até ela.'**
+  String get tutorialBackToCategoriesDetail;
+
+  /// No description provided for @tutorialOpenItemCategoryDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'É nela que está o item que você criou.'**
+  String get tutorialOpenItemCategoryDetail;
+
+  /// No description provided for @tutorialLeaveTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair do tutorial?'**
+  String get tutorialLeaveTitle;
+
+  /// No description provided for @tutorialLeaveMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que você criou aqui não será guardado. Você pode refazer o tutorial pelo Perfil.'**
+  String get tutorialLeaveMessage;
+
+  /// No description provided for @tutorialLeave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair do tutorial'**
+  String get tutorialLeave;
+
   /// No description provided for @tutorialDone.
   ///
   /// In pt, this message translates to:

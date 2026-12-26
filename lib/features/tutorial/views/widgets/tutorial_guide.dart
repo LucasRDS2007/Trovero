@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:trovero/features/tutorial/controllers/tutorial_controller.dart';
 import 'package:trovero/features/tutorial/models/training_records.dart';
 import 'package:trovero/features/tutorial/models/tutorial_step.dart';
+import 'package:trovero/features/tutorial/views/widgets/tutorial_exit.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_progress.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
@@ -71,7 +72,7 @@ class TutorialGuide extends StatelessWidget {
                   maintainAnimation: true,
                   maintainState: true,
                   child: TextButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => TutorialExit.leave(context),
                     style: TextButton.styleFrom(foregroundColor: colors.ink),
                     child: Text(context.l10n.tutorialSkip),
                   ),
@@ -138,7 +139,13 @@ class TutorialGuide extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSizes.xs,
             children: [
-              Text(action, style: actionStyle),
+              Text(
+                action,
+                style: actionStyle,
+                // O nome que a pessoa deu pode ser comprido.
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               if (!isTyping) Text(detail, style: detailStyle),
             ],
           ),

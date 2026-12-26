@@ -1312,6 +1312,27 @@ class AppLocalizationsPt extends AppLocalizations {
       'Escolha itens de categorias diferentes. Depois, confirme no botão de baixo.';
 
   @override
+  String get tutorialBackToCategories => 'Toque em Categorias';
+
+  @override
+  String get tutorialBackToCategoriesDetail =>
+      'Você colocou o item em outra categoria. Vamos até ela.';
+
+  @override
+  String get tutorialOpenItemCategoryDetail =>
+      'É nela que está o item que você criou.';
+
+  @override
+  String get tutorialLeaveTitle => 'Sair do tutorial?';
+
+  @override
+  String get tutorialLeaveMessage =>
+      'O que você criou aqui não será guardado. Você pode refazer o tutorial pelo Perfil.';
+
+  @override
+  String get tutorialLeave => 'Sair do tutorial';
+
+  @override
   String get tutorialDone => 'Pronto!';
 
   @override

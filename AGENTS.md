@@ -50,7 +50,10 @@ passo, e só o alvo dele fica aceso (`TutorialSpotlight`). Não crie telas de im
   tudo na conta ou descartar (`TrainingRecords`); quem pula descarta. O que o treino não
   troca por uma versão de treino vale para a conta de verdade; por isso o Perfil fica travado.
 - O passo é descoberto pelo que já foi criado e pela tela aberta (`TutorialController`). Mudou
-  o fluxo de uma dessas telas, confira o tutorial.
+  o fluxo de uma dessas telas, confira o tutorial. Todo passo que trava a tela precisa ter um
+  alvo alcançável, em qualquer ordem: se o item vai para outra categoria, o guia leva até ela.
+  O toque só passa se cair mesmo no alvo.
+- Sair antes do fim pede confirmação se a pessoa já criou algo (`TutorialExit`).
 - Abre sozinho uma vez, com a conta vazia, e de novo pelo Perfil. Atalhos e funções extras não
   entram nele: ficam em Como usar o Trovero (`HowToUsePage`), no Perfil, uma lista para
   consultar. Cada recurso (`AppTip`) tem o passo a passo e um exemplo; os gestos dão para treinar
