@@ -41,6 +41,11 @@ void main() {
           const MethodChannel('plugins.flutter.io/image_picker'),
           (call) async => picked?.path,
         );
+    TestWidgetsFlutterBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('com.trovero.app/photos'),
+          (call) async => call.arguments,
+        );
   });
   tearDown(() async {
     await Hive.close();

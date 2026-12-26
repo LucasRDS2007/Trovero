@@ -130,8 +130,7 @@ Regras dos itens:
   conta, o conteúdo espera a pessoa entrar. A atividade do Android é `singleTask`, e
   quem recebe o compartilhar é a `ShareActivity`, que só repassa: alguns apps, como a
   Netflix, abririam uma segunda cópia do Trovero, e duas estragariam os dados.
-- Uma imagem compartilhada vira a foto do item novo. O `SharedImage`, no Android, a reduz ao
-  mesmo tamanho das fotos da galeria (`PhotoPicker`); mude os dois juntos.
+- Uma imagem compartilhada vira a foto do item novo, reduzida como as da galeria.
 - Com um link compartilhado, o `LinkPreviewRepository` busca o título e a imagem que a
   página publica (`og:title` e `og:image`) e completa o item, sem mexer no que a
   pessoa já mudou. Nem todo site deixa; aí, ou se o título não tiver nada a ver com o
@@ -301,8 +300,9 @@ Para criar um novo:
 - Preferências do aparelho (como o tema) ficam no `SettingsRepository`.
 - Fotos: arquivos na pasta do app, pelo `ImageStorage`; o registro guarda só o
   `ImageRef`. A foto fica inteira, e o recorte (`PhotoCrop`) é salvo à parte, para
-  poder ser refeito. Ela é reduzida e comprimida ao ser escolhida (`PhotoPicker`), para
-  economizar a nuvem. O `LocalPhotoRepository` apaga a foto trocada, removida ou de item
+  poder ser refeito. Da galeria ou de outro app, ela é reduzida no
+  Android (`ReducedPhoto`), para economizar a nuvem, e perde o que a câmera grava junto,
+  como a data e o local. O `LocalPhotoRepository` apaga a foto trocada, removida ou de item
   excluído, em itens e coleções.
 - Dados de exemplo (mocks) usam os mesmos modelos e repositórios do app real.
 - Registros estendem `SyncRecord` e repositórios estendem `LocalRepository`, que

@@ -6,6 +6,7 @@ import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import kotlin.concurrent.thread
 
 /** Recebe o que outros apps compartilham e guarda até o Dart buscar (ver `ShareRepository`). */
@@ -31,6 +32,21 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.trovero.app/photos")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "reduce") reduce(call.arguments as String, result) else result.notImplemented()
+            }
+    }
+
+    /** Reduz a foto escolhida na galeria (ver `PhotoReducer`). */
+    private fun reduce(path: String, result: MethodChannel.Result) {
+        thread {
+            val reduced = runCatching { ReducedPhoto.copy(this, Uri.fromFile(File(path))) }.getOrNull()
+            runOnUiThread {
+                if (reduced == null) result.error("image", "Não deu para abrir a imagem", null)
+                else result.success(reduced)
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -45,7 +61,7 @@ class MainActivity : FlutterActivity() {
         sharedImage = null
         if (image == null) return result.success(content)
         thread {
-            val path = runCatching { SharedImage.copy(this, image) }.getOrNull()
+            val path = runCatching { ReducedPhoto.copy(this, image) }.getOrNull()
             runOnUiThread {
                 if (path == null) result.error("image", "Não deu para abrir a imagem", null)
                 else result.success(content.orEmpty() + ("image" to path))

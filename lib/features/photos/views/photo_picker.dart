@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:trovero/features/photos/models/photo_reducer.dart';
 import 'package:trovero/features/photos/views/photo_crop_page.dart';
 import 'package:trovero/shared/models/photo.dart';
 import 'package:trovero/shared/theme/category_color.dart';
@@ -16,11 +17,6 @@ enum _PhotoAction { adjust, replace, remove }
 /// Escolhe uma foto da galeria e abre o ajuste. Se já houver uma, pergunta antes
 /// o que fazer com ela.
 abstract final class PhotoPicker {
-  /// Lado máximo, em pixels, e qualidade (de 0 a 100): nítido na tela do celular e
-  /// leve para guardar na nuvem.
-  static const double _maxSide = 1280;
-  static const int _quality = 80;
-
   /// Chama [onChanged] com a foto ajustada, ou com `null` para remover. Não
   /// chama se a pessoa desistir. [name] e [color] aparecem na prévia.
   static Future<void> show(
@@ -72,12 +68,10 @@ abstract final class PhotoPicker {
   static Future<Photo?> _pickFromGallery() async {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
-      maxWidth: _maxSide,
-      maxHeight: _maxSide,
-      imageQuality: _quality,
       requestFullMetadata: false,
     );
-    return picked == null ? null : (file: File(picked.path), crop: null);
+    if (picked == null) return null;
+    return (file: await PhotoReducer.reduce(File(picked.path)), crop: null);
   }
 
   /// Largura dividida pela altura, já com a rotação da câmera aplicada.

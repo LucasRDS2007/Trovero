@@ -15,10 +15,12 @@ import java.io.IOException
 import java.util.UUID
 
 /**
- * Copia uma imagem compartilhada para um arquivo temporário do app, já de pé e no mesmo tamanho das
- * fotos escolhidas na galeria (ver `PhotoPicker`).
+ * Copia uma imagem, da galeria ou de outro app, para um arquivo temporário: já de pé, nítida na tela
+ * do celular e leve para guardar na nuvem. A cópia não leva o que a câmera grava junto, como a data,
+ * o aparelho e o local.
  */
-object SharedImage {
+object ReducedPhoto {
+    /** Lado máximo, em pixels, e qualidade, de 0 a 100. */
     private const val MAX_SIDE = 1280
     private const val QUALITY = 80
 
