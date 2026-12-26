@@ -54,7 +54,7 @@ passo, e só o alvo dele fica aceso (`TutorialSpotlight`). Não crie telas de im
   alvo alcançável, em qualquer ordem: se o item vai para outra categoria, o guia leva até ela.
   O toque só passa se cair mesmo no alvo.
 - Sair antes do fim pede confirmação se a pessoa já criou algo (`TutorialExit`).
-- Abre sozinho uma vez, com a conta vazia, e de novo pelo Perfil. Atalhos e funções extras não
+- Abre sozinho com a conta vazia, até a pessoa terminar ou pular (`TutorialLauncher`), e de novo pelo Perfil. Atalhos e funções extras não
   entram nele: ficam em Como usar o Trovero (`HowToUsePage`), no Perfil, uma lista para
   consultar. Cada recurso (`AppTip`) tem o passo a passo e um exemplo; os gestos dão para treinar
   ali, com itens que não são da conta. Recurso novo que ninguém adivinha entra nela.
@@ -293,6 +293,8 @@ Para criar um novo:
   (`wakelock_plus`); no app publicado, sim.
 
 ### Dados e offline
+- O backup do Android fica desligado: ao reinstalar, ele traria dados velhos, e quem guarda
+  tudo é a conta.
 - Tudo é gravado primeiro no celular, com Hive CE. Não use SQLite nem Drift.
 - Views e controllers nunca acessam o Hive direto: a view fala com o controller,
   e o controller com o repositório.

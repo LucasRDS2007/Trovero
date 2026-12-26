@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/features/auth/models/auth_rules.dart';
 import 'package:trovero/features/auth/views/login_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
@@ -132,9 +133,15 @@ void main() {
     expect(find.byType(HomePage), findsOneWidget);
   });
 
-  testWidgets('Entra com o Google, sem preencher nada', (tester) async {
+  testWidgets('Entra com o Google e, com a conta vazia, vê o tutorial', (
+    tester,
+  ) async {
+    await SettingsRepository().clearAccountSettings();
     await openApp(tester);
     await tapVisible(tester, find.text('Continuar com Google'));
+    expect(find.byType(TutorialPage), findsOneWidget);
+    await tester.tap(find.text('Pular'));
+    await tester.pumpAndSettle();
     expect(find.byType(HomePage), findsOneWidget);
   });
 

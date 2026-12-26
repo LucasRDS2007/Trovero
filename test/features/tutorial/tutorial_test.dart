@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
+import 'package:trovero/features/categories/views/category_form_page.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/collections/models/collection_repository.dart';
@@ -14,6 +18,7 @@ import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
 import 'package:trovero/shared/widgets/app_invite_band.dart';
 
+import '../../fake_cloud_repository.dart';
 import '../../signed_in_app.dart';
 
 void main() {
@@ -132,6 +137,29 @@ void main() {
 
     await open(tester);
     expect(find.byType(TutorialPage), findsNothing);
+  });
+
+  testWidgets('Com internet lenta, quem abre outra tela antes ainda vê', (
+    tester,
+  ) async {
+    final answer = Completer<void>();
+    final cloud = FakeCloudRepository()..beforePull = () => answer.future;
+    await tester.pumpWidget(signedInApp(null, cloud, null, null, true));
+    await tester.pump(const Duration(seconds: 1));
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    unawaited(navigator.pushNamed(CategoryFormPage.route));
+    await tester.pump(const Duration(seconds: 1));
+    answer.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(TutorialPage), findsNothing);
+
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(TutorialPage), findsOneWidget);
+    // Se o app for fechado aqui, o tutorial volta na próxima vez.
+    expect(SettingsRepository().hasSeenTutorial, isFalse);
   });
 
   testWidgets('Quem já tem algo salvo não vê', (tester) async {

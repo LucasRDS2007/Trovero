@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
-import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/auth/controllers/confirm_email_controller.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
@@ -107,11 +106,7 @@ class AppRoutes {
         child: ShareReceiver(child: TutorialLauncher(child: HomePage())),
       ),
     ),
-    TutorialPage.route: (context) {
-      // Ao abrir, e não no fim: quem pula também não quer ver de novo.
-      context.read<SettingsRepository>().saveTutorialSeen();
-      return const TutorialPage();
-    },
+    TutorialPage.route: (_) => const TutorialPage(),
     HowToUsePage.route: (_) => const HowToUsePage(),
     TipPage.route: (context) =>
         TipPage(tip: ModalRoute.of(context)!.settings.arguments as AppTip),
