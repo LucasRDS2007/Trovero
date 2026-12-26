@@ -183,7 +183,13 @@ void main() {
           await visit(CategoryFormPage.route);
           await visit(CollectionFormPage.route);
           await visit(SearchPage.route);
-          await visit(TutorialPage.route);
+          navigator.pushNamed(TutorialPage.route);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(l10n.introStart));
+          await tester.pumpAndSettle();
+          expect(find.text(l10n.tutorialTapHere), findsOne);
+          navigator.pop();
+          await tester.pumpAndSettle();
           await visit(HowToUsePage.route);
           for (final tip in AppTip.values) {
             await visit(TipPage.route, arguments: tip);

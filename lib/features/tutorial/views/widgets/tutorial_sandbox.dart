@@ -11,6 +11,7 @@ import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
 import 'package:trovero/features/tutorial/controllers/tutorial_controller.dart';
 import 'package:trovero/features/tutorial/models/training_records.dart';
+import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/storage/local_storage.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 
@@ -48,12 +49,12 @@ class _TutorialSandboxState extends State<TutorialSandbox> {
       future: _loading,
       builder: (context, loading) =>
           loading.connectionState == ConnectionState.done
-          ? _providers()
+          ? _providers(context.l10n)
           : const SizedBox.shrink(),
     );
   }
 
-  Widget _providers() => MultiProvider(
+  Widget _providers(AppLocalizations l10n) => MultiProvider(
     providers: [
       Provider.value(value: _records),
       Provider(create: (_) => CategoryRepository(_storage)),
@@ -64,7 +65,12 @@ class _TutorialSandboxState extends State<TutorialSandbox> {
         create: (_) => _TrainingHomeController(),
       ),
       ChangeNotifierProvider(
-        create: (context) => ItemsController(context.read(), context.read()),
+        create: (context) => ItemsController(
+          context.read(),
+          context.read(),
+          // A avaliação não faz parte do básico, e interromperia o treino.
+          asksReview: false,
+        ),
       ),
       ChangeNotifierProvider(
         create: (context) =>
@@ -80,6 +86,8 @@ class _TutorialSandboxState extends State<TutorialSandbox> {
           context.read(),
           context.read(),
           context.read(),
+          _records,
+          l10n,
         ),
       ),
     ],

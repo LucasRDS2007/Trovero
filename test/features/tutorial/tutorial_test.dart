@@ -28,6 +28,7 @@ void main() {
   }
 
   Future<void> createCategory(WidgetTester tester) async {
+    await tap(tester, find.text('Vamos treinar'));
     await tap(tester, find.byType(AppInviteBand));
     await tester.enterText(find.byType(EditableText).first, 'Filmes');
     await tap(tester, find.text('Criar categoria'));
@@ -44,7 +45,9 @@ void main() {
         await tester.tap(find.text('Perfil').last, warnIfMissed: false);
         await tester.tap(find.byTooltip('Nova categoria'), warnIfMissed: false);
         await tester.pumpAndSettle();
-        expect(find.text('Toque em Filmes para abrir a categoria.'), findsOne);
+        expect(find.text('Toque em Filmes'), findsOne);
+        expect(find.text('Livros'), findsOne);
+        expect(find.text('Lugares'), findsOne);
 
         await tap(tester, find.text('Filmes'));
         await tap(tester, find.text('Novo item'));
@@ -53,10 +56,8 @@ void main() {
 
         await tap(tester, find.byType(ItemStatusButton));
         await tap(tester, find.text('Concluído'));
-        expect(find.text('Como foi?'), findsOne);
-        expect(find.textContaining('você pode contar como foi'), findsOne);
-        await tester.binding.handlePopRoute();
-        await tester.pumpAndSettle();
+        // A avaliação confundiria quem ainda está aprendendo.
+        expect(find.text('Como foi?'), findsNothing);
 
         await tap(tester, find.text('Coleções'));
         await tap(tester, find.byType(AppInviteBand));
@@ -66,6 +67,13 @@ void main() {
         await tap(tester, find.text('Adicionar itens'));
         await tap(tester, find.text('Duna'));
         await tap(tester, find.text('Adicionar 1 item'));
+
+        // Com um item só, a coleção não mostra para que serve.
+        expect(find.textContaining('Falta mais um'), findsOne);
+        await tap(tester, find.text('Adicionar itens'));
+        await tap(tester, find.text('Dom Casmurro'));
+        await tap(tester, find.text('Adicionar 1 item'));
+        expect(find.text('Pronto!'), findsOne);
 
         // Nada chega à conta até a pessoa decidir.
         expect(CategoryRepository().isEmpty, isTrue);
@@ -83,6 +91,7 @@ void main() {
           expect(CollectionRepository().isEmpty, isTrue);
           return;
         }
+        // Os exemplos não vão junto.
         final item = ItemRepository().getAll().single;
         expect(item.name, 'Duna');
         expect(item.status, ItemStatus.done);
@@ -138,11 +147,11 @@ void main() {
     await tap(tester, find.text('Filmes'));
     // O leitor de tela também alcança o guia.
     expect(find.semantics.byLabel('Pular'), findsOne);
-    expect(find.textContaining('Toque em Novo item para guardar'), findsOne);
+    expect(find.text('Toque em Novo item'), findsOne);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Toque em Filmes para abrir a categoria.'), findsOne);
+    expect(find.text('Toque em Filmes'), findsOne);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

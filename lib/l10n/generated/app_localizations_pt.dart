@@ -1185,63 +1185,156 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get tutorialCreateCategory =>
-      'Vamos treinar? No fim, você decide se guarda o que criou. Toque na faixa para criar uma categoria.';
+  String get introTitle => 'Como o Trovero funciona';
 
   @override
-  String get tutorialFillCategory =>
-      'Dê um nome, como Filmes, e escolha o ícone e a cor. Depois, toque em Criar categoria.';
+  String get introSummary =>
+      'É um lugar para organizar tudo o que você quer ver, ler, jogar, visitar ou experimentar.';
 
   @override
-  String tutorialOpenCategory(String name) {
-    return 'Toque em $name para abrir a categoria.';
+  String get introCategories => 'Categorias';
+
+  @override
+  String get introCategoriesText =>
+      'São os assuntos. Você cria os seus, como Filmes, Livros ou Lugares.';
+
+  @override
+  String get introItems => 'Itens';
+
+  @override
+  String get introItemsText =>
+      'Ficam dentro das categorias. Em Filmes, cada filme é um item.';
+
+  @override
+  String get introStatus => 'Status';
+
+  @override
+  String get introStatusText =>
+      'Mostra em que ponto o item está. O Perfil conta quantos você já concluiu.';
+
+  @override
+  String get introCollections => 'Coleções';
+
+  @override
+  String get introCollectionsText =>
+      'Juntam itens de categorias diferentes, como um livro e um lugar para as Férias.';
+
+  @override
+  String get introStart => 'Vamos treinar';
+
+  @override
+  String get tutorialTapHere => 'Toque aqui';
+
+  @override
+  String get tutorialTapBand => 'Toque na faixa acesa';
+
+  @override
+  String tutorialTapName(String name) {
+    return 'Toque em $name';
   }
 
   @override
-  String get tutorialAddItem =>
-      'Aqui ficam os itens desta categoria. Toque em Novo item para guardar o primeiro.';
+  String get tutorialCreateCategoryDetail =>
+      'Vamos criar sua primeira categoria. No fim, você decide se guarda o que fez.';
 
   @override
-  String get tutorialFillItem =>
-      'Escreva o nome de algo que você quer curtir. O resto é opcional. Depois, toque em Salvar item.';
+  String get tutorialFillCategory => 'Escreva o nome da categoria';
 
   @override
-  String get tutorialChooseStatus =>
-      'A pedra mostra o status do item. Toque nela e escolha outro.';
+  String get tutorialFillCategoryDetail =>
+      'Por exemplo, Filmes. Escolha também o ícone e a cor e toque em Criar categoria.';
 
   @override
-  String get tutorialReview =>
-      'Ao concluir algo, você pode contar como foi. Preencha o que quiser e salve, ou só feche.';
+  String get tutorialOpenCategoryDetail =>
+      'Sua categoria está pronta! As outras são só exemplos, para você ver como fica.';
 
   @override
-  String get tutorialOpenCollections =>
-      'Agora, as coleções: elas juntam itens de categorias diferentes. Toque em Coleções, na barra de baixo.';
+  String get tutorialAddItem => 'Toque em Novo item';
 
   @override
-  String get tutorialCreateCollection =>
-      'Toque na faixa para criar uma coleção.';
+  String get tutorialAddItemDetail =>
+      'É aqui dentro que ficam as coisas que você quer curtir.';
 
   @override
-  String get tutorialFillCollection =>
-      'Dê um nome, como Férias, e toque em Criar coleção.';
+  String get tutorialFillItem => 'Escreva o nome do item';
 
   @override
-  String tutorialOpenCollection(String name) {
-    return 'Toque em $name para abrir a coleção.';
-  }
+  String get tutorialFillItemDetail =>
+      'Algo que você quer curtir. O resto é opcional. Depois, toque em Salvar item.';
 
   @override
-  String get tutorialAddToCollection =>
-      'Toque em Adicionar itens para escolher o que entra nela.';
+  String get tutorialChooseStatus => 'Toque na pedra';
 
   @override
-  String tutorialPickItem(String name) {
-    return 'Toque em $name para marcar e confirme no botão de baixo.';
-  }
+  String get tutorialChooseStatusDetail =>
+      'Ela mostra o status do item: na lista, curtindo ou concluído. Escolha outro.';
 
   @override
-  String get tutorialDone =>
-      'Pronto! O item está na coleção e continua na categoria dele. Quer guardar na sua conta o que você criou?';
+  String get tutorialOpenCollections => 'Toque em Coleções';
+
+  @override
+  String get tutorialOpenCollectionsDetail =>
+      'Fica na barra de baixo. As coleções juntam itens de categorias diferentes.';
+
+  @override
+  String get tutorialCreateCollectionDetail => 'Vamos criar uma coleção.';
+
+  @override
+  String get tutorialFillCollection => 'Escreva o nome da coleção';
+
+  @override
+  String get tutorialFillCollectionDetail =>
+      'Por exemplo, Férias. Depois, toque em Criar coleção.';
+
+  @override
+  String get tutorialOpenCollectionDetail =>
+      'A coleção ainda está vazia. Vamos colocar itens nela.';
+
+  @override
+  String get tutorialAddToCollection => 'Toque em Adicionar itens';
+
+  @override
+  String get tutorialAddToCollectionDetail =>
+      'Uma coleção pode ter itens de qualquer categoria.';
+
+  @override
+  String get tutorialAddAnotherDetail =>
+      'Falta mais um, de outra categoria, para você ver os dois juntos.';
+
+  @override
+  String get tutorialPickItem => 'Marque dois itens';
+
+  @override
+  String get tutorialPickAnother => 'Marque mais um item';
+
+  @override
+  String get tutorialPickItemDetail =>
+      'Escolha itens de categorias diferentes. Depois, confirme no botão de baixo.';
+
+  @override
+  String get tutorialDone => 'Pronto!';
+
+  @override
+  String get tutorialDoneDetail =>
+      'Os itens estão juntos na coleção e continuam nas categorias deles. Quer guardar na sua conta o que você criou? Os exemplos não vão junto.';
+
+  @override
+  String get tutorialExampleBooks => 'Livros';
+
+  @override
+  String get tutorialExampleBooksItems => 'O Pequeno Príncipe\nDom Casmurro';
+
+  @override
+  String get tutorialExamplePlaces => 'Lugares';
+
+  @override
+  String get tutorialExamplePlacesItems => 'Fernando de Noronha\nLisboa';
+
+  @override
+  String get tutorialExampleGames => 'Jogos';
+
+  @override
+  String get tutorialExampleGamesItems => 'Minecraft\nXadrez';
 
   @override
   String get preferences => 'Preferências';

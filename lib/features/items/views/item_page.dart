@@ -44,7 +44,9 @@ class ItemPage extends StatelessWidget {
     final showHint = await items.setStatusFromDetails(item, status);
     if (!context.mounted) return;
 
-    if (status == ItemStatus.done && item.status != status) {
+    if (items.asksReview &&
+        status == ItemStatus.done &&
+        item.status != status) {
       await ItemReviewSheet.show(context, items.byId(item.id) ?? item);
     }
     if (showHint && context.mounted) {

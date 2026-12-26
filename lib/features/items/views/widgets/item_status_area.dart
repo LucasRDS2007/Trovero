@@ -17,7 +17,6 @@ class ItemStatusArea extends StatefulWidget {
     required this.item,
     required this.child,
     this.statusNames,
-    this.asksReview = true,
   });
 
   final Item item;
@@ -25,9 +24,6 @@ class ItemStatusArea extends StatefulWidget {
 
   /// Nomes dos status na categoria (ver `ItemStatus.nameIn`).
   final List<String>? statusNames;
-
-  /// Ao concluir, abre o painel "Como foi?".
-  final bool asksReview;
 
   /// A área em volta de [context], ou `null` em listas que não mudam o status.
   static ItemStatusAreaState? maybeOf(BuildContext context) =>
@@ -85,10 +81,10 @@ class ItemStatusAreaState extends State<ItemStatusArea> {
     final navigator = Navigator.of(context);
     await items.setStatusFromList(item, status);
 
-    if (!widget.asksReview) return;
     final isNowDone = status == ItemStatus.done && item.status != status;
     final saved = items.byId(item.id);
-    if (!isNowDone || saved == null || !navigator.mounted) return;
+    if (!isNowDone || !items.asksReview) return;
+    if (saved == null || !navigator.mounted) return;
     await ItemReviewSheet.show(navigator.context, saved);
   }
 

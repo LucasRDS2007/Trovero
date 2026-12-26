@@ -16,7 +16,9 @@ import 'package:trovero/features/items/controllers/items_controller.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
+import 'package:trovero/features/tutorial/models/training_records.dart';
 import 'package:trovero/features/tutorial/models/tutorial_step.dart';
+import 'package:trovero/l10n/l10n.dart';
 
 /// Descobre o próximo passo pelo que já foi criado e pela tela aberta. Assim, quem
 /// volta ou se adianta nunca fica perdido.
@@ -26,6 +28,8 @@ class TutorialController extends ChangeNotifier {
     this._items,
     this._collections,
     this._home,
+    this._records,
+    this._l10n,
   ) {
     _app.addListener(_update);
     _routes = _RouteObserver(() => scheduleMicrotask(_update));
@@ -35,6 +39,8 @@ class TutorialController extends ChangeNotifier {
   final ItemsController _items;
   final CollectionsController _collections;
   final HomeController _home;
+  final TrainingRecords _records;
+  final AppLocalizations _l10n;
   late final Listenable _app = Listenable.merge([
     _categories,
     _items,
@@ -53,13 +59,29 @@ class TutorialController extends ChangeNotifier {
   bool _hasChosenStatus = false;
   bool _isDisposed = false;
 
-  // As listas começam pelo mais recente; o tutorial segue o primeiro criado.
+  // As listas começam pelo mais recente; o tutorial segue o primeiro criado pela
+  // pessoa, sem contar os exemplos.
   Category? get _category => _item == null
-      ? _categories.summaries.lastOrNull?.category
+      ? _categories.summaries
+            .map((summary) => summary.category)
+            .where((category) => !_records.isExample(category))
+            .lastOrNull
       : _categories.byId(_item!.categoryId)?.category;
-  Item? get _item => _items.items.lastOrNull;
+  Item? get _item =>
+      _items.items.where((item) => !_records.isExample(item)).lastOrNull;
   ItemCollection? get _collection =>
       _collections.summaries.lastOrNull?.collection;
+
+  Iterable<Item> get _collected =>
+      _items.items.where((item) => item.collectionIds.isNotEmpty);
+
+  /// Categorias que já têm itens na coleção.
+  Iterable<String?> get collectedCategoryIds =>
+      _collected.map((item) => item.categoryId);
+
+  /// Quantos itens faltam na coleção. Com um só, ela não mostra para que serve.
+  int get missingItems => _collectionSize - _collected.length;
+  static const int _collectionSize = 2;
 
   /// Tela de cima, ou `null` com um painel aberto sobre ela.
   Route<dynamic>? get openRoute =>
@@ -77,7 +99,6 @@ class TutorialController extends ChangeNotifier {
       switch (_step) {
         TutorialStep.openCategory => _category?.name,
         TutorialStep.openCollection => _collection?.name,
-        TutorialStep.pickItem => _item?.name,
         _ => null,
       } ??
       '';
@@ -87,6 +108,7 @@ class TutorialController extends ChangeNotifier {
     final status = _item?.status;
     _firstStatus ??= status;
     _hasChosenStatus |= status != _firstStatus;
+    _addExamples();
 
     final step = _findStep();
     if (step != _step) _step = step;
@@ -94,21 +116,27 @@ class TutorialController extends ChangeNotifier {
     notifyListeners();
   }
 
-  TutorialStep _findStep() {
-    if (_routes.routes.lastOrNull is PopupRoute) {
-      final isReview =
-          _hasChosenStatus &&
-          _item?.status == ItemStatus.done &&
-          _collection == null;
-      return isReview ? TutorialStep.review : _step;
+  /// Assim que a primeira categoria aparece na tela inicial, para a lista não ficar
+  /// só com ela.
+  void _addExamples() {
+    final category = _category;
+    if (category == null ||
+        _routes.routes.lastOrNull?.settings.name != HomePage.route) {
+      return;
     }
+    unawaited(_records.addExamples(_l10n, category));
+  }
+
+  TutorialStep _findStep() {
+    if (_routes.routes.lastOrNull is PopupRoute) return _step;
 
     final page = _routes.routes.lastOrNull?.settings.name;
     return switch (page) {
       CategoryFormPage.route => TutorialStep.fillCategory,
       ItemFormPage.route => TutorialStep.fillItem,
       CollectionFormPage.route => TutorialStep.fillCollection,
-      AddItemsPage.route => TutorialStep.pickItem,
+      AddItemsPage.route =>
+        _collected.isEmpty ? TutorialStep.pickItem : TutorialStep.pickAnother,
       HomePage.route ||
       CategoryPage.route ||
       CollectionPage.route => _nextFrom(page!),
@@ -123,10 +151,12 @@ class TutorialController extends ChangeNotifier {
       if (page != CategoryPage.route) return TutorialStep.openCategory;
       return _item == null ? TutorialStep.addItem : TutorialStep.chooseStatus;
     }
-    if (_items.items.any((item) => item.collectionIds.isNotEmpty)) {
-      return TutorialStep.done;
+    if (missingItems <= 0) return TutorialStep.done;
+    if (page == CollectionPage.route) {
+      return _collected.isEmpty
+          ? TutorialStep.addToCollection
+          : TutorialStep.addAnother;
     }
-    if (page == CollectionPage.route) return TutorialStep.addToCollection;
     if (page != HomePage.route || _home.tab != HomeTab.collections) {
       return TutorialStep.openCollections;
     }

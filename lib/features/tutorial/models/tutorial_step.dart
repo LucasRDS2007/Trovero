@@ -8,13 +8,14 @@ enum TutorialStep {
   addItem(1),
   fillItem(1),
   chooseStatus(2),
-  review(2),
   openCollections(3),
   createCollection(3),
   fillCollection(3),
   openCollection(3),
   addToCollection(3),
   pickItem(3),
+  addAnother(3),
+  pickAnother(3),
   done(3);
 
   const TutorialStep(this.chapter);
@@ -24,21 +25,38 @@ enum TutorialStep {
 
   static const int chapterCount = 4;
 
-  /// A instrução. [name] é o do registro que a pessoa criou e deve tocar.
-  String messageIn(AppLocalizations l10n, String name) => switch (this) {
-    createCategory => l10n.tutorialCreateCategory,
+  /// O que fazer, em poucas palavras: muita gente só lê isto. [name] é o do registro
+  /// que a pessoa criou e deve tocar.
+  String actionIn(AppLocalizations l10n, String name) => switch (this) {
+    createCategory || createCollection => l10n.tutorialTapBand,
     fillCategory => l10n.tutorialFillCategory,
-    openCategory => l10n.tutorialOpenCategory(name),
+    openCategory || openCollection => l10n.tutorialTapName(name),
     addItem => l10n.tutorialAddItem,
     fillItem => l10n.tutorialFillItem,
     chooseStatus => l10n.tutorialChooseStatus,
-    review => l10n.tutorialReview,
     openCollections => l10n.tutorialOpenCollections,
-    createCollection => l10n.tutorialCreateCollection,
     fillCollection => l10n.tutorialFillCollection,
-    openCollection => l10n.tutorialOpenCollection(name),
-    addToCollection => l10n.tutorialAddToCollection,
-    pickItem => l10n.tutorialPickItem(name),
+    addToCollection || addAnother => l10n.tutorialAddToCollection,
+    pickItem => l10n.tutorialPickItem,
+    pickAnother => l10n.tutorialPickAnother,
     done => l10n.tutorialDone,
+  };
+
+  /// A explicação que acompanha a ação.
+  String detailIn(AppLocalizations l10n) => switch (this) {
+    createCategory => l10n.tutorialCreateCategoryDetail,
+    fillCategory => l10n.tutorialFillCategoryDetail,
+    openCategory => l10n.tutorialOpenCategoryDetail,
+    addItem => l10n.tutorialAddItemDetail,
+    fillItem => l10n.tutorialFillItemDetail,
+    chooseStatus => l10n.tutorialChooseStatusDetail,
+    openCollections => l10n.tutorialOpenCollectionsDetail,
+    createCollection => l10n.tutorialCreateCollectionDetail,
+    fillCollection => l10n.tutorialFillCollectionDetail,
+    openCollection => l10n.tutorialOpenCollectionDetail,
+    addToCollection => l10n.tutorialAddToCollectionDetail,
+    pickItem || pickAnother => l10n.tutorialPickItemDetail,
+    addAnother => l10n.tutorialAddAnotherDetail,
+    done => l10n.tutorialDoneDetail,
   };
 }

@@ -36,6 +36,16 @@ Fora da primeira versão: pesquisa automática de imagens e entrar como convidad
 O tutorial (`features/tutorial`) ensina o fluxo básico nas **telas de verdade** do app: criar
 uma categoria, um item, mudar o status e montar uma coleção. Um guia no topo diz o próximo
 passo, e só o alvo dele fica aceso (`TutorialSpotlight`). Não crie telas de imitação.
+- Antes do treino, uma tela só para ler (`TutorialIntro`) diz para que serve o app e o que são
+  categorias, itens, status e coleções. Precisa caber sem rolar em um celular comum.
+- Foi testado com quem tem pouca prática com tecnologia, que não lia o texto do topo. Por isso, cada
+  passo tem uma ação curta em letra grande e uma explicação menor; o guia e o contorno do alvo são
+  amarelos, o resto fica bem escuro, e um "Toque aqui" aponta o alvo. Nos formulários nada trava:
+  o contorno mostra o campo vazio e, depois, o botão. Com letra grande, o alvo coberto rola
+  até aparecer, e o texto do guia tem um limite de tamanho.
+- Depois da primeira categoria, entram duas de exemplo, com itens (`TutorialExample`), e a coleção só
+  fica pronta com dois itens. Os exemplos nunca vão para a conta.
+- No treino, concluir um item não abre o "Como foi?" (`ItemsController.asksReview`).
 - Os dados são de treino, só na memória (`TutorialSandbox`). No fim, a pessoa escolhe guardar
   tudo na conta ou descartar (`TrainingRecords`); quem pula descarta. O que o treino não
   troca por uma versão de treino vale para a conta de verdade; por isso o Perfil fica travado.
@@ -414,8 +424,9 @@ Para criar um novo:
 - `JournalBand` (em `features/journal`): resumo do ano no Perfil, que abre a tela Suas joias.
 - `JournalItemList` (em `features/journal`): itens concluídos em faixas, com a pedra e o dia.
 - `ItemCollectionsSection` (em `features/collections`): coleções de um item, com o botão de mudar.
+- `TutorialIntro` (em `features/tutorial`): a explicação que abre o tutorial.
 - `TutorialGuide` e `TutorialProgress` (em `features/tutorial`): o guia do tutorial e as facetas que contam as partes.
-- `TutorialSpotlight` (em `features/tutorial`): escurece o app e deixa tocável só o alvo do passo.
+- `TutorialSpotlight` (em `features/tutorial`): escurece o app e deixa tocável só o alvo do passo, com o "Toque aqui"; nos formulários, só contorna o que falta.
 - `TutorialSandbox` (em `features/tutorial`): troca os dados da conta por outros de treino.
 - `TipPractice` e `TipExample` (em `features/tutorial`): lista de treino de um gesto e exemplo parado de um recurso, nas telas de Como usar.
 - `TutorialLauncher` (em `features/tutorial`): em volta da Home, abre o tutorial para quem está começando.

@@ -94,12 +94,7 @@ class _TipPracticeState extends State<TipPractice> {
     final tint = color.tint(context, index);
     return AppBandData(
       id: item.id,
-      wrap: (band) => ItemStatusArea(
-        item: item,
-        // O painel mostraria o item fora do treino.
-        asksReview: false,
-        child: band,
-      ),
+      wrap: (band) => ItemStatusArea(item: item, child: band),
       color: tint.base,
       facetColor: tint.facet,
       onTap: () => _tap(context, item),

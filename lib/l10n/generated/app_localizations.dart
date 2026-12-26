@@ -1936,89 +1936,269 @@ abstract class AppLocalizations {
   /// **'Passo {step} de {count}'**
   String tutorialProgress(int step, int count);
 
-  /// No description provided for @tutorialCreateCategory.
+  /// No description provided for @introTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Vamos treinar? No fim, você decide se guarda o que criou. Toque na faixa para criar uma categoria.'**
-  String get tutorialCreateCategory;
+  /// **'Como o Trovero funciona'**
+  String get introTitle;
+
+  /// No description provided for @introSummary.
+  ///
+  /// In pt, this message translates to:
+  /// **'É um lugar para organizar tudo o que você quer ver, ler, jogar, visitar ou experimentar.'**
+  String get introSummary;
+
+  /// No description provided for @introCategories.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categorias'**
+  String get introCategories;
+
+  /// No description provided for @introCategoriesText.
+  ///
+  /// In pt, this message translates to:
+  /// **'São os assuntos. Você cria os seus, como Filmes, Livros ou Lugares.'**
+  String get introCategoriesText;
+
+  /// No description provided for @introItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Itens'**
+  String get introItems;
+
+  /// No description provided for @introItemsText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ficam dentro das categorias. Em Filmes, cada filme é um item.'**
+  String get introItemsText;
+
+  /// No description provided for @introStatus.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get introStatus;
+
+  /// No description provided for @introStatusText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostra em que ponto o item está. O Perfil conta quantos você já concluiu.'**
+  String get introStatusText;
+
+  /// No description provided for @introCollections.
+  ///
+  /// In pt, this message translates to:
+  /// **'Coleções'**
+  String get introCollections;
+
+  /// No description provided for @introCollectionsText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Juntam itens de categorias diferentes, como um livro e um lugar para as Férias.'**
+  String get introCollectionsText;
+
+  /// No description provided for @introStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos treinar'**
+  String get introStart;
+
+  /// No description provided for @tutorialTapHere.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque aqui'**
+  String get tutorialTapHere;
+
+  /// No description provided for @tutorialTapBand.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque na faixa acesa'**
+  String get tutorialTapBand;
+
+  /// No description provided for @tutorialTapName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque em {name}'**
+  String tutorialTapName(String name);
+
+  /// No description provided for @tutorialCreateCategoryDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos criar sua primeira categoria. No fim, você decide se guarda o que fez.'**
+  String get tutorialCreateCategoryDetail;
 
   /// No description provided for @tutorialFillCategory.
   ///
   /// In pt, this message translates to:
-  /// **'Dê um nome, como Filmes, e escolha o ícone e a cor. Depois, toque em Criar categoria.'**
+  /// **'Escreva o nome da categoria'**
   String get tutorialFillCategory;
 
-  /// No description provided for @tutorialOpenCategory.
+  /// No description provided for @tutorialFillCategoryDetail.
   ///
   /// In pt, this message translates to:
-  /// **'Toque em {name} para abrir a categoria.'**
-  String tutorialOpenCategory(String name);
+  /// **'Por exemplo, Filmes. Escolha também o ícone e a cor e toque em Criar categoria.'**
+  String get tutorialFillCategoryDetail;
+
+  /// No description provided for @tutorialOpenCategoryDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua categoria está pronta! As outras são só exemplos, para você ver como fica.'**
+  String get tutorialOpenCategoryDetail;
 
   /// No description provided for @tutorialAddItem.
   ///
   /// In pt, this message translates to:
-  /// **'Aqui ficam os itens desta categoria. Toque em Novo item para guardar o primeiro.'**
+  /// **'Toque em Novo item'**
   String get tutorialAddItem;
+
+  /// No description provided for @tutorialAddItemDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'É aqui dentro que ficam as coisas que você quer curtir.'**
+  String get tutorialAddItemDetail;
 
   /// No description provided for @tutorialFillItem.
   ///
   /// In pt, this message translates to:
-  /// **'Escreva o nome de algo que você quer curtir. O resto é opcional. Depois, toque em Salvar item.'**
+  /// **'Escreva o nome do item'**
   String get tutorialFillItem;
+
+  /// No description provided for @tutorialFillItemDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo que você quer curtir. O resto é opcional. Depois, toque em Salvar item.'**
+  String get tutorialFillItemDetail;
 
   /// No description provided for @tutorialChooseStatus.
   ///
   /// In pt, this message translates to:
-  /// **'A pedra mostra o status do item. Toque nela e escolha outro.'**
+  /// **'Toque na pedra'**
   String get tutorialChooseStatus;
 
-  /// No description provided for @tutorialReview.
+  /// No description provided for @tutorialChooseStatusDetail.
   ///
   /// In pt, this message translates to:
-  /// **'Ao concluir algo, você pode contar como foi. Preencha o que quiser e salve, ou só feche.'**
-  String get tutorialReview;
+  /// **'Ela mostra o status do item: na lista, curtindo ou concluído. Escolha outro.'**
+  String get tutorialChooseStatusDetail;
 
   /// No description provided for @tutorialOpenCollections.
   ///
   /// In pt, this message translates to:
-  /// **'Agora, as coleções: elas juntam itens de categorias diferentes. Toque em Coleções, na barra de baixo.'**
+  /// **'Toque em Coleções'**
   String get tutorialOpenCollections;
 
-  /// No description provided for @tutorialCreateCollection.
+  /// No description provided for @tutorialOpenCollectionsDetail.
   ///
   /// In pt, this message translates to:
-  /// **'Toque na faixa para criar uma coleção.'**
-  String get tutorialCreateCollection;
+  /// **'Fica na barra de baixo. As coleções juntam itens de categorias diferentes.'**
+  String get tutorialOpenCollectionsDetail;
+
+  /// No description provided for @tutorialCreateCollectionDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vamos criar uma coleção.'**
+  String get tutorialCreateCollectionDetail;
 
   /// No description provided for @tutorialFillCollection.
   ///
   /// In pt, this message translates to:
-  /// **'Dê um nome, como Férias, e toque em Criar coleção.'**
+  /// **'Escreva o nome da coleção'**
   String get tutorialFillCollection;
 
-  /// No description provided for @tutorialOpenCollection.
+  /// No description provided for @tutorialFillCollectionDetail.
   ///
   /// In pt, this message translates to:
-  /// **'Toque em {name} para abrir a coleção.'**
-  String tutorialOpenCollection(String name);
+  /// **'Por exemplo, Férias. Depois, toque em Criar coleção.'**
+  String get tutorialFillCollectionDetail;
+
+  /// No description provided for @tutorialOpenCollectionDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'A coleção ainda está vazia. Vamos colocar itens nela.'**
+  String get tutorialOpenCollectionDetail;
 
   /// No description provided for @tutorialAddToCollection.
   ///
   /// In pt, this message translates to:
-  /// **'Toque em Adicionar itens para escolher o que entra nela.'**
+  /// **'Toque em Adicionar itens'**
   String get tutorialAddToCollection;
+
+  /// No description provided for @tutorialAddToCollectionDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Uma coleção pode ter itens de qualquer categoria.'**
+  String get tutorialAddToCollectionDetail;
+
+  /// No description provided for @tutorialAddAnotherDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta mais um, de outra categoria, para você ver os dois juntos.'**
+  String get tutorialAddAnotherDetail;
 
   /// No description provided for @tutorialPickItem.
   ///
   /// In pt, this message translates to:
-  /// **'Toque em {name} para marcar e confirme no botão de baixo.'**
-  String tutorialPickItem(String name);
+  /// **'Marque dois itens'**
+  String get tutorialPickItem;
+
+  /// No description provided for @tutorialPickAnother.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marque mais um item'**
+  String get tutorialPickAnother;
+
+  /// No description provided for @tutorialPickItemDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha itens de categorias diferentes. Depois, confirme no botão de baixo.'**
+  String get tutorialPickItemDetail;
 
   /// No description provided for @tutorialDone.
   ///
   /// In pt, this message translates to:
-  /// **'Pronto! O item está na coleção e continua na categoria dele. Quer guardar na sua conta o que você criou?'**
+  /// **'Pronto!'**
   String get tutorialDone;
+
+  /// No description provided for @tutorialDoneDetail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os itens estão juntos na coleção e continuam nas categorias deles. Quer guardar na sua conta o que você criou? Os exemplos não vão junto.'**
+  String get tutorialDoneDetail;
+
+  /// No description provided for @tutorialExampleBooks.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livros'**
+  String get tutorialExampleBooks;
+
+  /// Dois livros muito conhecidos por quem fala o idioma, um por linha.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Pequeno Príncipe\nDom Casmurro'**
+  String get tutorialExampleBooksItems;
+
+  /// No description provided for @tutorialExamplePlaces.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lugares'**
+  String get tutorialExamplePlaces;
+
+  /// No description provided for @tutorialExamplePlacesItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fernando de Noronha\nLisboa'**
+  String get tutorialExamplePlacesItems;
+
+  /// No description provided for @tutorialExampleGames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogos'**
+  String get tutorialExampleGames;
+
+  /// No description provided for @tutorialExampleGamesItems.
+  ///
+  /// In pt, this message translates to:
+  /// **'Minecraft\nXadrez'**
+  String get tutorialExampleGamesItems;
 
   /// No description provided for @preferences.
   ///

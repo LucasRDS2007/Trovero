@@ -10,7 +10,7 @@ import 'package:trovero/shared/storage/settings_repository.dart';
 
 /// Itens do usuário, sempre em dia com o que está salvo.
 class ItemsController extends ChangeNotifier {
-  ItemsController(this._repository, this._settings)
+  ItemsController(this._repository, this._settings, {this.asksReview = true})
     : _items = _repository.getAll() {
     _changes = _repository.changes..addListener(_reload);
   }
@@ -20,6 +20,9 @@ class ItemsController extends ChangeNotifier {
   late final Listenable _changes;
 
   /// Dos mais recentes para os mais antigos.
+  /// Ao concluir um item, abre o painel "Como foi?". No treino, não.
+  final bool asksReview;
+
   List<Item> get items => _items;
   List<Item> _items;
 

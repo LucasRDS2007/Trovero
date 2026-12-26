@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:trovero/l10n/l10n.dart';
-import 'package:trovero/shared/theme/app_colors.dart';
+import 'package:trovero/shared/theme/category_color.dart';
 import 'package:trovero/shared/widgets/app_facets.dart';
 
 /// Em que passo a pessoa está: uma faceta para cada um, acesa até o atual.
@@ -16,7 +16,7 @@ class TutorialProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
+    final colors = CategoryColor.bandOf(context, CategoryColor.yellow);
     return Semantics(
       label: context.l10n.tutorialProgress(step + 1, count),
       child: SizedBox(
@@ -25,12 +25,8 @@ class TutorialProgress extends StatelessWidget {
         child: AppFacets([
           for (var index = 0; index < count; index++)
             index <= step
-                ? Color.lerp(
-                    colors.onSecondary,
-                    colors.secondary,
-                    (step - index) * .1,
-                  )!
-                : Color.lerp(colors.secondary, colors.onSecondary, .25)!,
+                ? Color.lerp(colors.ink, colors.base, (step - index) * .1)!
+                : Color.lerp(colors.base, colors.ink, .25)!,
         ]),
       ),
     );

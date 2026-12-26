@@ -1185,62 +1185,157 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tutorialCreateCategory =>
-      'Ready to practice? At the end, you decide whether to keep what you made. Tap the band to create a category.';
+  String get introTitle => 'How Trovero works';
 
   @override
-  String get tutorialFillCategory =>
-      'Give it a name, like Movies, and pick an icon and a color. Then tap Create category.';
+  String get introSummary =>
+      'It\'s a place to organize everything you want to watch, read, play, visit or try.';
 
   @override
-  String tutorialOpenCategory(String name) {
-    return 'Tap $name to open the category.';
+  String get introCategories => 'Categories';
+
+  @override
+  String get introCategoriesText =>
+      'These are your topics. You create your own, like Movies, Books or Places.';
+
+  @override
+  String get introItems => 'Items';
+
+  @override
+  String get introItemsText =>
+      'They live inside categories. In Movies, each movie is an item.';
+
+  @override
+  String get introStatus => 'Status';
+
+  @override
+  String get introStatusText =>
+      'Shows where the item stands. Profile counts how many you\'ve finished.';
+
+  @override
+  String get introCollections => 'Collections';
+
+  @override
+  String get introCollectionsText =>
+      'They bring together items from different categories, like a book and a place for your Vacation.';
+
+  @override
+  String get introStart => 'Let\'s practice';
+
+  @override
+  String get tutorialTapHere => 'Tap here';
+
+  @override
+  String get tutorialTapBand => 'Tap the lit band';
+
+  @override
+  String tutorialTapName(String name) {
+    return 'Tap $name';
   }
 
   @override
-  String get tutorialAddItem =>
-      'This is where the items in this category live. Tap New item to save the first one.';
+  String get tutorialCreateCategoryDetail =>
+      'Let\'s create your first category. At the end, you decide whether to keep it.';
 
   @override
-  String get tutorialFillItem =>
-      'Type the name of something you want to enjoy. The rest is optional. Then tap Save item.';
+  String get tutorialFillCategory => 'Type the category name';
 
   @override
-  String get tutorialChooseStatus =>
-      'The gem shows the item\'s status. Tap it and pick another one.';
+  String get tutorialFillCategoryDetail =>
+      'For example, Movies. Pick an icon and a color too, then tap Create category.';
 
   @override
-  String get tutorialReview =>
-      'When you finish something, you can say how it was. Fill in what you like and save, or just close.';
+  String get tutorialOpenCategoryDetail =>
+      'Your category is ready! The others are just examples, so you can see how it looks.';
 
   @override
-  String get tutorialOpenCollections =>
-      'Now, collections: they bring together items from different categories. Tap Collections in the bottom bar.';
+  String get tutorialAddItem => 'Tap New item';
 
   @override
-  String get tutorialCreateCollection => 'Tap the band to create a collection.';
+  String get tutorialAddItemDetail =>
+      'This is where the things you want to enjoy live.';
 
   @override
-  String get tutorialFillCollection =>
-      'Give it a name, like Vacation, and tap Create collection.';
+  String get tutorialFillItem => 'Type the item name';
 
   @override
-  String tutorialOpenCollection(String name) {
-    return 'Tap $name to open the collection.';
-  }
+  String get tutorialFillItemDetail =>
+      'Something you want to enjoy. The rest is optional. Then tap Save item.';
 
   @override
-  String get tutorialAddToCollection =>
-      'Tap Add items to choose what goes in it.';
+  String get tutorialChooseStatus => 'Tap the gem';
 
   @override
-  String tutorialPickItem(String name) {
-    return 'Tap $name to select it, then confirm with the button below.';
-  }
+  String get tutorialChooseStatusDetail =>
+      'It shows the item\'s status: on your list, enjoying or done. Pick another one.';
 
   @override
-  String get tutorialDone =>
-      'Done! The item is in the collection and still in its category. Want to keep what you made in your account?';
+  String get tutorialOpenCollections => 'Tap Collections';
+
+  @override
+  String get tutorialOpenCollectionsDetail =>
+      'It\'s in the bottom bar. Collections bring together items from different categories.';
+
+  @override
+  String get tutorialCreateCollectionDetail => 'Let\'s create a collection.';
+
+  @override
+  String get tutorialFillCollection => 'Type the collection name';
+
+  @override
+  String get tutorialFillCollectionDetail =>
+      'For example, Vacation. Then tap Create collection.';
+
+  @override
+  String get tutorialOpenCollectionDetail =>
+      'The collection is still empty. Let\'s put some items in it.';
+
+  @override
+  String get tutorialAddToCollection => 'Tap Add items';
+
+  @override
+  String get tutorialAddToCollectionDetail =>
+      'A collection can have items from any category.';
+
+  @override
+  String get tutorialAddAnotherDetail =>
+      'One more to go, from another category, so you can see them together.';
+
+  @override
+  String get tutorialPickItem => 'Select two items';
+
+  @override
+  String get tutorialPickAnother => 'Select one more item';
+
+  @override
+  String get tutorialPickItemDetail =>
+      'Choose items from different categories. Then confirm with the button below.';
+
+  @override
+  String get tutorialDone => 'Done!';
+
+  @override
+  String get tutorialDoneDetail =>
+      'The items are together in the collection and still in their categories. Want to keep what you made in your account? The examples won\'t be included.';
+
+  @override
+  String get tutorialExampleBooks => 'Books';
+
+  @override
+  String get tutorialExampleBooksItems =>
+      'The Little Prince\nPride and Prejudice';
+
+  @override
+  String get tutorialExamplePlaces => 'Places';
+
+  @override
+  String get tutorialExamplePlacesItems => 'Grand Canyon\nLisbon';
+
+  @override
+  String get tutorialExampleGames => 'Games';
+
+  @override
+  String get tutorialExampleGamesItems => 'Minecraft\nChess';
 
   @override
   String get preferences => 'Preferences';

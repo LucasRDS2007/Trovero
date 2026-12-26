@@ -5,19 +5,35 @@ import 'package:trovero/features/home/views/home_page.dart';
 import 'package:trovero/features/home/views/widgets/home_tab_motion.dart';
 import 'package:trovero/features/tutorial/controllers/tutorial_controller.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_guide.dart';
+import 'package:trovero/features/tutorial/views/widgets/tutorial_intro.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_sandbox.dart';
 import 'package:trovero/features/tutorial/views/widgets/tutorial_spotlight.dart';
 
-/// Tutorial: as telas de verdade do app, com dados de treino, e um guia no topo que
-/// diz o próximo passo.
-class TutorialPage extends StatelessWidget {
+/// Tutorial: uma explicação para ler e, depois, as telas de verdade do app, com dados
+/// de treino e um guia no topo que diz o próximo passo.
+class TutorialPage extends StatefulWidget {
   const TutorialPage({super.key});
 
   static const String route = '/tutorial';
 
   @override
-  Widget build(BuildContext context) =>
-      const Material(child: TutorialSandbox(child: _TrainingApp()));
+  State<TutorialPage> createState() => _TutorialPageState();
+}
+
+class _TutorialPageState extends State<TutorialPage> {
+  bool _isTraining = false;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    child: AnimatedSwitcher(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 250),
+      child: _isTraining
+          ? const TutorialSandbox(child: _TrainingApp())
+          : TutorialIntro(onStart: () => setState(() => _isTraining = true)),
+    ),
+  );
 }
 
 class _TrainingApp extends StatefulWidget {
