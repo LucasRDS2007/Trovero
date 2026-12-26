@@ -784,6 +784,24 @@ abstract class AppLocalizations {
   /// **'Série'**
   String get iconTv;
 
+  /// No description provided for @iconPopcorn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pipoca'**
+  String get iconPopcorn;
+
+  /// No description provided for @iconTheater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Teatro'**
+  String get iconTheater;
+
+  /// No description provided for @iconTicket.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ingresso'**
+  String get iconTicket;
+
   /// No description provided for @iconMusic.
   ///
   /// In pt, this message translates to:

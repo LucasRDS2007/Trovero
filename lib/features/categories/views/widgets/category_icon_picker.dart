@@ -46,7 +46,8 @@ class CategoryIconPicker extends StatelessWidget {
               mainAxisExtent: _height,
             ),
             children: [
-              for (final icon in CategoryIcon.values) _option(context, icon),
+              for (final icon in CategoryIcon.choicesFor(selected))
+                _option(context, icon),
             ],
           ),
         ),

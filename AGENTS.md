@@ -202,7 +202,8 @@ lib/
   conhece (primary, surface, error...) são mapeadas lá; as demais
   (`success`, `warning`, `textSecondary`) só existem em `AppColors`.
 - Cores e ícones que uma categoria pode ter: `CategoryColor` e `CategoryIcon`. Os
-  nomes dos valores são salvos nos dados: não renomeie nem remova.
+  nomes dos valores são salvos nos dados: não renomeie nem remova. Um ícone que sai da
+  escolha vai para `CategoryIcon._retired`, e só as categorias que já o usam o veem.
 - O topo da categoria usa as mesmas duas cores da faixa dela na tela inicial. Os
   itens alternam entre duas combinações da mesma cor (`CategoryColor.tint`).
 - Ícone do app: as camadas ficam em `assets/icon`. Depois de mudar uma, rode

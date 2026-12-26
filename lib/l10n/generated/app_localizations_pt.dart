@@ -466,6 +466,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get iconTv => 'Série';
 
   @override
+  String get iconPopcorn => 'Pipoca';
+
+  @override
+  String get iconTheater => 'Teatro';
+
+  @override
+  String get iconTicket => 'Ingresso';
+
+  @override
   String get iconMusic => 'Música';
 
   @override
