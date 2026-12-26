@@ -1368,6 +1368,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialExampleGamesItems => 'Minecraft\nChess';
 
   @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacyNote =>
+      'By creating an account, with email or Google, you confirm that you are 13 or older and have read the Privacy policy. Tap to read it.';
+
+  @override
   String get usageData => 'Send usage data';
 
   @override

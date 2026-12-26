@@ -12,6 +12,7 @@ import 'package:trovero/features/journal/views/widgets/journal_band.dart';
 import 'package:trovero/features/profile/controllers/profile_controller.dart';
 import 'package:trovero/features/sync/controllers/sync_controller.dart';
 import 'package:trovero/features/sync/views/sync_status_tile.dart';
+import 'package:trovero/shared/privacy_policy.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/theme/theme_controller.dart';
@@ -68,6 +69,11 @@ class ProfileView extends StatelessWidget {
                   icon: LucideIcons.graduationCap,
                   label: context.l10n.howToUse,
                   onTap: () => Navigator.pushNamed(context, HowToUsePage.route),
+                ),
+                AppLinkTile(
+                  icon: LucideIcons.shieldCheck,
+                  label: context.l10n.privacyPolicy,
+                  onTap: () => PrivacyPolicy.open(context),
                 ),
                 _deleteAccountButton(context),
               ],

@@ -375,6 +375,8 @@ Para criar um novo:
 - `FeatureFlags` (Remote Config): cada função tem um padrão no código. Não protegem o que
   é pago ou limitado: isso é conferido também no banco.
 - O identificador de publicidade fica desligado no `AndroidManifest.xml`.
+- A política de privacidade abre pelo Perfil, pela pergunta sobre o uso e pela `PrivacyNote`, que
+  também diz a idade mínima, onde uma conta pode ser criada. O endereço fica em `PrivacyPolicy`.
 - O `google-services.json` fica em `android/app`, fora do Git; sem ele o app não compila.
 
 ### Rede
@@ -421,6 +423,7 @@ Para criar um novo:
 - `AppOptionsSheet`: painel de baixo com uma lista de opções.
 - `AppChip`: opção em pílula, para filtros e escolhas.
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.
+- `PrivacyNote` (em `features/auth`): idade mínima e link da política, nas telas que criam conta.
 - `UsageConsentSheet` (em `features/profile`): a pergunta sobre registrar o uso e as falhas.
 - `SyncStatusTile` (em `features/sync`): diz se está tudo salvo na nuvem.
 - `SyncNotices` (em `features/sync`): em volta do app, a faixa fixa de problema de conexão e o selo rápido "Salvo na nuvem".

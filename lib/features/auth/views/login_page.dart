@@ -8,6 +8,7 @@ import 'package:trovero/features/auth/views/recover_password_page.dart';
 import 'package:trovero/features/auth/views/sign_up_page.dart';
 import 'package:trovero/features/auth/views/widgets/auth_submit_button.dart';
 import 'package:trovero/features/auth/views/widgets/google_button.dart';
+import 'package:trovero/features/auth/views/widgets/privacy_note.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_logo.dart';
 import 'package:trovero/shared/widgets/app_text_field.dart';
@@ -132,6 +133,8 @@ class LoginPage extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: AppSizes.sm),
+          const PrivacyNote(),
         ],
       ),
     );

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/shared/firebase/usage_controller.dart';
 import 'package:trovero/shared/firebase/usage_log.dart';
+import 'package:trovero/shared/privacy_policy.dart';
 import 'package:trovero/shared/theme/app_colors.dart';
 import 'package:trovero/shared/theme/app_sizes.dart';
 import 'package:trovero/shared/widgets/app_button.dart';
@@ -61,7 +62,14 @@ class UsageConsentSheet extends StatelessWidget {
               ),
             ),
             Text(context.l10n.usageConsentMessage, style: texts.bodyMedium),
-            const SizedBox(height: AppSizes.xs),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => PrivacyPolicy.open(context),
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                child: Text(context.l10n.privacyPolicy),
+              ),
+            ),
             answer(context.l10n.usageAllow, true),
             answer(context.l10n.usageDeny, false),
           ],

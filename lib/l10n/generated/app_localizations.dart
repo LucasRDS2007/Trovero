@@ -2254,6 +2254,18 @@ abstract class AppLocalizations {
   /// **'Minecraft\nXadrez'**
   String get tutorialExampleGamesItems;
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao criar uma conta, com e-mail ou com o Google, você confirma que tem 13 anos ou mais e leu a Política de privacidade. Toque para ler.'**
+  String get privacyNote;
+
   /// No description provided for @usageData.
   ///
   /// In pt, this message translates to:

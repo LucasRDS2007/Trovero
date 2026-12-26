@@ -396,6 +396,8 @@
   "tutorialExamplePlacesItems": "Grand Canyon\nLisbon",
   "tutorialExampleGames": "Games",
   "tutorialExampleGamesItems": "Minecraft\nChess",
+  "privacyPolicy": "Privacy policy",
+  "privacyNote": "By creating an account, with email or Google, you confirm that you are 13 or older and have read the Privacy policy. Tap to read it.",
   "usageData": "Send usage data",
   "usageDataHelp": "Features used and app errors. Never what you write.",
   "usageConsentTitle": "Help improve Trovero",
