@@ -307,6 +307,8 @@ Para criar um novo:
 - Dados de exemplo (mocks) usam os mesmos modelos e repositórios do app real.
 - Registros estendem `SyncRecord` e repositórios estendem `LocalRepository`, que
   já cuida de datas, pendência e exclusão (marca o registro, não apaga).
+  Ao receber a marca, o banco apaga o conteúdo do registro (`keep_latest`). Coluna nova com
+  algo que a pessoa escreve entra nessa lista.
 - Todo registro tem `id` único (UUID) e o bloco `sync`: `createdAt`,
   `updatedAt`, `deletedAt` e `isPending`.
 - Os registros vão para a nuvem sozinhos (ver abaixo). Views e controllers não

@@ -39,6 +39,22 @@ class FakeCloudRepository implements CloudRepository {
       _rows[key] = {
         // Passa por JSON, como na internet.
         ...jsonDecode(jsonEncode(row)) as Map<String, dynamic>,
+        // O banco apaga o conteúdo do que foi excluído (ver `keep_latest`).
+        if (row['deleted_at'] != null) ...{
+          'name': '',
+          for (final column in const [
+            'status_names',
+            'description',
+            'notes',
+            'link',
+            'image',
+            'cover',
+            'review',
+            'progress',
+          ])
+            if (row.containsKey(column)) column: null,
+          if (row.containsKey('collection_ids')) 'collection_ids': <String>[],
+        },
         'synced_at': DateTime.utc(2026).add(Duration(hours: _clock)).toString(),
       };
     }

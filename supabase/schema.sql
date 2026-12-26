@@ -70,7 +70,7 @@ create index categories_synced_at on public.categories (user_id, synced_at);
 create index collections_synced_at on public.collections (user_id, synced_at);
 create index items_synced_at on public.items (user_id, synced_at);
 
--- 2) Conflitos: vale a alteração mais recente ---------------------------------
+-- 2) Conflitos: vale a alteração mais recente. E o que foi excluído perde o conteúdo.
 
 create function public.keep_latest()
 returns trigger
@@ -80,6 +80,15 @@ as $$
 begin
   if tg_op = 'UPDATE' and new.updated_at < old.updated_at then
     return null; -- A nuvem já tem uma versão mais nova: ignora esta.
+  end if;
+  if new.deleted_at is not null then
+    -- Fica só a marca da exclusão, para os outros aparelhos ficarem sabendo. As
+    -- colunas que a tabela não tem são ignoradas.
+    new := jsonb_populate_record(new, '{
+      "name": "", "status_names": null, "description": null, "notes": null,
+      "link": null, "image": null, "cover": null, "review": null,
+      "progress": null, "collection_ids": []
+    }'::jsonb);
   end if;
   new.synced_at := now();
   return new;
