@@ -65,7 +65,7 @@ class ItemDrawController extends ChangeNotifier {
     _isFirst = previous == null;
     _usage.log(UsageEvent.drawStarted, {
       'again': !_isFirst,
-      'items': UsageLog.rangeOf(_pool.length),
+      'item_count': UsageLog.rangeOf(_pool.length),
     });
     _hasNearMiss = _isFirst || _random.nextBool();
 

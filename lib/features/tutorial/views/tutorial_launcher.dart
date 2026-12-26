@@ -66,7 +66,9 @@ class _TutorialLauncherState extends State<TutorialLauncher> {
         'categories': UsageLog.rangeOf(
           context.read<CategoriesController>().summaries.length,
         ),
-        'items': UsageLog.rangeOf(context.read<ItemsController>().items.length),
+        'item_count': UsageLog.rangeOf(
+          context.read<ItemsController>().items.length,
+        ),
         'collections': UsageLog.rangeOf(
           context.read<CollectionsController>().summaries.length,
         ),

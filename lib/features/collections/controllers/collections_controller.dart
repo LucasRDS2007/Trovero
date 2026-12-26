@@ -61,7 +61,7 @@ class CollectionsController extends ChangeNotifier {
   );
 
   Future<void> addItems(ItemCollection collection, Iterable<Item> items) async {
-    _usage.log(UsageEvent.collectionItemsAdded, {'items': items.length});
+    _usage.log(UsageEvent.collectionItemsAdded, {'item_count': items.length});
     for (final item in items) {
       await _items.save(
         item.withCollections({...item.collectionIds, collection.id}),
@@ -91,7 +91,7 @@ class CollectionsController extends ChangeNotifier {
     }
     await _collections.deleteAll([summary.collection]);
     _usage.log(UsageEvent.collectionDeleted, {
-      'items': UsageLog.rangeOf(summary.items.length),
+      'item_count': UsageLog.rangeOf(summary.items.length),
     });
   }
 

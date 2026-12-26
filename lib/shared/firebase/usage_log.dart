@@ -15,6 +15,8 @@ class UsageLog {
   bool get isAvailable => Firebase.apps.isNotEmpty;
 
   void log(UsageEvent event, [Map<String, Object> details = const {}]) {
+    // O Firebase usa este nome para lojas e perde o evento inteiro.
+    assert(!details.containsKey('items'), 'Use item_count.');
     final parameters = {
       for (final MapEntry(:key, :value) in details.entries)
         key: ?_valueOf(value),

@@ -68,7 +68,7 @@ class CategoriesController extends ChangeNotifier {
     await _items.deleteAll(summary.items);
     await _categories.deleteAll([summary.category]);
     _usage.log(UsageEvent.categoryDeleted, {
-      'items': UsageLog.rangeOf(summary.items.length),
+      'item_count': UsageLog.rangeOf(summary.items.length),
     });
   }
 
