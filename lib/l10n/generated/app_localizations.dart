@@ -2254,6 +2254,42 @@ abstract class AppLocalizations {
   /// **'Minecraft\nXadrez'**
   String get tutorialExampleGamesItems;
 
+  /// No description provided for @usageData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar dados de uso'**
+  String get usageData;
+
+  /// No description provided for @usageDataHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Funções usadas e falhas do app. Nunca o que você escreve.'**
+  String get usageDataHelp;
+
+  /// No description provided for @usageConsentTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajude a melhorar o Trovero'**
+  String get usageConsentTitle;
+
+  /// No description provided for @usageConsentMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com a sua permissão, o app envia ao Google Firebase quais funções você usa e as falhas que acontecem. Vão também dados do aparelho, como o modelo e a região aproximada.\n\nO que você escreve, suas fotos e seus links nunca são enviados. Você pode mudar de ideia quando quiser, no Perfil.'**
+  String get usageConsentMessage;
+
+  /// No description provided for @usageAllow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir'**
+  String get usageAllow;
+
+  /// No description provided for @usageDeny.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não permitir'**
+  String get usageDeny;
+
   /// No description provided for @preferences.
   ///
   /// In pt, this message translates to:

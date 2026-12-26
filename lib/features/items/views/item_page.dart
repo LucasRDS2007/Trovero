@@ -1,3 +1,6 @@
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
+import 'package:trovero/features/share/models/share_card_format.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -93,6 +96,9 @@ class ItemPage extends StatelessWidget {
       photoCount: 1,
       hasComment: item.reviewComment != null,
     );
+    context.read<UsageLog>().log(UsageEvent.cardOpened, {
+      'card': ShareCardKind.item,
+    });
     Navigator.pushNamed(context, ShareCardPage.route, arguments: card);
   }
 

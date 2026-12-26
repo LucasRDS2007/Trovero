@@ -188,6 +188,7 @@ lib/
     ├── utils.dart         # Formatação, validação e helpers (Utils)
     ├── theme/             # AppColors, AppSizes, AppTypography, AppTheme e ThemeController
     ├── models/            # Base dos registros (SyncRecord, SyncInfo) e ImageRef
+    ├── firebase/          # UsageLog, UsageController, CrashReports e FeatureFlags
     ├── storage/           # LocalStorage (Hive), ImageStorage (fotos), SettingsRepository e LocalRepository
     ├── widgets/           # Componentes reutilizáveis (prefixo App*)
     └── network/           # HttpClient (dio) e HttpClientException
@@ -358,6 +359,22 @@ Para criar um novo:
 - Os testes usam conta e nuvem falsas (`test/fake_auth_repository.dart` e
   `test/fake_cloud_repository.dart`).
 
+### Firebase e privacidade
+- Fica em `lib/shared/firebase` e nunca é essencial: sem ele, o app funciona igual.
+- **Nada é registrado sem permissão.** A `UsageConsentSheet` pergunta uma vez, antes do
+  tutorial, com as duas respostas no mesmo destaque; o Perfil muda depois. A escolha é
+  da conta: sair dela apaga a resposta (`UsageController`).
+- Uso (`UsageLog`): só os eventos de `UsageEvent`, com opções do app, sim ou não e
+  quantidades. Nunca um texto da pessoa, nem id, e-mail ou nome; a classe recusa
+  textos. Evento novo entra também na política de privacidade.
+- O treino do tutorial só registra os passos, não o que é criado nele: os controllers
+  usam `NoUsageLog` por padrão.
+- Falhas (`CrashReports`): vão só o tipo do erro e o lugar, sem a mensagem.
+- `FeatureFlags` (Remote Config): cada função tem um padrão no código. Não protegem o que
+  é pago ou limitado: isso é conferido também no banco.
+- O identificador de publicidade fica desligado no `AndroidManifest.xml`.
+- O `google-services.json` fica em `android/app`, fora do Git; sem ele o app não compila.
+
 ### Rede
 - Requisições passam pelo `HttpClient`; não use `Dio` direto. A exceção é o Supabase,
   que usa a própria biblioteca.
@@ -402,6 +419,7 @@ Para criar um novo:
 - `AppOptionsSheet`: painel de baixo com uma lista de opções.
 - `AppChip`: opção em pílula, para filtros e escolhas.
 - `AppSearchField`: campo de busca em pílula, com botão de limpar.
+- `UsageConsentSheet` (em `features/profile`): a pergunta sobre registrar o uso e as falhas.
 - `SyncStatusTile` (em `features/sync`): diz se está tudo salvo na nuvem.
 - `SyncNotices` (em `features/sync`): em volta do app, a faixa fixa de problema de conexão e o selo rápido "Salvo na nuvem".
 - `HomeBottomBar` (em `features/home`): barra de baixo, com a faceta que desliza até a área escolhida. Fica parada entre as telas que a têm, por ser um `Hero`.

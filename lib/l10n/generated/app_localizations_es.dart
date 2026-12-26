@@ -1369,6 +1369,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tutorialExampleGamesItems => 'Minecraft\nAjedrez';
 
   @override
+  String get usageData => 'Enviar datos de uso';
+
+  @override
+  String get usageDataHelp =>
+      'Funciones usadas y fallas de la app. Nunca lo que escribes.';
+
+  @override
+  String get usageConsentTitle => 'Ayuda a mejorar Trovero';
+
+  @override
+  String get usageConsentMessage =>
+      'Con tu permiso, la app envía a Google Firebase qué funciones usas y las fallas que ocurren. También envía datos del dispositivo, como el modelo y la región aproximada.\n\nLo que escribes, tus fotos y tus enlaces nunca se envían. Puedes cambiar de opinión cuando quieras, en Perfil.';
+
+  @override
+  String get usageAllow => 'Permitir';
+
+  @override
+  String get usageDeny => 'No permitir';
+
+  @override
   String get preferences => 'Preferencias';
 
   @override

@@ -1,3 +1,5 @@
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'dart:io';
 
@@ -23,23 +25,27 @@ typedef ItemFormArguments = ({
 
 /// Estado e ações da tela de criar ou editar um item.
 class ItemFormController extends ChangeNotifier {
-  ItemFormController(this._items, this._previews, ItemFormArguments arguments)
-    : _item = arguments.item,
-      collection = arguments.collection,
-      _categoryId = arguments.item?.categoryId ?? arguments.categoryId,
-      _status = arguments.item?.status ?? ItemStatus.onList,
-      _isWanted = arguments.item?.isWanted ?? false,
-      _photo = arguments.item?.photo,
-      name = TextEditingController(
-        text: arguments.item?.name ?? arguments.shared?.name,
-      ),
-      description = TextEditingController(
-        text: arguments.item?.description ?? arguments.shared?.description,
-      ),
-      link = TextEditingController(
-        text: arguments.item?.link ?? arguments.shared?.link,
-      ),
-      notes = TextEditingController(text: arguments.item?.notes) {
+  ItemFormController(
+    this._items,
+    this._previews,
+    ItemFormArguments arguments, [
+    this._usage = const NoUsageLog(),
+  ]) : _item = arguments.item,
+       collection = arguments.collection,
+       _categoryId = arguments.item?.categoryId ?? arguments.categoryId,
+       _status = arguments.item?.status ?? ItemStatus.onList,
+       _isWanted = arguments.item?.isWanted ?? false,
+       _photo = arguments.item?.photo,
+       name = TextEditingController(
+         text: arguments.item?.name ?? arguments.shared?.name,
+       ),
+       description = TextEditingController(
+         text: arguments.item?.description ?? arguments.shared?.description,
+       ),
+       link = TextEditingController(
+         text: arguments.item?.link ?? arguments.shared?.link,
+       ),
+       notes = TextEditingController(text: arguments.item?.notes) {
     // A prévia acompanha o nome digitado.
     name.addListener(notifyListeners);
     if (arguments.shared?.image case final image?) {
@@ -50,6 +56,7 @@ class ItemFormController extends ChangeNotifier {
 
   final ItemsController _items;
   final LinkPreviewRepository _previews;
+  final UsageLog _usage;
   final Item? _item;
 
   /// Coleção em que o item novo vai entrar.
@@ -109,12 +116,15 @@ class ItemFormController extends ChangeNotifier {
   Future<void> _fillFromLink(String link) async {
     final sharedName = name.text;
     _isFillingFromLink = true;
+    var hasTitle = false;
+    var hasPhoto = false;
     try {
       final preview = await _previews.fetch(link);
       if (_isDisposed || _isSaving) return;
       if (preview == null || !preview.matches(sharedName)) return;
       if (preview.title case final title? when name.text == sharedName) {
         name.text = title;
+        hasTitle = true;
       }
       final imageUrl = preview.imageUrl;
       if (imageUrl == null || _photoChanged) return;
@@ -126,7 +136,9 @@ class ItemFormController extends ChangeNotifier {
         return;
       }
       _useTemporary(file);
+      hasPhoto = true;
     } finally {
+      _usage.log(UsageEvent.linkFilled, {'title': hasTitle, 'photo': hasPhoto});
       _isFillingFromLink = false;
       if (!_isDisposed) notifyListeners();
     }

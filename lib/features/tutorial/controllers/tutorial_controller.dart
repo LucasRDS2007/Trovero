@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category.dart';
 import 'package:trovero/features/categories/models/category_summary.dart';
@@ -30,8 +32,10 @@ class TutorialController extends ChangeNotifier {
     this._collections,
     this._home,
     this._records,
-    this._l10n,
-  ) {
+    this._l10n, [
+    this._usage = const NoUsageLog(),
+  ]) {
+    _usage.log(UsageEvent.tutorialStarted);
     _app.addListener(_update);
     _routes = _RouteObserver(() => scheduleMicrotask(_update));
   }
@@ -42,6 +46,7 @@ class TutorialController extends ChangeNotifier {
   final HomeController _home;
   final TrainingRecords _records;
   final AppLocalizations _l10n;
+  final UsageLog _usage;
   late final Listenable _app = Listenable.merge([
     _categories,
     _items,
@@ -75,6 +80,11 @@ class TutorialController extends ChangeNotifier {
 
   /// O item que a pessoa criou primeiro, o que o tutorial acompanha.
   String? get itemId => _item?.id;
+
+  /// A pessoa chegou ao fim ou saiu no meio.
+  void logLeft({required bool keeps}) => _step == TutorialStep.done
+      ? _usage.log(UsageEvent.tutorialFinished, {'kept': keeps})
+      : _usage.log(UsageEvent.tutorialSkipped, {'step': _step});
 
   /// Já há algo da pessoa a perder.
   bool get hasCreated => _category != null;
@@ -119,7 +129,10 @@ class TutorialController extends ChangeNotifier {
     _addExamples();
 
     final step = _findStep();
-    if (step != _step) _step = step;
+    if (step != _step) {
+      _step = step;
+      _usage.log(UsageEvent.tutorialStep, {'step': step});
+    }
     // Também quando só a tela muda: o destaque depende dela.
     notifyListeners();
   }

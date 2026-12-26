@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_order.dart';
 import 'package:trovero/features/items/models/item_repository.dart';
@@ -10,19 +12,24 @@ import 'package:trovero/shared/storage/settings_repository.dart';
 
 /// Itens do usuário, sempre em dia com o que está salvo.
 class ItemsController extends ChangeNotifier {
-  ItemsController(this._repository, this._settings, {this.asksReview = true})
-    : _items = _repository.getAll() {
+  ItemsController(
+    this._repository,
+    this._settings, {
+    this.asksReview = true,
+    this._usage = const NoUsageLog(),
+  }) : _items = _repository.getAll() {
     _changes = _repository.changes..addListener(_reload);
   }
 
   final ItemRepository _repository;
   final SettingsRepository _settings;
+  final UsageLog _usage;
   late final Listenable _changes;
 
-  /// Dos mais recentes para os mais antigos.
   /// Ao concluir um item, abre o painel "Como foi?". No treino, não.
   final bool asksReview;
 
+  /// Dos mais recentes para os mais antigos.
   List<Item> get items => _items;
   List<Item> _items;
 
@@ -33,7 +40,33 @@ class ItemsController extends ChangeNotifier {
     return null;
   }
 
-  Future<void> save(Item item) => _repository.save(item);
+  Future<void> save(Item item) {
+    _logSave(byId(item.id), item);
+    return _repository.save(item);
+  }
+
+  void _logSave(Item? before, Item item) {
+    if (before == null) {
+      _usage.log(UsageEvent.itemCreated, {
+        'status': item.status,
+        'wanted': item.isMostWanted,
+        'photo': item.image != null,
+        'link': item.link != null,
+        'description': item.description != null,
+        'only_in_collection': item.categoryId == null,
+      });
+      return;
+    }
+    if (before.status != item.status) {
+      _usage.log(UsageEvent.itemStatusChanged, {
+        'from': before.status,
+        'to': item.status,
+      });
+    }
+    if (before.isWanted != item.isWanted) {
+      _usage.log(UsageEvent.itemWanted, {'on': item.isWanted});
+    }
+  }
 
   Future<void> setStatus(Item item, ItemStatus status) async {
     if (item.status != status) await save(item.withStatus(status));
@@ -68,8 +101,10 @@ class ItemsController extends ChangeNotifier {
   }
 
   /// Salva onde a pessoa parou, sem perder o que mudou no item enquanto isso.
-  Future<void> setProgress(Item item, String? progress) =>
-      save((byId(item.id) ?? item).withProgress(progress));
+  Future<void> setProgress(Item item, String? progress) {
+    _usage.log(UsageEvent.progressSaved);
+    return save((byId(item.id) ?? item).withProgress(progress));
+  }
 
   static const String _statusHint = 'status';
   static const String _wantedHint = 'wanted';
@@ -89,12 +124,19 @@ class ItemsController extends ChangeNotifier {
     return left == 0;
   }
 
-  Future<void> _usedShortcut(String hint) =>
-      _settings.saveChangesUntilHint(hint, _changesBetweenHints);
+  Future<void> _usedShortcut(String hint) {
+    _usage.log(UsageEvent.shortcutUsed, {'status': hint == _statusHint});
+    return _settings.saveChangesUntilHint(hint, _changesBetweenHints);
+  }
 
   /// Salva como foi um item concluído, sem perder o que mudou nele enquanto isso.
-  Future<void> setReview(Item item, ItemReview review) =>
-      save((byId(item.id) ?? item).withReview(review));
+  Future<void> setReview(Item item, ItemReview review) {
+    _usage.log(UsageEvent.itemReviewed, {
+      'reaction': review.rating ?? 0,
+      'comment': review.comment != null,
+    });
+    return save((byId(item.id) ?? item).withReview(review));
+  }
 
   /// Troca a foto do item e salva. Com `null`, remove.
   Future<void> setPhoto(Item item, Photo? photo) => save(
@@ -110,9 +152,12 @@ class ItemsController extends ChangeNotifier {
         ? photo.readAsBytesSync()
         : null;
     await _repository.deleteAll([item]);
+    _usage.log(UsageEvent.itemDeleted, {'status': item.status});
 
     return () async {
-      if (!await _repository.restore(item) || bytes == null) return;
+      if (!await _repository.restore(item)) return;
+      _usage.log(UsageEvent.itemRestored);
+      if (bytes == null) return;
       ImageStorage.instance.saveBytes(item.image!.fileName!, bytes);
     };
   }
@@ -128,6 +173,7 @@ class ItemsController extends ChangeNotifier {
 
   Future<void> setOrder(String categoryId, ItemOrder order) async {
     await _settings.saveItemOrder(categoryId, order.name);
+    _usage.log(UsageEvent.orderChanged, {'order': order});
     notifyListeners();
   }
 

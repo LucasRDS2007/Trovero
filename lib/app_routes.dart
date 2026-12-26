@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/auth/controllers/confirm_email_controller.dart';
 import 'package:trovero/features/auth/controllers/login_controller.dart';
 import 'package:trovero/features/auth/controllers/recover_password_controller.dart';
@@ -44,7 +46,6 @@ import 'package:trovero/features/tutorial/views/tip_page.dart';
 import 'package:trovero/features/tutorial/views/tutorial_launcher.dart';
 import 'package:trovero/features/tutorial/views/tutorial_page.dart';
 import 'package:trovero/l10n/l10n.dart';
-import 'package:trovero/shared/storage/settings_repository.dart';
 
 /// Mapa central de rotas nomeadas do app.
 ///
@@ -117,7 +118,7 @@ class AppRoutes {
     ItemDrawPage.route: (context) {
       final items = ModalRoute.of(context)!.settings.arguments as List<Item>;
       return ChangeNotifierProvider(
-        create: (_) => ItemDrawController(items),
+        create: (_) => ItemDrawController(items, usage: context.read()),
         child: const ItemDrawPage(),
       );
     },
@@ -162,7 +163,7 @@ class AppRoutes {
       return ItemPage(item: item);
     },
     ShareCardPage.route: (context) => ChangeNotifierProvider(
-      create: (_) => ShareCardController(),
+      create: (_) => ShareCardController(context.read()),
       child: ShareCardPage(
         card: ModalRoute.of(context)!.settings.arguments as ShareCard,
       ),
@@ -190,8 +191,12 @@ class AppRoutes {
       final arguments =
           ModalRoute.of(context)!.settings.arguments as ItemFormArguments;
       return ChangeNotifierProvider(
-        create: (context) =>
-            ItemFormController(context.read(), context.read(), arguments),
+        create: (context) => ItemFormController(
+          context.read(),
+          context.read(),
+          arguments,
+          context.read<UsageLog>(),
+        ),
         child: const ItemFormPage(),
       );
     },

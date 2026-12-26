@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/tutorial/models/app_tip.dart';
 import 'package:trovero/features/tutorial/views/tip_page.dart';
 import 'package:trovero/features/tutorial/views/tutorial_page.dart';
@@ -67,7 +70,10 @@ class HowToUsePage extends StatelessWidget {
     icon: tip.icon,
     title: tip.titleIn(context.l10n),
     subtitle: tip.summaryIn(context.l10n),
-    onTap: () => Navigator.pushNamed(context, TipPage.route, arguments: tip),
+    onTap: () {
+      context.read<UsageLog>().log(UsageEvent.tipOpened, {'tip': tip});
+      Navigator.pushNamed(context, TipPage.route, arguments: tip);
+    },
   );
 
   AppBandData _band({

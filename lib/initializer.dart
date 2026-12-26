@@ -2,6 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide LocalStorage;
+import 'package:firebase_core/firebase_core.dart';
+import 'package:trovero/shared/firebase/crash_reports.dart';
+import 'package:trovero/shared/firebase/feature_flags.dart';
+import 'package:trovero/shared/firebase/usage_controller.dart';
+import 'package:trovero/shared/storage/settings_repository.dart';
 import 'package:trovero/app_routes.dart';
 import 'package:trovero/features/auth/models/auth_repository.dart';
 import 'package:trovero/features/home/views/home_page.dart';
@@ -42,10 +47,9 @@ class Initializer {
     Intl.defaultLocale = 'pt_BR';
     await initializeDateFormatting('pt_BR');
 
-    // 1) Serviços/plugins que exigem await antes da UI subir. Ex.:
-    // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    // await RemoteConfigService.instance.init();
+    // 1) Serviços/plugins que exigem await antes da UI subir.
     await LocalStorage.instance.load();
+    await _startFirebase();
     await ImageStorage.instance.load();
     SupabaseConfig.check();
     await Supabase.initialize(
@@ -58,6 +62,18 @@ class Initializer {
 
     // 2) Decide por onde o app começa.
     await _resolveInitialRoute();
+  }
+
+  /// O app funciona sem o Firebase: uma falha aqui não pode impedir de abrir.
+  Future<void> _startFirebase() async {
+    try {
+      await Firebase.initializeApp();
+      CrashReports.start();
+      await UsageController.apply(SettingsRepository());
+      await FeatureFlags.start();
+    } catch (error) {
+      debugPrint('Firebase indisponível: $error');
+    }
   }
 
   /// Quem já entrou vai direto para a Home; os outros, para o Login.

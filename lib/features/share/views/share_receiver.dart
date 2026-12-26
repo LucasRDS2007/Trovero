@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/items/views/item_form_page.dart';
 import 'package:trovero/features/share/models/share_repository.dart';
@@ -39,6 +41,10 @@ class _ShareReceiverState extends State<ShareReceiver> {
     try {
       final shared = await _repository.take();
       if (shared == null || !mounted) return;
+      context.read<UsageLog>().log(UsageEvent.shareReceived, {
+        'image': shared.image != null,
+        'link': shared.link != null,
+      });
       ItemFormPage.create(
         context,
         categoryId: context.read<CategoriesController>().onlyCategoryId,

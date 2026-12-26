@@ -1,3 +1,6 @@
+import 'package:trovero/shared/firebase/usage_controller.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
+import 'package:trovero/shared/firebase/usage_observer.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +42,7 @@ class MainApp extends StatelessWidget {
     this.cloudRepository = const CloudRepository(),
     this.networkMonitor = const NetworkMonitor(),
     this.linkPreviewRepository,
+    this.usageLog = const UsageLog(),
   });
 
   /// Os testes usam versões falsas destes, sem internet.
@@ -46,6 +50,7 @@ class MainApp extends StatelessWidget {
   final CloudRepository cloudRepository;
   final NetworkMonitor networkMonitor;
   final LinkPreviewRepository? linkPreviewRepository;
+  final UsageLog usageLog;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +59,8 @@ class MainApp extends StatelessWidget {
         Provider.value(value: authRepository),
         Provider.value(value: cloudRepository),
         Provider.value(value: networkMonitor),
+        Provider.value(value: usageLog),
+        Provider(create: (_) => UsageObserver(usageLog)),
         Provider(
           create: (_) => linkPreviewRepository ?? LinkPreviewRepository(),
         ),
@@ -74,28 +81,33 @@ class MainApp extends StatelessWidget {
         // Controllers globais. Controllers de uma feature específica podem,
         // em vez daqui, ser providos na própria rota.
         ChangeNotifierProvider(
-          create: (context) => ThemeController(context.read()),
+          create: (context) => ThemeController(context.read(), usageLog),
         ),
         ChangeNotifierProvider(
           create: (context) => LocaleController(context.read()),
         ),
-        ChangeNotifierProvider(create: (_) => HomeController()),
+        ChangeNotifierProvider(
+          create: (context) => UsageController(context.read()),
+        ),
+        ChangeNotifierProvider(create: (_) => HomeController(usageLog)),
         ChangeNotifierProvider(create: (_) => SyncNoticeController()),
         ChangeNotifierProvider(
-          create: (context) => ItemsController(context.read(), context.read()),
+          create: (context) =>
+              ItemsController(context.read(), context.read(), usage: usageLog),
         ),
         ChangeNotifierProvider(
           create: (context) =>
-              CategoriesController(context.read(), context.read()),
+              CategoriesController(context.read(), context.read(), usageLog),
         ),
         ChangeNotifierProvider(
           create: (context) =>
-              CollectionsController(context.read(), context.read()),
+              CollectionsController(context.read(), context.read(), usageLog),
         ),
       ],
       builder: (context, child) {
         return MaterialApp(
           title: 'Trovero',
+          navigatorObservers: [context.read<UsageObserver>()],
           debugShowCheckedModeBanner: false,
           // Os textos do app e os do próprio Flutter, como o calendário.
           locale: context.watch<LocaleController>().locale,

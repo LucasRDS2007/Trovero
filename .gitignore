@@ -46,3 +46,6 @@ app.*.map.json
 
 # Endereço e chave do Supabase. O modelo é o .env.example
 .env
+
+# Identifica o app no Firebase. Baixa-se de novo no painel do Firebase
+/android/app/google-services.json

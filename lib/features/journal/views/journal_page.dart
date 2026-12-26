@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
+import 'package:trovero/features/share/models/share_card_format.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/home/controllers/home_controller.dart';
 import 'package:trovero/features/items/views/widgets/item_review_sheet.dart';
@@ -39,6 +42,9 @@ class JournalPage extends StatelessWidget {
       photoCount: year.withPhoto.length,
       hasComment: false,
     );
+    context.read<UsageLog>().log(UsageEvent.cardOpened, {
+      'card': ShareCardKind.year,
+    });
     Navigator.pushNamed(context, ShareCardPage.route, arguments: card);
   }
 

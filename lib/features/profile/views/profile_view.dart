@@ -1,3 +1,5 @@
+import 'package:trovero/shared/firebase/usage_controller.dart';
+import 'package:trovero/shared/widgets/app_switch_tile.dart';
 import 'package:trovero/features/tutorial/views/how_to_use_page.dart';
 import 'package:trovero/l10n/l10n.dart';
 import 'package:trovero/l10n/locale_controller.dart';
@@ -96,6 +98,7 @@ class ProfileView extends StatelessWidget {
   }
 
   void _leave(BuildContext context) {
+    context.read<UsageController>().refresh();
     // A próxima pessoa a entrar começa pela tela inicial.
     context.read<HomeController>().select(HomeTab.categories);
     Navigator.pushNamedAndRemoveUntil(context, LoginPage.route, (_) => false);
@@ -178,6 +181,7 @@ class ProfileView extends StatelessWidget {
     final l10n = context.l10n;
     final theme = context.watch<ThemeController>();
     final language = context.watch<LocaleController>();
+    final usage = context.watch<UsageController>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -207,6 +211,13 @@ class ProfileView extends StatelessWidget {
                 icon: LucideIcons.languages,
               ),
           ],
+        ),
+        const SizedBox(height: AppSizes.sm),
+        AppSwitchTile(
+          label: l10n.usageData,
+          help: l10n.usageDataHelp,
+          value: usage.isAllowed,
+          onChanged: usage.setAllowed,
         ),
       ],
     );

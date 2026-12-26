@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/categories/models/category_repository.dart';
 import 'package:trovero/features/collections/controllers/collections_controller.dart';
@@ -88,6 +89,7 @@ class _TutorialSandboxState extends State<TutorialSandbox> {
           context.read(),
           _records,
           l10n,
+          context.read<UsageLog>(),
         ),
       ),
     ],

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/categories/controllers/categories_controller.dart';
 import 'package:trovero/features/items/controllers/item_draw_controller.dart';
 import 'package:trovero/features/items/controllers/items_controller.dart';
@@ -113,6 +115,7 @@ class _ItemDrawPageState extends State<ItemDrawPage>
   Future<void> _enjoy(Item item, List<String>? statusNames) async {
     final messenger = ScaffoldMessenger.of(context);
     final items = context.read<ItemsController>();
+    context.read<UsageLog>().log(UsageEvent.drawAccepted);
     final l10n = context.l10n;
     Navigator.pop(context);
     await items.setStatus(item, ItemStatus.enjoying);

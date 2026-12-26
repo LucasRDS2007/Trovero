@@ -164,9 +164,11 @@ class _FinishButtons extends StatelessWidget {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final message = context.l10n.tutorialKept;
+    final tutorial = context.read<TutorialController>();
     await context.read<TrainingRecords>().keep();
     // Um segundo toque não pode fechar também a tela de trás.
     if (!route.isCurrent) return;
+    tutorial.logLeft(keeps: true);
     navigator.pop();
     AppNotice.show(messenger, icon: LucideIcons.gem, message: message);
   }
@@ -184,7 +186,10 @@ class _FinishButtons extends StatelessWidget {
           onPressed: () => _keep(context),
         ),
         TextButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            context.read<TutorialController>().logLeft(keeps: false);
+            Navigator.pop(context);
+          },
           style: TextButton.styleFrom(
             foregroundColor: colors.ink,
             minimumSize: const Size.fromHeight(AppSizes.touchTarget),

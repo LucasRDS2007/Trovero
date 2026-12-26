@@ -2,6 +2,9 @@ import 'dart:ui';
 
 import 'package:trovero/l10n/l10n.dart';
 
+/// O que um cartão mostra.
+enum ShareCardKind { year, item, collection }
+
 /// Formatos de um cartão para compartilhar.
 enum ShareCardFormat {
   /// Em pé, para stories e status.

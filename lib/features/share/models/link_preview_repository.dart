@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:trovero/shared/firebase/feature_flags.dart';
 import 'package:trovero/features/share/models/link_preview.dart';
 import 'package:trovero/shared/network/http_client.dart';
 import 'package:uuid/uuid.dart';
@@ -12,6 +13,7 @@ class LinkPreviewRepository {
     : _client = client ?? HttpClient();
 
   final HttpClient _client;
+  static const FeatureFlags _flags = FeatureFlags();
 
   /// O YouTube, por exemplo, só põe o título depois de 800 KB.
   static const int _maxPageBytes = 2 * 1024 * 1024;
@@ -23,6 +25,7 @@ class LinkPreviewRepository {
   };
 
   Future<LinkPreview?> fetch(String link) async {
+    if (!_flags.hasLinkPreview) return null;
     try {
       final page = await _client
           .getBytes(

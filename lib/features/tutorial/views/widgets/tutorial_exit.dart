@@ -12,15 +12,17 @@ class TutorialExit {
   static Future<void> leave(BuildContext context) async {
     final navigator = Navigator.of(context);
     final route = ModalRoute.of(context)!;
-    final hasCreated = context.read<TutorialController>().hasCreated;
+    final tutorial = context.read<TutorialController>();
     final leaves =
-        !hasCreated ||
+        !tutorial.hasCreated ||
         await AppConfirmDialog.show(
           context,
           title: context.l10n.tutorialLeaveTitle,
           message: context.l10n.tutorialLeaveMessage,
           confirmLabel: context.l10n.tutorialLeave,
         );
-    if (leaves && navigator.mounted && route.isCurrent) navigator.pop();
+    if (!leaves || !navigator.mounted || !route.isCurrent) return;
+    tutorial.logLeft(keeps: false);
+    navigator.pop();
   }
 }

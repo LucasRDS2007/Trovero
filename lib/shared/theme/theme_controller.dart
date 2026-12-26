@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/shared/storage/settings_repository.dart';
 
 /// Controla o modo de tema do app (claro/escuro/sistema) e lembra a escolha.
@@ -12,9 +14,11 @@ import 'package:trovero/shared/storage/settings_repository.dart';
 /// context.read<ThemeController>().setMode(ThemeMode.dark);
 /// ```
 class ThemeController extends ChangeNotifier {
-  ThemeController(this._settings) : _mode = _settings.themeMode;
+  ThemeController(this._settings, [this._usage = const NoUsageLog()])
+    : _mode = _settings.themeMode;
 
   final SettingsRepository _settings;
+  final UsageLog _usage;
   ThemeMode _mode;
 
   /// Modo atual (começa seguindo o sistema).
@@ -25,6 +29,7 @@ class ThemeController extends ChangeNotifier {
     if (mode == _mode) return;
     _mode = mode;
     notifyListeners();
+    _usage.log(UsageEvent.themeChanged, {'theme': mode});
     await _settings.saveThemeMode(mode);
   }
 

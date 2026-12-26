@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/items/models/item.dart';
 import 'package:trovero/features/items/models/item_status.dart';
 
@@ -8,9 +10,12 @@ import 'package:trovero/features/items/models/item_status.dart';
 /// até passar por todos.
 class ItemDrawController extends ChangeNotifier {
   /// [items] pode ter de tudo: só entram os que estão na lista.
-  ItemDrawController(List<Item> items, {Random? random})
-    : _pool = _candidatesIn(items).toList(),
-      _random = random ?? Random() {
+  ItemDrawController(
+    List<Item> items, {
+    Random? random,
+    this._usage = const NoUsageLog(),
+  }) : _pool = _candidatesIn(items).toList(),
+       _random = random ?? Random() {
     draw();
   }
 
@@ -22,6 +27,7 @@ class ItemDrawController extends ChangeNotifier {
 
   final List<Item> _pool;
   final Random _random;
+  final UsageLog _usage;
 
   /// Os que ainda não saíram nesta rodada.
   final List<Item> _bag = [];
@@ -57,6 +63,10 @@ class ItemDrawController extends ChangeNotifier {
     }
     winner = _bag.removeLast();
     _isFirst = previous == null;
+    _usage.log(UsageEvent.drawStarted, {
+      'again': !_isFirst,
+      'items': UsageLog.rangeOf(_pool.length),
+    });
     _hasNearMiss = _isFirst || _random.nextBool();
 
     // Do sorteado para trás, sem dois iguais seguidos.

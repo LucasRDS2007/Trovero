@@ -22,12 +22,12 @@ Lista do que falta até a Google Play, em ordem. **[V]** é com o dono, **[E]** 
 - [ ] **[V]** Google Cloud > Público-alvo: publicar o app, para qualquer pessoa entrar com o Google.
 
 ## 4. Firebase
-- [ ] **[V]** Adicionar o Firebase ao projeto do Google Cloud que já existe, sem criar outro, com o Google Analytics ligado.
-- [ ] **[V]** Registrar o app Android `com.trovero.app` e baixar o `google-services.json`.
-- [ ] **[E]** Remote Config (feature flags): ligar e desligar funções sem lançar versão nova, com um valor padrão no app para quando não houver internet.
-- [ ] **[E]** Analytics: registrar só o uso das funções. Nunca nomes de itens, categorias, comentários, observações ou links.
-- [ ] **[E]** Opção no Perfil para não enviar dados de uso.
-- [ ] **[E]** Crashlytics: avisa quando o app fecha sozinho e em qual parte.
+- [x] **[V]** Adicionar o Firebase ao projeto do Google Cloud que já existe, sem criar outro, com o Google Analytics ligado.
+- [x] **[V]** Registrar o app Android `com.trovero.app` e baixar o `google-services.json`.
+- [x] **[E]** Remote Config (feature flags): ligar e desligar funções sem lançar versão nova, com um valor padrão no app para quando não houver internet.
+- [x] **[E]** Analytics: registrar só o uso das funções. Nunca nomes de itens, categorias, comentários, observações ou links.
+- [x] **[E]** Pedir permissão antes de registrar qualquer coisa, com opção no Perfil para mudar.
+- [x] **[E]** Crashlytics: avisa quando o app fecha sozinho e em qual parte.
 - [ ] **[E]** Incluir tudo isso na política de privacidade.
 
 ## 5. Trovero Pro

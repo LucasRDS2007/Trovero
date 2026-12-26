@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/collections/models/collection_repository.dart';
 import 'package:trovero/features/collections/models/collection_summary.dart';
 import 'package:trovero/features/collections/models/item_collection.dart';
@@ -10,7 +12,11 @@ import 'package:trovero/shared/storage/image_storage.dart';
 
 /// Coleções do usuário, sempre em dia com o que está salvo.
 class CollectionsController extends ChangeNotifier {
-  CollectionsController(this._collections, this._items) {
+  CollectionsController(
+    this._collections,
+    this._items, [
+    this._usage = const NoUsageLog(),
+  ]) {
     _changes = Listenable.merge([_collections.changes, _items.changes])
       ..addListener(_reload);
     _load();
@@ -18,6 +24,7 @@ class CollectionsController extends ChangeNotifier {
 
   final CollectionRepository _collections;
   final ItemRepository _items;
+  final UsageLog _usage;
   late final Listenable _changes;
 
   /// Das mais recentes para as mais antigas.
@@ -37,7 +44,14 @@ class CollectionsController extends ChangeNotifier {
       if (item.collectionIds.contains(summary.collection.id)) summary,
   ];
 
-  Future<void> save(ItemCollection collection) => _collections.save(collection);
+  Future<void> save(ItemCollection collection) {
+    if (byId(collection.id) == null) {
+      _usage.log(UsageEvent.collectionCreated, {
+        'cover': collection.cover != null,
+      });
+    }
+    return _collections.save(collection);
+  }
 
   /// Troca a capa e salva. Com `null`, remove.
   Future<void> setCover(ItemCollection collection, Photo? photo) => save(
@@ -47,6 +61,7 @@ class CollectionsController extends ChangeNotifier {
   );
 
   Future<void> addItems(ItemCollection collection, Iterable<Item> items) async {
+    _usage.log(UsageEvent.collectionItemsAdded, {'items': items.length});
     for (final item in items) {
       await _items.save(
         item.withCollections({...item.collectionIds, collection.id}),
@@ -75,6 +90,9 @@ class CollectionsController extends ChangeNotifier {
       }
     }
     await _collections.deleteAll([summary.collection]);
+    _usage.log(UsageEvent.collectionDeleted, {
+      'items': UsageLog.rangeOf(summary.items.length),
+    });
   }
 
   void _reload() {

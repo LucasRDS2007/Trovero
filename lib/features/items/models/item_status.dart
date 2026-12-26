@@ -1,10 +1,11 @@
+import 'package:trovero/shared/firebase/usage_event.dart';
 import 'package:trovero/l10n/l10n.dart';
 
 /// Status de acompanhamento de um item.
 ///
 /// O item guarda só o [id]. Uma categoria pode dar outros nomes aos três (ver
 /// [nameIn]) sem alterar os itens já salvos.
-class ItemStatus {
+class ItemStatus implements UsageOption {
   const ItemStatus._(this.id);
 
   static const ItemStatus onList = ItemStatus._('onList');
@@ -17,6 +18,7 @@ class ItemStatus {
   static ItemStatus fromId(String id) =>
       defaults.firstWhere((status) => status.id == id, orElse: () => onList);
 
+  @override
   final String id;
 
   /// Nome padrão, usado também em itens sem categoria.

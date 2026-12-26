@@ -16,6 +16,7 @@ class SettingsRepository {
   static const String _itemOrderKey = 'itemOrder';
   static const String _hintKey = 'changesUntilHint';
   static const String _tutorialKey = 'hasSeenTutorial';
+  static const String _usageKey = 'isUsageAllowed';
 
   /// Sem nada salvo, segue o sistema.
   ThemeMode get themeMode {
@@ -58,10 +59,16 @@ class SettingsRepository {
 
   Future<void> saveTutorialSeen() => _settings.put(_tutorialKey, true);
 
+  /// Se o app pode registrar o uso e as falhas, ou `null` sem resposta ainda.
+  bool? get isUsageAllowed => _settings.get(_usageKey) as bool?;
+
+  Future<void> saveUsageAllowed(bool value) => _settings.put(_usageKey, value);
+
   /// Apaga o que é de quem usa a conta. O tema e o idioma ficam.
   Future<void> clearAccountSettings() {
     return _settings.deleteAll([
       _tutorialKey,
+      _usageKey,
       for (final key in _settings.keys)
         if ('$key'.startsWith(_itemOrderKey) || '$key'.startsWith(_hintKey))
           key,

@@ -1,14 +1,17 @@
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
+import 'package:trovero/shared/firebase/usage_event.dart';
+import 'package:trovero/shared/firebase/usage_log.dart';
 import 'package:trovero/features/share/models/image_share_repository.dart';
 import 'package:trovero/features/share/models/share_card_format.dart';
 
 /// Formato escolhido e envio de um cartão.
 class ShareCardController extends ChangeNotifier {
-  ShareCardController([this._images = const ImageShareRepository()]);
+  ShareCardController([this._usage = const NoUsageLog()]);
 
-  final ImageShareRepository _images;
+  static const ImageShareRepository _images = ImageShareRepository();
+  final UsageLog _usage;
 
   ShareCardFormat get format => _format;
   ShareCardFormat _format = ShareCardFormat.story;
@@ -46,6 +49,10 @@ class ShareCardController extends ChangeNotifier {
     _setSending(true);
     try {
       await _images.send(await draw());
+      _usage.log(UsageEvent.cardShared, {
+        'format': _format,
+        'comment': _showsComment,
+      });
       return true;
     } catch (error) {
       log('Falha ao compartilhar o cartão: $error');
